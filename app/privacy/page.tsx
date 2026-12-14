@@ -394,7 +394,7 @@ export default function PrivacyPage(): React.ReactElement {
             8.3 How to Exercise Your Rights
           </h3>
           <p className="mb-4">
-            To exercise any of these rights, contact us at the email address in Section 12. We will
+            To exercise any of these rights, contact us at the email address in Section 13. We will
             respond to your request within 30 days.
           </p>
           <p>
@@ -415,7 +415,7 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <p>
             If you are a parent or guardian and believe your child has provided us with personal
-            information, please contact us at the email address in Section 12.
+            information, please contact us at the email address in Section 13.
           </p>
         </div>
 

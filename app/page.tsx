@@ -110,8 +110,8 @@ export default function Home(): React.ReactElement {
                   SEE IT IN ACTION
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Animated four-stroke cycle (an illustration). The simulator itself is a Windows
-                  app; the terminal shows its real output.
+                  Animated four-stroke cycle (an illustration). The engine simulator itself is a
+                  Windows app; the terminal shows its real output.
                 </p>
               </div>
 

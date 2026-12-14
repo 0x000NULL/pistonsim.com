@@ -29,7 +29,7 @@ export default function TermsPage(): React.ReactElement {
           <p className="mb-4">
             By accessing or using PISTON, you acknowledge that you have read, understood, and agree
             to be bound by these Terms and our Privacy Policy. These Terms constitute a legally
-            binding agreement between you and Fimil, Inc..
+            binding agreement between you and Fimil, Inc.
           </p>
           <p>
             If you are using the Software on behalf of an organization, you represent and warrant
@@ -84,9 +84,9 @@ export default function TermsPage(): React.ReactElement {
           </p>
           <p className="mb-4">
             PISTON provides estimates based on thermodynamic modeling and simulation. While we
-            strive for accuracy and validate against real-world dyno data,{' '}
-            <strong>simulation results are approximations</strong> and should not be treated as
-            guaranteed outcomes.
+            strive for accuracy and compare results with published dyno charts and manufacturer
+            ratings, <strong>simulation results are approximations</strong> and should not be
+            treated as guaranteed outcomes.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">
@@ -201,7 +201,7 @@ export default function TermsPage(): React.ReactElement {
             code, algorithms, user interface, documentation, trademarks, and related materials, is
             the exclusive property of Fimil, Inc. and is protected by U.S. and international
             copyright, trademark, and other intellectual property laws. All rights not expressly
-            granted in these Terms are reserved by Fimil, Inc..
+            granted in these Terms are reserved by Fimil, Inc.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Your Data:</strong> You retain all rights to

@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: 'The page you are looking for could not be found.',
   robots: null, // Next already emits <meta name="robots" content="noindex"> on this page
   alternates: null, // no canonical on an error page
+  openGraph: null, // no share card for an error page
+  twitter: null,
 }
 
 export default function NotFound(): React.ReactElement {
