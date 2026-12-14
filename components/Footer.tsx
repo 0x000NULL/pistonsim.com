@@ -38,11 +38,15 @@ export default function Footer(): React.ReactElement {
     product: [
       { href: ROUTES.HOME, label: 'Home' },
       { href: ROUTES.FEATURES, label: 'Features' },
-      { href: ROUTES.DOWNLOAD, label: 'Download' },
+      { href: ROUTES.DOWNLOAD, label: 'Download for Windows' },
+      { href: ROUTES.DOCS, label: 'Docs' },
+      { href: ROUTES.PRICING, label: 'Is it free?' },
       { href: ROUTES.FAQ, label: 'FAQ' },
+      { href: ROUTES.CHANGELOG, label: 'Release notes' },
     ],
     company: [
       { href: ROUTES.ABOUT, label: 'About' },
+      { href: ROUTES.HELP, label: 'Troubleshooting' },
       { href: ROUTES.CONTACT, label: 'Contact' },
     ],
     legal: [

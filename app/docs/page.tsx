@@ -1050,26 +1050,26 @@ plt.show()`}
               <div className="grid md:grid-cols-3 gap-6">
                 <Card
                   icon={FaChartLine}
-                  title="Help Center"
-                  description="Detailed guides and troubleshooting resources"
+                  title="Troubleshooting"
+                  description="Fixes for SmartScreen warnings, a GUI that won't start and results that won't save"
                 >
                   <Link
                     href="/help/"
                     className="inline-block mt-4 text-accent-primary hover:text-accent-tertiary font-mono text-sm underline"
                   >
-                    Get Help →
+                    Troubleshooting →
                   </Link>
                 </Card>
                 <Card
                   icon={FaTerminal}
-                  title="Changelog"
-                  description="Version history and feature updates"
+                  title="Release notes"
+                  description="What shipped in each release and what is still unvalidated"
                 >
                   <Link
                     href="/changelog/"
                     className="inline-block mt-4 text-accent-primary hover:text-accent-tertiary font-mono text-sm underline"
                   >
-                    See Changes →
+                    Release notes →
                   </Link>
                 </Card>
               </div>

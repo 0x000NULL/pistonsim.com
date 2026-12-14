@@ -1,102 +1,30 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 
 export const dynamic = 'force-static'
 
-/**
- * Generates XML sitemap for search engines
- *
- * This function is called during build time to generate the sitemap.xml file.
- * It includes all public pages with their priority and change frequency.
- *
- * @returns Sitemap configuration
- */
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://pistonsim.com'
+// Every page changed in the truth pass, so all start at its deploy date. From then on, change a
+// page's date only when its text changes; never use the build time (new Date()).
+const TRUTH_PASS = '2026-12-14' // set to the deploy date of the truth pass when it merges
+const pages: [path: string, lastModified: string][] = [
+  ['/', TRUTH_PASS],
+  ['/download/', TRUTH_PASS],
+  ['/features/', TRUTH_PASS],
+  ['/docs/', TRUTH_PASS],
+  ['/faq/', TRUTH_PASS],
+  ['/about/', TRUTH_PASS],
+  ['/pricing/', TRUTH_PASS],
+  ['/vs/', TRUTH_PASS],
+  ['/changelog/', TRUTH_PASS],
+  ['/help/', TRUTH_PASS],
+  ['/contact/', TRUTH_PASS],
+  ['/terms/', TRUTH_PASS],
+  ['/privacy/', TRUTH_PASS],
+  ['/license/', TRUTH_PASS],
+]
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/features/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/download/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/docs/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faq/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/pricing/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/vs/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/contact/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/help/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/changelog/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/terms/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/privacy/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/license/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ]
+export default function sitemap(): MetadataRoute.Sitemap {
+  return pages.map(([path, lastModified]) => ({
+    url: `https://pistonsim.com${path}`,
+    lastModified,
+  }))
 }
