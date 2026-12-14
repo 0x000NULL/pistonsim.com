@@ -66,7 +66,12 @@ export interface RateLimitState {
 
 // FAQ
 export interface FAQItem {
+  /** Anchor on /faq/, e.g. 'is-it-free' */
+  id: string
   question: string
+  /** Plain text, shown as written (line breaks kept) and used verbatim in the FAQPage markup */
   answer: string
   category?: string
+  /** Optional link shown after the answer */
+  link?: { href: string; label: string }
 }
