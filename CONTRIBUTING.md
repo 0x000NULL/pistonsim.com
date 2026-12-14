@@ -14,7 +14,7 @@ Thank you for your interest in contributing to the PISTON marketing website! Thi
 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/pistonsim.com.git
+git clone https://github.com/0x000NULL/pistonsim.com.git
 cd pistonsim.com
 ```
 
@@ -191,9 +191,8 @@ This project uses Next.js static export for Cloudflare Pages deployment:
 
 ## Questions or Issues?
 
-- Check existing [Issues](https://github.com/yourusername/pistonsim.com/issues)
-- Create a new issue for bugs or feature requests
-- Use [Discussions](https://github.com/yourusername/pistonsim.com/discussions) for questions
+- For the website, check existing [Issues](https://github.com/0x000NULL/pistonsim.com/issues) or create one
+- For the PISTON simulator itself, use https://github.com/pistonsim/piston/issues
 
 ## Code of Conduct
 
