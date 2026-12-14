@@ -78,7 +78,7 @@ export default function PistonAnimation(): React.ReactElement {
 
   return (
     <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors bg-background-secondary p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h3 className="font-display font-semibold text-lg text-cyan">
           Four-stroke cycle (illustration)
         </h3>
