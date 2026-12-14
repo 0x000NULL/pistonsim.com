@@ -461,19 +461,6 @@ export default function ChangelogPage(): React.ReactElement {
                   </li>
                 </ul>
               </div>
-
-              <div className="border-t-2 border-dashed border-border pt-6 mt-6">
-                <p className="text-sm text-text-tertiary">
-                  All validation data is publicly available. See{' '}
-                  <a
-                    href="/case-studies"
-                    className="text-accent-primary hover:text-accent-tertiary underline"
-                  >
-                    Case Studies
-                  </a>{' '}
-                  for detailed comparisons with real dyno results.
-                </p>
-              </div>
             </m.div>
           </div>
         </section>

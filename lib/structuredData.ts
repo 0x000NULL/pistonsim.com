@@ -23,11 +23,6 @@ export function getSoftwareApplicationSchema(): Record<string, unknown> {
       availability: 'https://schema.org/InStock',
       description: 'Free during alpha development phase',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '50',
-    },
     featureList: [
       'Virtual dyno with <7% error rate',
       'Real parts database with 50+ components',
@@ -82,40 +77,7 @@ export function getFAQSchema(faqs: FAQItem[]): Record<string, unknown> {
 }
 
 /**
- * Generates JSON-LD structured data for Product schema
- * Used on the features page to describe PISTON as a product
- *
- * @returns Product schema object
- */
-export function getProductSchema(): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'PISTON Engine Simulation Software',
-    description:
-      'Professional-grade thermodynamic engine modeling with virtual dyno, parts database, and validated accuracy.',
-    brand: {
-      '@type': 'Brand',
-      name: 'PISTON',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: '2025-12-31',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '50',
-    },
-  }
-}
-
-/**
  * Generates JSON-LD structured data for WebSite schema
- * Used for site-wide search functionality
  *
  * @returns WebSite schema object
  */
@@ -126,23 +88,5 @@ export function getWebSiteSchema(): Record<string, unknown> {
     name: 'PISTON',
     url: 'https://pistonsim.com',
     description: 'Professional engine simulation software',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://pistonsim.com/search?q={search_term_string}',
-      },
-      'query-input': 'required name=search_term_string',
-    },
   }
-}
-
-/**
- * Utility to safely stringify JSON-LD data for script tags
- *
- * @param data - Schema object to stringify
- * @returns Safely stringified JSON
- */
-export function stringifySchema(data: Record<string, unknown>): string {
-  return JSON.stringify(data)
 }

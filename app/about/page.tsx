@@ -199,7 +199,6 @@ export default function About(): React.ReactElement {
                   <ul className="space-y-3 text-text-secondary">
                     <ListItem>Continuous validation against certified dyno data</ListItem>
                     <ListItem>Expanding test coverage across more engine families</ListItem>
-                    <ListItem>Real-world case studies and validation reports</ListItem>
                     <ListItem>Community-contributed dyno comparisons</ListItem>
                     <ListItem>Transparent accuracy metrics and error reporting</ListItem>
                   </ul>

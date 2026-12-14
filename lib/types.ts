@@ -28,7 +28,6 @@ export const ROUTES = {
   DOWNLOAD: '/download/',
   DOCS: '/docs/',
   CONTACT: '/contact/',
-  CASE_STUDIES: '/case-studies/',
   COMPARISON: '/vs/',
   PRICING: '/pricing/',
   HELP: '/help/',
@@ -70,14 +69,4 @@ export interface FAQItem {
   question: string
   answer: string
   category?: string
-}
-
-// Testimonials
-export interface TestimonialData {
-  quote: string
-  author: string
-  role?: string
-  company?: string
-  metric?: string
-  avatar?: string
 }

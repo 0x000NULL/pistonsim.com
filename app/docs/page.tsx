@@ -145,16 +145,6 @@ export default function DocsPage(): React.ReactElement {
               <li>
                 • Learn about the <strong>Parts Database</strong> to customize your build
               </li>
-              <li>
-                • Check{' '}
-                <a
-                  href="/case-studies"
-                  className="text-accent-primary hover:text-accent-tertiary underline"
-                >
-                  Case Studies
-                </a>{' '}
-                for real-world examples
-              </li>
               <li>• Join the Discord community for tips and support</li>
             </ul>
           </div>
@@ -1024,18 +1014,6 @@ plt.show()`}
                 ADDITIONAL RESOURCES
               </h2>
               <div className="grid md:grid-cols-3 gap-6">
-                <Card
-                  icon={FaRocket}
-                  title="Case Studies"
-                  description="Real-world engine builds with before/after comparisons"
-                >
-                  <a
-                    href="/case-studies"
-                    className="inline-block mt-4 text-accent-primary hover:text-accent-tertiary font-mono text-sm underline"
-                  >
-                    View Examples →
-                  </a>
-                </Card>
                 <Card
                   icon={FaChartLine}
                   title="Help Center"
