@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { m } from 'framer-motion'
 import {
   FaCheckCircle,
@@ -11,6 +12,14 @@ import {
   FaRocket,
 } from 'react-icons/fa'
 import { fadeInUp } from '@/lib/animations'
+import {
+  accuracy,
+  accuracyParagraph,
+  definition,
+  freeAnswer,
+  platformLine,
+  release,
+} from '@/lib/release'
 
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -35,8 +44,8 @@ export default function ComparisonPage(): React.ReactElement {
               HOW PISTON COMPARES
             </h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12">
-              Professional-grade simulation at a fraction of the cost. See how PISTON stacks up
-              against the competition.
+              What PISTON {release.version} does and does not do, next to 1-D engine codes and
+              online calculators.
             </p>
           </m.div>
         </section>
@@ -67,11 +76,9 @@ export default function ComparisonPage(): React.ReactElement {
                 <p className="text-text-tertiary text-sm mb-4">Alpha Release</p>
                 <div className="mb-4">
                   <p className="text-5xl font-bold text-accent-primary">FREE</p>
-                  <p className="text-sm text-text-secondary mt-1">During alpha</p>
+                  <p className="text-sm text-text-secondary mt-1">No paid tier today</p>
                 </div>
-                <p className="text-xs text-text-tertiary mb-4">
-                  Future pricing TBD but will be dramatically lower than professional tools
-                </p>
+                <p className="text-xs text-text-tertiary mb-4">Future pricing is not decided.</p>
                 <div className="space-y-2 text-sm">
                   <p className="flex items-center gap-2">
                     <FaCheckCircle className="text-accent-primary flex-shrink-0" />
@@ -81,47 +88,33 @@ export default function ComparisonPage(): React.ReactElement {
                     <FaCheckCircle className="text-accent-primary flex-shrink-0" />
                     <span>Commercial use</span>
                   </p>
-                  <p className="flex items-center gap-2">
-                    <FaCheckCircle className="text-accent-primary flex-shrink-0" />
-                    <span>Unlimited engines</span>
-                  </p>
                 </div>
               </div>
 
               {/* GT-POWER */}
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-2">GT-POWER</h3>
-                <p className="text-text-tertiary text-sm mb-4">Industry Standard</p>
+                <p className="text-text-tertiary text-sm mb-4">1-D engine simulation</p>
                 <div className="mb-4">
-                  <p className="text-4xl font-bold">$10,000+</p>
-                  <p className="text-sm text-text-secondary mt-1">per year</p>
+                  <p className="text-4xl font-bold">Quote only</p>
+                  <p className="text-sm text-text-secondary mt-1">Price on request</p>
                 </div>
                 <p className="text-xs text-text-tertiary mb-4">
-                  Enterprise pricing, requires training and IT infrastructure
+                  For gas-dynamics work such as intake and exhaust tuning
                 </p>
-                <div className="space-y-2 text-sm text-text-secondary">
-                  <p>• Perpetual license available</p>
-                  <p>• Support contracts extra</p>
-                  <p>• Academic discounts</p>
-                </div>
               </div>
 
               {/* Ricardo WAVE */}
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-2">Ricardo WAVE</h3>
-                <p className="text-text-tertiary text-sm mb-4">OEM Favorite</p>
+                <p className="text-text-tertiary text-sm mb-4">1-D engine simulation</p>
                 <div className="mb-4">
-                  <p className="text-4xl font-bold">$15,000+</p>
-                  <p className="text-sm text-text-secondary mt-1">per year</p>
+                  <p className="text-4xl font-bold">Quote only</p>
+                  <p className="text-sm text-text-secondary mt-1">Price on request</p>
                 </div>
                 <p className="text-xs text-text-tertiary mb-4">
-                  Premium pricing, extensive training required, consulting available
+                  For gas-dynamics work such as intake and exhaust tuning
                 </p>
-                <div className="space-y-2 text-sm text-text-secondary">
-                  <p>• Quote-based pricing</p>
-                  <p>• Multi-seat discounts</p>
-                  <p>• Consulting services</p>
-                </div>
               </div>
 
               {/* Online Calculators */}
@@ -129,8 +122,8 @@ export default function ComparisonPage(): React.ReactElement {
                 <h3 className="font-mono text-xl font-bold mb-2">Online Calculators</h3>
                 <p className="text-text-tertiary text-sm mb-4">Basic Estimation</p>
                 <div className="mb-4">
-                  <p className="text-4xl font-bold">$0-50</p>
-                  <p className="text-sm text-text-secondary mt-1">one-time or free</p>
+                  <p className="text-4xl font-bold">Varies</p>
+                  <p className="text-sm text-text-secondary mt-1">by calculator</p>
                 </div>
                 <p className="text-xs text-text-tertiary mb-4">
                   Simple formulas, limited accuracy, no real physics modeling
@@ -151,12 +144,8 @@ export default function ComparisonPage(): React.ReactElement {
               transition={{ delay: 0.2 }}
               className="mt-12 bg-accent-primary/10 border-2 border-accent-primary p-6 text-center"
             >
-              <p className="font-mono text-2xl font-bold mb-2">
-                PISTON delivers 95%+ of professional capability at &lt;1% of the cost
-              </p>
-              <p className="text-text-secondary">
-                Same physics-based modeling. Same validation methodology. Radically better pricing.
-              </p>
+              <h3 className="font-mono text-2xl font-bold mb-2">Is PISTON free?</h3>
+              <p className="text-text-secondary">{freeAnswer}</p>
             </m.div>
           </div>
         </section>
@@ -291,7 +280,8 @@ export default function ComparisonPage(): React.ReactElement {
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
                     <td className="p-4">Forced induction (turbo/super)</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <span className="text-xs text-accent-tertiary">Phase 3</span>
+                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
+                      <div className="text-xs text-text-tertiary">Partial (unvalidated)</div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-green-500 w-5 h-5" />
@@ -306,7 +296,8 @@ export default function ComparisonPage(): React.ReactElement {
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
                     <td className="p-4">Variable valve timing</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <span className="text-xs text-accent-tertiary">Planned</span>
+                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
+                      <div className="text-xs text-text-tertiary">Partial (unvalidated)</div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-green-500 w-5 h-5" />
@@ -321,7 +312,8 @@ export default function ComparisonPage(): React.ReactElement {
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
                     <td className="p-4">Knock prediction</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <span className="text-xs text-accent-tertiary">Phase 4+</span>
+                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
+                      <div className="text-xs text-text-tertiary">Shipped (unvalidated)</div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-green-500 w-5 h-5" />
@@ -358,7 +350,8 @@ export default function ComparisonPage(): React.ReactElement {
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
                     <td className="p-4">Graphical user interface</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <span className="text-xs text-accent-tertiary">Phase 2</span>
+                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
+                      <div className="text-xs text-text-tertiary">Alpha (unvalidated)</div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-green-500 w-5 h-5" />
@@ -374,7 +367,9 @@ export default function ComparisonPage(): React.ReactElement {
                     <td className="p-4">Real parts database</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">50+ parts</div>
+                      <div className="text-xs text-text-tertiary">
+                        {release.contents.parts} parts (alpha, being audited)
+                      </div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
@@ -389,52 +384,18 @@ export default function ComparisonPage(): React.ReactElement {
                     </td>
                   </tr>
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Learning curve</td>
+                    <td className="p-4">Platforms</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Low
+                      Windows (64-bit)
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      High
+                      Windows, Linux
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Very High
+                      Windows, Linux
                     </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
-                      Very Low
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Documentation quality</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Good
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
-                      Excellent
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
-                      Excellent
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-red-500">
-                      Minimal
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Cross-platform support</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">Win/Mac/Linux</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Windows only</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Win/Linux</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Web-based</div>
+                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
+                      Web-based
                     </td>
                   </tr>
 
@@ -445,29 +406,34 @@ export default function ComparisonPage(): React.ReactElement {
                     </td>
                   </tr>
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Dyno-validated accuracy</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">&lt;7% error</div>
+                    <td className="p-4">Published accuracy figure</td>
+                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
+                      {accuracy.powerMape}% power, {accuracy.torqueMape}% torque
+                      <div className="text-xs text-text-tertiary">
+                        Average error across {accuracy.engines} engines. PISTON {release.version},
+                        peak values at wide-open throttle.{' '}
+                        <Link href="/faq/#accuracy" className="underline hover:text-accent-primary">
+                          About these figures
+                        </Link>
+                      </div>
                     </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">&lt;5% typical</div>
+                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
+                      Not published
                     </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">&lt;5% typical</div>
+                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
+                      Not published
                     </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">±20-30%</div>
+                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
+                      Not published
                     </td>
                   </tr>
                   <tr className="border-b border-dashed border-border hover:bg-background-secondary">
                     <td className="p-4">Published validation data</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">LS3, LSA</div>
+                      <div className="text-xs text-text-tertiary">
+                        {accuracy.engines}-engine table in the download
+                      </div>
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border">
                       <FaCheckCircle className="inline text-green-500 w-5 h-5" />
@@ -497,16 +463,16 @@ export default function ComparisonPage(): React.ReactElement {
                     </td>
                   </tr>
 
-                  {/* Support & Community */}
+                  {/* Support */}
                   <tr className="border-b border-dashed border-border">
                     <td className="p-4 font-bold" colSpan={5}>
-                      Support & Community
+                      Support
                     </td>
                   </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
+                  <tr className="hover:bg-background-secondary">
                     <td className="p-4">Technical support</td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Community
+                      Email
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
                       Premium
@@ -516,38 +482,6 @@ export default function ComparisonPage(): React.ReactElement {
                     </td>
                     <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
                       None
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Training required</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-yellow-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Recommended</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-yellow-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Recommended</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-background-secondary">
-                    <td className="p-4">Update frequency</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Continuous
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Annual
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Annual
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Rare
                     </td>
                   </tr>
                 </tbody>
@@ -586,8 +520,8 @@ export default function ComparisonPage(): React.ReactElement {
                   <li className="flex items-start gap-2">
                     <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
                     <span>
-                      <strong>Independent engine builder</strong> needing professional accuracy
-                      without enterprise pricing
+                      <strong>Independent engine builder</strong> comparing builds and trends before
+                      a real dyno session
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -611,20 +545,6 @@ export default function ComparisonPage(): React.ReactElement {
                       practical tools
                     </span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Small racing team</strong> maximizing budget with data-driven
-                      decisions
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Content creator</strong> producing accurate, validated technical
-                      content
-                    </span>
-                  </li>
                 </ul>
               </m.div>
 
@@ -639,7 +559,7 @@ export default function ComparisonPage(): React.ReactElement {
               >
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaChartLine className="text-text-secondary" />
-                  Choose Pro Tools if you are:
+                  Choose GT-POWER or WAVE if you are:
                 </h3>
                 <ul className="space-y-3 text-text-secondary">
                   <li className="flex items-start gap-2">
@@ -679,8 +599,9 @@ export default function ComparisonPage(): React.ReactElement {
                   </li>
                 </ul>
                 <p className="mt-4 text-sm text-text-tertiary">
-                  Note: Professional tools are excellent but cost 100-1000x more than PISTON for
-                  features most builders don&apos;t need.
+                  You need one of these when intake or exhaust wave tuning, runner lengths,
+                  acoustics or emissions matter. PISTON does not simulate gas exchange (no valve
+                  flow, blowdown or ram effects), so it can&apos;t tune runners or headers.
                 </p>
               </m.div>
 
@@ -701,8 +622,7 @@ export default function ComparisonPage(): React.ReactElement {
                   <li className="flex items-start gap-2">
                     <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
                     <span>
-                      <strong>Quick ballpark estimate</strong> is all you need (±20-30% accuracy
-                      acceptable)
+                      <strong>Quick ballpark estimate</strong> is all you need
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -718,10 +638,6 @@ export default function ComparisonPage(): React.ReactElement {
                     </span>
                   </li>
                 </ul>
-                <p className="mt-4 text-sm text-red-400">
-                  ⚠️ Warning: Online calculators use oversimplified formulas and cannot accurately
-                  predict real-world performance. Not recommended for actual build planning.
-                </p>
               </m.div>
             </div>
           </div>
@@ -739,38 +655,26 @@ export default function ComparisonPage(): React.ReactElement {
             >
               <h2 className="font-mono text-3xl font-bold mb-6 text-center">THE BOTTOM LINE</h2>
               <div className="space-y-4 text-text-secondary">
-                <p className="text-lg">
+                <p className="text-lg">{definition}</p>
+                <p>{accuracyParagraph}</p>
+                <p>
                   <strong className="text-white">
-                    PISTON delivers 95%+ of professional simulation capability
+                    Use PISTON to compare builds and understand trends, not instead of a dyno.
                   </strong>{' '}
-                  for less than 1% of the cost. It uses the same physics-based modeling, validation
-                  methodology, and accuracy standards as tools costing $10,000-$15,000+ per year.
-                </p>
-                <p>
-                  The main differences? GT-POWER and Ricardo WAVE have advanced features like 3D CFD
-                  integration, emissions modeling, and decades of OEM validation data. They&apos;re
-                  designed for enterprise R&D departments with large budgets.
-                </p>
-                <p>
-                  <strong className="text-white">
-                    For engine builders, tuners, enthusiasts, and small teams
-                  </strong>
-                  , PISTON provides everything you need: thermodynamic accuracy, real parts data,
-                  dyno validation, and user-friendly interface at a price that makes sense.
+                  Confirm the numbers that matter on a real dynamometer.
                 </p>
               </div>
               <div className="mt-8 text-center">
-                <a
-                  href="/download"
+                <Link
+                  href="/download/"
                   className="inline-block px-8 py-4 bg-accent-primary hover:bg-accent-secondary border-2 border-dashed border-accent-primary hover:border-accent-secondary font-mono font-bold uppercase transition-all duration-200 hover:scale-105"
                 >
-                  Download PISTON Free
-                </a>
-                <p className="text-sm text-text-tertiary mt-4">
-                  Free during alpha for personal and commercial use
-                </p>
+                  Download for Windows (free)
+                </Link>
               </div>
             </m.div>
+            {/* Platform line: kept outside the motion wrappers so it is visible without JavaScript */}
+            <p className="text-center text-sm text-text-tertiary mt-4">{platformLine}</p>
           </div>
         </section>
       </main>
