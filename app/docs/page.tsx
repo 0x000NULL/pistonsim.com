@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { m } from 'framer-motion'
 import {
   FaRocket,
@@ -20,6 +21,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
 import { fadeInUp } from '@/lib/animations'
+import { release, accuracyParagraph, freeAnswer, platformLine } from '@/lib/release'
 
 interface DocSection {
   id: string
@@ -47,41 +49,52 @@ export default function DocsPage(): React.ReactElement {
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Installation</h3>
             <p className="text-text-secondary mb-4">
-              Download PISTON for your platform from the{' '}
-              <a
-                href="/download"
+              Download the Windows installer or the portable ZIP from the{' '}
+              <Link
+                href="/download/"
                 className="text-accent-primary hover:text-accent-tertiary underline"
               >
                 download page
-              </a>
-              . Follow the platform-specific installation instructions for Windows, macOS, or Linux.
+              </Link>
+              . The download includes a GUI (
+              <code className="text-accent-tertiary px-1">bin\piston-gui.exe</code>) and a
+              command-line tool (<code className="text-accent-tertiary px-1">bin\piston.exe</code>).
             </p>
+            <p className="text-sm text-text-tertiary mb-4">{platformLine}</p>
             <div className="bg-background-secondary p-4 border-l-4 border-accent-primary">
               <p className="text-sm">
                 <strong>System Requirements:</strong>
               </p>
               <ul className="text-sm text-text-secondary mt-2 space-y-1">
-                <li>• Dual-core CPU 2.0 GHz+ (quad-core 3.0 GHz+ recommended)</li>
-                <li>• 4 GB RAM minimum (8 GB+ recommended)</li>
-                <li>• 200 MB disk space (500 MB+ for simulation data)</li>
-                <li>• OpenGL 3.3+ compatible graphics</li>
+                <li>• 64-bit Windows</li>
+                <li>• x86-64 CPU with SSE4.2 and POPCNT (the x86-64-v2 baseline)</li>
+                <li>• OpenGL 3.3 for the GUI; the command-line tool needs no GPU</li>
+                <li>• About 20 MB of disk space</li>
               </ul>
             </div>
           </div>
 
           <div>
-            <h3 className="font-mono text-xl font-bold mb-3">Quick Start: 5-Minute Tutorial</h3>
+            <h3 className="font-mono text-xl font-bold mb-3">Your First Simulation</h3>
+            <p className="text-text-secondary mb-4">
+              In the GUI, open <strong>File → Load Example</strong>, pick an engine and choose{' '}
+              <strong>Simulation → Run Simulation</strong>. The steps below do the same with the
+              command-line tool.
+            </p>
             <div className="space-y-4">
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold mb-2 flex items-center gap-2">
                   <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
                     1
                   </span>
-                  Launch PISTON
+                  Open PowerShell in the PISTON Folder
                 </h4>
                 <p className="text-text-secondary text-sm">
-                  Open the application from your system&apos;s launcher. The CLI interface will
-                  appear (GUI coming in Phase 2).
+                  Use the unzipped folder, or{' '}
+                  <code className="text-accent-tertiary px-1">C:\Program Files\PISTON</code> if you
+                  used the installer. Program Files is not writable without administrator rights, so
+                  the commands below write to your home folder (
+                  <code className="text-accent-tertiary px-1">$HOME</code>).
                 </p>
               </div>
 
@@ -90,13 +103,17 @@ export default function DocsPage(): React.ReactElement {
                   <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
                     2
                   </span>
-                  Load Sample Engine
+                  Check a Bundled Engine
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">
-                  $ piston load --engine ls3_stock
+                  bin\piston.exe validate -c data\engines\ford_coyote_50.json
                 </code>
                 <p className="text-text-secondary text-sm mt-2">
-                  Loads the GM LS3 6.2L V8 with factory specifications.
+                  Loads the Ford Coyote 5.0 configuration and prints{' '}
+                  <code className="text-accent-tertiary px-1">
+                    [OK] Configuration is VALID: Ford Coyote 5.0
+                  </code>
+                  .
                 </p>
               </div>
 
@@ -108,10 +125,11 @@ export default function DocsPage(): React.ReactElement {
                   Run Simulation
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">
-                  $ piston simulate --rpm-range 1000:7000 --step 250
+                  bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o $HOME\coyote.csv
                 </code>
                 <p className="text-text-secondary text-sm mt-2">
-                  Simulates across RPM range from 1000 to 7000 RPM in 250 RPM increments.
+                  Sweeps the engine to its redline (7500 RPM for the Coyote), prints torque and
+                  power at each step and the peaks, and writes the curve to coyote.csv.
                 </p>
               </div>
 
@@ -120,14 +138,15 @@ export default function DocsPage(): React.ReactElement {
                   <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
                     4
                   </span>
-                  View & Export Results
+                  Write a Report
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">
-                  $ piston results --show
-                  <br />$ piston export --format csv --output results.csv
+                  bin\piston.exe report -c data\engines\ford_coyote_50.json -o $HOME\coyote.html
                 </code>
                 <p className="text-text-secondary text-sm mt-2">
-                  Display results in terminal and export to CSV for analysis in Excel, MATLAB, etc.
+                  Writes a self-contained HTML report with the engine spec, the curve and the peaks.{' '}
+                  <code className="text-accent-tertiary px-1">bin\piston.exe --help</code> lists
+                  every command.
                 </p>
               </div>
             </div>
@@ -145,7 +164,16 @@ export default function DocsPage(): React.ReactElement {
               <li>
                 • Learn about the <strong>Parts Database</strong> to customize your build
               </li>
-              <li>• Join the Discord community for tips and support</li>
+              <li>
+                • Read the{' '}
+                <Link
+                  href="/faq/"
+                  className="text-accent-primary hover:text-accent-tertiary underline"
+                >
+                  FAQ
+                </Link>{' '}
+                for platform, accuracy and licence questions
+              </li>
             </ul>
           </div>
         </div>
@@ -155,14 +183,24 @@ export default function DocsPage(): React.ReactElement {
       id: 'user-manual',
       title: 'User Manual',
       icon: FaBook,
-      description: 'Complete command reference and features',
+      description: 'The command-line tool and its output',
       content: (
         <div className="space-y-6">
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Command Line Interface</h3>
             <p className="text-text-secondary mb-4">
-              PISTON currently operates via command-line interface (CLI). A graphical user interface
-              (GUI) is planned for Phase 2.
+              The GUI has configuration, results, live dashboard, parts, comparison and settings
+              panels. It is alpha: unvalidated and incomplete (
+              <Link
+                href="/faq/#gui"
+                className="text-accent-primary hover:text-accent-tertiary underline"
+              >
+                more about the GUI
+              </Link>
+              ). This manual covers the command-line tool,{' '}
+              <code className="text-accent-tertiary px-1">bin\piston.exe</code>. Run it from
+              PowerShell in the PISTON folder, and write output files to your home folder as the
+              examples do.
             </p>
           </div>
 
@@ -171,54 +209,59 @@ export default function DocsPage(): React.ReactElement {
             <div className="space-y-4">
               {[
                 {
-                  command: 'piston load',
-                  description: 'Load an engine configuration',
-                  usage: 'piston load --engine [engine_id] | --file [path]',
+                  command: 'validate',
+                  description: 'Check an engine configuration file',
+                  usage: 'bin\\piston.exe validate -c <config.json> [-v]',
+                  examples: ['bin\\piston.exe validate -c data\\engines\\ford_coyote_50.json'],
+                },
+                {
+                  command: 'simulate',
+                  description:
+                    'Run a dyno simulation and print the curve and peaks; -o also writes the curve to a CSV file',
+                  usage:
+                    'bin\\piston.exe simulate -c <config.json> [-o <curve.csv>] [--rpm-start <rpm>] [--rpm-end <rpm>] [--correction <standard>]',
                   examples: [
-                    'piston load --engine ls3_stock',
-                    'piston load --engine k20a_type_r',
-                    'piston load --file ./my_build.json',
+                    'bin\\piston.exe simulate -c data\\engines\\ford_coyote_50.json -o $HOME\\coyote.csv',
+                    'bin\\piston.exe simulate -c data\\engines\\ls3_stock.json --rpm-start 2000 --rpm-end 6500',
                   ],
                 },
                 {
-                  command: 'piston simulate',
-                  description: 'Run engine simulation',
-                  usage: 'piston simulate --rpm-range [min]:[max] --step [increment]',
+                  command: 'report',
+                  description:
+                    'Write a self-contained HTML report (spec, curve, peaks) for a configuration',
+                  usage:
+                    'bin\\piston.exe report -c <config.json> [-o <report.html>] [--rpm-start <rpm>] [--rpm-end <rpm>] [--correction <standard>]',
                   examples: [
-                    'piston simulate --rpm-range 1000:7000 --step 250',
-                    'piston simulate --rpm-range 2000:9000 --step 500',
+                    'bin\\piston.exe report -c data\\engines\\ford_coyote_50.json -o $HOME\\coyote.html',
                   ],
                 },
                 {
-                  command: 'piston results',
-                  description: 'Display simulation results',
-                  usage: 'piston results --show [--verbose]',
-                  examples: ['piston results --show', 'piston results --show --verbose'],
-                },
-                {
-                  command: 'piston export',
-                  description: 'Export results to file',
-                  usage: 'piston export --format [csv|json] --output [path]',
+                  command: 'run',
+                  description: 'Simulate an inertia-dyno pull and write the results to CSV or JSON',
+                  usage: 'bin\\piston.exe run -c <config.json> -o <file> [--format csv|json|both]',
                   examples: [
-                    'piston export --format csv --output results.csv',
-                    'piston export --format json --output data.json',
+                    'bin\\piston.exe run -c data\\engines\\ford_coyote_50.json -o $HOME\\run.json --format json',
                   ],
                 },
                 {
-                  command: 'piston parts',
-                  description: 'Browse available parts database',
-                  usage: 'piston parts --list [--family [family_name]]',
-                  examples: [
-                    'piston parts --list',
-                    'piston parts --list --family gm_ls',
-                    'piston parts --list --family honda_k',
-                  ],
+                  command: 'export',
+                  description:
+                    'Convert a results file written by run between CSV and JSON; the format comes from the -o extension',
+                  usage: 'bin\\piston.exe export -i <results file> -o <output.csv|output.json>',
+                  examples: ['bin\\piston.exe export -i $HOME\\run.json -o $HOME\\run.csv'],
                 },
                 {
-                  command: 'piston validate',
-                  description: 'Check configuration for compatibility issues',
-                  usage: 'piston validate',
-                  examples: ['piston validate'],
+                  command: 'parts',
+                  description:
+                    'Query the bundled parts catalogue (list, search, show, compatible) or apply catalogued parts to an engine config; see the Parts Database Guide below',
+                  usage: 'bin\\piston.exe parts <list|search|show|compatible|apply>',
+                  examples: [] as string[],
+                },
+                {
+                  command: 'version',
+                  description: 'Print the version; include it in bug reports',
+                  usage: 'bin\\piston.exe version [-v]',
+                  examples: ['bin\\piston.exe version'],
                 },
               ].map((cmd, index) => (
                 <div key={index} className="border-2 border-dashed border-border p-4">
@@ -230,54 +273,73 @@ export default function DocsPage(): React.ReactElement {
                       {cmd.usage}
                     </code>
                   </div>
-                  <div>
-                    <p className="text-xs text-text-tertiary mb-1">Examples:</p>
-                    {cmd.examples.map((example, i) => (
-                      <code
-                        key={i}
-                        className="block bg-black text-accent-tertiary p-2 font-mono text-xs mb-1"
-                      >
-                        $ {example}
-                      </code>
-                    ))}
-                  </div>
+                  {cmd.examples.length > 0 && (
+                    <div>
+                      <p className="text-xs text-text-tertiary mb-1">Examples:</p>
+                      {cmd.examples.map((example, i) => (
+                        <code
+                          key={i}
+                          className="block bg-black text-accent-tertiary p-2 font-mono text-xs mb-1"
+                        >
+                          {example}
+                        </code>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
+            <p className="text-text-secondary text-sm mt-4">
+              <code className="text-accent-tertiary px-1">bin\piston.exe --help</code> lists every
+              command, including <code className="text-accent-tertiary px-1">optimize</code>,{' '}
+              <code className="text-accent-tertiary px-1">validate-dyno</code> and{' '}
+              <code className="text-accent-tertiary px-1">wizard</code>;{' '}
+              <code className="text-accent-tertiary px-1">bin\piston.exe --help-all</code> shows the
+              help for every command.
+            </p>
           </div>
 
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Understanding Output</h3>
             <div className="bg-background-secondary p-4">
-              <h4 className="font-mono font-bold mb-3">Sample Output:</h4>
+              <h4 className="font-mono font-bold mb-3">
+                Sample output (Ford Coyote 5.0, PISTON {release.version}):
+              </h4>
               <pre className="bg-black text-accent-tertiary p-4 font-mono text-xs overflow-x-auto">
-                {`RPM    | Power (HP) | Torque (lb-ft) | BSFC (g/kWh) | VE (%)
--------|------------|----------------|--------------|--------
-1000   | 23.5       | 123.2          | 285.3        | 62.1
-1500   | 48.7       | 170.4          | 268.7        | 71.4
-2000   | 79.3       | 208.1          | 255.2        | 78.8
+                {`> bin\\piston.exe simulate -c data\\engines\\ford_coyote_50.json
 ...
-5500   | 412.8      | 393.9          | 242.1        | 89.3
-6000   | 430.2      | 376.5          | 245.8        | 87.2
+     RPM  Torque(Nm)Torque(ft-lb)   Power(HP)
+--------------------------------------------
+    1000        91.1        67.2        12.8
+    1250       130.6        96.3        22.9
+    1500       196.9       145.3        41.5
+...
+    7000       469.7       346.5       461.7
+    7250       455.0       335.6       463.2
+    7500       439.7       324.3       463.1
 
-Validation Metrics:
-- Peak Power: 430.2 HP @ 6000 RPM
-- Peak Torque: 424.3 lb-ft @ 4400 RPM
-- Error vs Dyno: 6.2%
-- R² Correlation: 0.987`}
+[OK] Peak Power:  463.2 HP @ 7250 RPM
+[OK] Peak Torque: 389.3 lb-ft (527.8 Nm) @ 5250 RPM`}
               </pre>
               <div className="mt-4 text-sm text-text-secondary space-y-2">
                 <p>
-                  <strong>Power (HP):</strong> Brake horsepower at flywheel (SAE J1349 corrected)
+                  <strong>RPM:</strong> Engine speed. The sweep ends at the engine&apos;s redline
+                  unless you pass <code className="text-accent-tertiary px-1">--rpm-end</code>.
                 </p>
                 <p>
-                  <strong>Torque (lb-ft):</strong> Engine torque output
+                  <strong>Torque (Nm, ft-lb):</strong> Engine torque in newton-metres and pound-feet
                 </p>
                 <p>
-                  <strong>BSFC (g/kWh):</strong> Brake Specific Fuel Consumption (lower is better)
+                  <strong>Power (HP):</strong> Power in horsepower
                 </p>
                 <p>
-                  <strong>VE (%):</strong> Volumetric Efficiency
+                  <strong>Correction:</strong>{' '}
+                  <code className="text-accent-tertiary px-1">--correction</code> on{' '}
+                  <code className="text-accent-tertiary px-1">simulate</code> and{' '}
+                  <code className="text-accent-tertiary px-1">report</code> picks a correction
+                  standard: SAE_J1349, DIN_70020, JIS, ECE, ISO_1585, NONE or STD. Without it,{' '}
+                  <code className="text-accent-tertiary px-1">report</code> labels its output
+                  &quot;correction: None (uncorrected)&quot;.
                 </p>
               </div>
             </div>
@@ -295,67 +357,55 @@ Validation Metrics:
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Engine Configuration File</h3>
             <p className="text-text-secondary mb-4">
-              Engine configurations are stored in JSON format. You can create custom configurations
-              or modify existing ones.
+              An engine is a JSON file. The bundled engines are in{' '}
+              <code className="text-accent-tertiary px-1">data\engines</code>: copy one, change one
+              section at a time and check it with{' '}
+              <code className="text-accent-tertiary px-1">validate</code>.{' '}
+              <code className="text-accent-tertiary px-1">bin\piston.exe wizard</code> builds a new
+              configuration interactively from a bundled engine of the same class.
             </p>
             <div className="bg-background-secondary p-4">
-              <h4 className="font-mono font-bold mb-3">Sample Configuration (LS3 Stock):</h4>
+              <h4 className="font-mono font-bold mb-3">
+                Excerpt from data\engines\ls3_stock.json (some keys omitted):
+              </h4>
               <pre className="bg-black text-accent-tertiary p-4 font-mono text-xs overflow-x-auto">
                 {`{
-  "engine": {
-    "id": "ls3_stock",
-    "name": "GM LS3 6.2L V8 Stock",
-    "family": "gm_ls",
-
-    "basic": {
-      "cylinders": 8,
-      "displacement_liters": 6.162,
-      "bore_mm": 103.25,
-      "stroke_mm": 92.0,
-      "compression_ratio": 10.7,
-      "rod_length_mm": 155.65,
-      "firing_order": "1-8-7-2-6-5-4-3"
-    },
-
-    "cylinder_head": {
-      "part_id": "gm_ls3_243_head",
-      "intake_valve_diameter_mm": 55.0,
-      "exhaust_valve_diameter_mm": 45.0,
-      "combustion_chamber_cc": 68.0
-    },
-
-    "camshaft": {
-      "part_id": "gm_ls3_stock_cam",
-      "intake_duration_deg": 204.0,
-      "exhaust_duration_deg": 211.0,
-      "intake_lift_mm": 14.0,
-      "exhaust_lift_mm": 14.2,
-      "lsa_deg": 116.5
-    },
-
-    "intake": {
-      "manifold_id": "gm_ls3_stock_intake",
-      "throttle_diameter_mm": 90.0,
-      "plenum_volume_cc": 11000
-    },
-
-    "exhaust": {
-      "manifold_id": "gm_ls3_stock_headers",
-      "primary_diameter_mm": 44.5,
-      "primary_length_mm": 800
-    },
-
-    "fuel": {
-      "type": "gasoline_91_octane",
-      "afr_stoich": 14.7
-    },
-
-    "environment": {
-      "temperature_f": 77.0,
-      "pressure_inhg": 29.92,
-      "humidity_percent": 0.0
-    }
-  }
+  "name": "LS3",
+  "manufacturer": "General Motors",
+  "family": "GM Gen IV Small Block",
+  "geometry": {
+    "cylinders": 8,
+    "layout": "v",
+    "bore_mm": 103.25,
+    "stroke_mm": 92.0,
+    "compression_ratio": 10.7,
+    "connecting_rod_length_mm": 158.75,
+    "pin_offset_mm": 0.0,
+    "firing_order": [1, 8, 7, 2, 6, 5, 4, 3]
+  },
+  "valvetrain": {
+    "intake_valve_diameter_mm": 55.0,
+    "exhaust_valve_diameter_mm": 49.0,
+    "intake_valves_per_cylinder": 1,
+    "exhaust_valves_per_cylinder": 1,
+    "intake_cam_duration_deg": 204.0,
+    "exhaust_cam_duration_deg": 211.0,
+    "lobe_separation_angle_deg": 116.0,
+    "intake_centerline_deg": 115.0,
+    "head_type": "performance_2v"
+  },
+  "fuel": {
+    "type": "gasoline91",
+    "density_kg_per_L": 0.73,
+    "stoichiometric_ratio": 14.7,
+    "lower_heating_value_J_per_kg": 43500000.0
+  },
+  "operating_limits": {
+    "idle_rpm": 650.0,
+    "redline_rpm": 6600.0,
+    ...
+  },
+  ...
 }`}
               </pre>
             </div>
@@ -366,112 +416,91 @@ Validation Metrics:
             <div className="space-y-4">
               {[
                 {
-                  section: 'Basic',
+                  section: 'geometry',
                   params: [
-                    {
-                      name: 'cylinders',
-                      type: 'integer',
-                      desc: 'Number of cylinders (4, 6, 8, etc.)',
-                    },
-                    {
-                      name: 'displacement_liters',
-                      type: 'float',
-                      desc: 'Total engine displacement in liters',
-                    },
-                    {
-                      name: 'bore_mm',
-                      type: 'float',
-                      desc: 'Cylinder bore diameter in millimeters',
-                    },
-                    {
-                      name: 'stroke_mm',
-                      type: 'float',
-                      desc: 'Piston stroke length in millimeters',
-                    },
+                    { name: 'cylinders', unit: 'integer', desc: 'Cylinder count' },
+                    { name: 'bore_mm', unit: 'mm', desc: 'Cylinder bore diameter' },
+                    { name: 'stroke_mm', unit: 'mm', desc: 'Crank stroke' },
                     {
                       name: 'compression_ratio',
-                      type: 'float',
-                      desc: 'Static compression ratio (e.g., 10.7:1)',
+                      unit: 'dimensionless',
+                      desc: 'Static geometric compression ratio',
                     },
                     {
-                      name: 'rod_length_mm',
-                      type: 'float',
-                      desc: 'Connecting rod center-to-center length',
+                      name: 'connecting_rod_length_mm',
+                      unit: 'mm',
+                      desc: 'Center-to-center rod length',
+                    },
+                    {
+                      name: 'firing_order',
+                      unit: 'array of integers',
+                      desc: 'Cylinder firing sequence; its length must equal the cylinder count',
                     },
                   ],
                 },
                 {
-                  section: 'Cylinder Head',
+                  section: 'valvetrain',
                   params: [
-                    { name: 'part_id', type: 'string', desc: 'Reference to parts database entry' },
                     {
                       name: 'intake_valve_diameter_mm',
-                      type: 'float',
-                      desc: 'Intake valve diameter',
+                      unit: 'mm',
+                      desc: 'Per-valve intake head diameter',
                     },
                     {
                       name: 'exhaust_valve_diameter_mm',
-                      type: 'float',
-                      desc: 'Exhaust valve diameter',
+                      unit: 'mm',
+                      desc: 'Per-valve exhaust head diameter',
                     },
                     {
-                      name: 'combustion_chamber_cc',
-                      type: 'float',
-                      desc: 'Chamber volume in cubic centimeters',
+                      name: 'intake_cam_duration_deg',
+                      unit: 'crank degrees',
+                      desc: 'Total intake-valve open duration',
+                    },
+                    {
+                      name: 'exhaust_cam_duration_deg',
+                      unit: 'crank degrees',
+                      desc: 'Total exhaust-valve open duration',
+                    },
+                    {
+                      name: 'lobe_separation_angle_deg',
+                      unit: 'crank degrees',
+                      desc: 'Cam-lobe separation angle (LSA); a larger LSA means less overlap',
                     },
                   ],
                 },
                 {
-                  section: 'Camshaft',
-                  params: [
-                    {
-                      name: 'intake_duration_deg',
-                      type: 'float',
-                      desc: 'Intake duration @ 0.050" lift',
-                    },
-                    {
-                      name: 'exhaust_duration_deg',
-                      type: 'float',
-                      desc: 'Exhaust duration @ 0.050" lift',
-                    },
-                    {
-                      name: 'intake_lift_mm',
-                      type: 'float',
-                      desc: 'Intake valve lift in mm (with rocker ratio)',
-                    },
-                    { name: 'exhaust_lift_mm', type: 'float', desc: 'Exhaust valve lift in mm' },
-                    { name: 'lsa_deg', type: 'float', desc: 'Lobe separation angle in degrees' },
-                  ],
-                },
-                {
-                  section: 'Fuel',
+                  section: 'fuel',
                   params: [
                     {
                       name: 'type',
-                      type: 'string',
-                      desc: 'Fuel type: gasoline_91_octane, gasoline_93_octane, e85',
+                      unit: 'string',
+                      desc: 'A label such as "gasoline91"; it does not switch any model',
                     },
                     {
-                      name: 'afr_stoich',
-                      type: 'float',
-                      desc: 'Stoichiometric air-fuel ratio (14.7 for gasoline)',
+                      name: 'density_kg_per_L',
+                      unit: 'kg/L',
+                      desc: 'Mass density at standard conditions',
+                    },
+                    {
+                      name: 'stoichiometric_ratio',
+                      unit: 'dimensionless',
+                      desc: 'Mass air/fuel ratio for complete combustion (about 14.7 for gasoline)',
+                    },
+                    {
+                      name: 'lower_heating_value_J_per_kg',
+                      unit: 'J/kg',
+                      desc: 'Energy released per unit mass, lower-heating-value basis (J/kg, not MJ/kg)',
                     },
                   ],
                 },
                 {
-                  section: 'Environment',
+                  section: 'operating_limits',
                   params: [
                     {
-                      name: 'temperature_f',
-                      type: 'float',
-                      desc: 'Ambient temperature in Fahrenheit (for SAE correction)',
+                      name: 'redline_rpm',
+                      unit: 'rpm',
+                      desc: "The engine's rev limit, and the default sweep end for run, simulate, report and optimize",
                     },
-                    {
-                      name: 'pressure_inhg',
-                      type: 'float',
-                      desc: 'Barometric pressure in inches of mercury',
-                    },
-                    { name: 'humidity_percent', type: 'float', desc: 'Relative humidity (0-100%)' },
                   ],
                 },
               ].map((section, index) => (
@@ -483,7 +512,7 @@ Validation Metrics:
                     {section.params.map((param, i) => (
                       <div key={i} className="text-sm">
                         <code className="text-accent-tertiary font-mono">{param.name}</code>
-                        <span className="text-text-tertiary ml-2">({param.type})</span>
+                        <span className="text-text-tertiary ml-2">({param.unit})</span>
                         <p className="text-text-secondary ml-4 mt-1">{param.desc}</p>
                       </div>
                     ))}
@@ -491,15 +520,22 @@ Validation Metrics:
                 </div>
               ))}
             </div>
+            <p className="text-text-secondary text-sm mt-4">
+              <code className="text-accent-tertiary px-1">simulate</code> takes ambient conditions
+              as options: <code className="text-accent-tertiary px-1">--ambient-temp</code> (K),{' '}
+              <code className="text-accent-tertiary px-1">--ambient-pressure</code> (Pa) or{' '}
+              <code className="text-accent-tertiary px-1">--altitude</code> (m), and{' '}
+              <code className="text-accent-tertiary px-1">--humidity</code> (0–1).
+            </p>
           </div>
 
           <div className="bg-background-secondary border-l-4 border-accent-primary p-4">
             <p className="text-sm flex items-start gap-2">
               <FaExclamationTriangle className="text-accent-primary mt-1 flex-shrink-0" />
               <span>
-                <strong>Important:</strong> Always run{' '}
-                <code className="text-accent-tertiary px-1">piston validate</code> after modifying
-                configurations to check for compatibility issues and physical constraints.
+                <strong>Important:</strong> Run{' '}
+                <code className="text-accent-tertiary px-1">validate</code> after you edit a
+                configuration. An unknown or misspelt key is a load error that names the key.
               </span>
             </p>
           </div>
@@ -510,77 +546,76 @@ Validation Metrics:
       id: 'parts-database',
       title: 'Parts Database Guide',
       icon: FaDatabase,
-      description: 'Using real parts and compatibility',
+      description: 'Bundled engines, fuels and the parts catalogue',
       content: (
         <div className="space-y-6">
           <div>
-            <h3 className="font-mono text-xl font-bold mb-3">Available Parts Families</h3>
+            <h3 className="font-mono text-xl font-bold mb-3">What&apos;s in the Download</h3>
             <p className="text-text-secondary mb-4">
-              PISTON includes 50+ real parts from major manufacturers with validated specifications.
+              Release {release.version} bundles {release.contents.engines} engine configurations,{' '}
+              {release.contents.fuels} fuels and a {release.contents.parts}-part catalogue. The
+              parts data is alpha and is still being audited.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="border-2 border-dashed border-accent-primary p-4">
-                <h4 className="font-mono font-bold mb-2">GM LS Family</h4>
+                <h4 className="font-mono font-bold mb-2">{release.contents.engines} Engines</h4>
                 <ul className="text-sm text-text-secondary space-y-1">
-                  <li>• LS1 (5.7L)</li>
-                  <li>• LS2 (6.0L)</li>
-                  <li>• LS3 (6.2L)</li>
-                  <li>• LS7 (7.0L)</li>
-                  <li>• LSA (6.2L SC)</li>
-                  <li>• LS9 (6.2L SC)</li>
-                  <li>• LT1 (6.2L DI)</li>
-                  <li>• LT4 (6.2L SC DI)</li>
+                  <li>• GM LS1, LS3 and LT4</li>
+                  <li>• Ford Coyote 5.0 and Flathead V8</li>
+                  <li>• Honda B18C, F20C, K20A and K24A2</li>
+                  <li>• Toyota 2JZ-GTE and 4A-GE</li>
+                  <li>• Nissan RB26DETT, BMW S54, Mazda BP</li>
+                  <li>• Three diesels (partial support, not validated)</li>
                 </ul>
               </div>
               <div className="border-2 border-dashed border-accent-primary p-4">
-                <h4 className="font-mono font-bold mb-2">Honda B/K Series</h4>
+                <h4 className="font-mono font-bold mb-2">{release.contents.parts} Parts</h4>
                 <ul className="text-sm text-text-secondary space-y-1">
-                  <li>• B16A (1.6L VTEC)</li>
-                  <li>• B18C (1.8L VTEC)</li>
-                  <li>• K20A (2.0L i-VTEC)</li>
-                  <li>• K24A (2.4L i-VTEC)</li>
-                  <li>• Turbo applications</li>
+                  <li>• Engine blocks and cylinder heads</li>
+                  <li>• Pistons, connecting rods and crankshafts</li>
+                  <li>• Camshafts and intake manifolds</li>
+                  <li>• Turbochargers and superchargers</li>
                 </ul>
               </div>
               <div className="border-2 border-dashed border-accent-primary p-4">
-                <h4 className="font-mono font-bold mb-2">Small Block Chevy</h4>
+                <h4 className="font-mono font-bold mb-2">{release.contents.fuels} Fuels</h4>
                 <ul className="text-sm text-text-secondary space-y-1">
-                  <li>• 350 (5.7L)</li>
-                  <li>• 383 Stroker</li>
-                  <li>• Classic components</li>
-                  <li>• Aftermarket parts</li>
+                  <li>• 87, 89, 91 and 93 AKI pump gasoline</li>
+                  <li>• Race gas (100 and 110) and avgas 100LL</li>
+                  <li>• E85, ethanol, methanol and nitromethane</li>
+                  <li>• Propane, CNG, hydrogen and diesel</li>
                 </ul>
               </div>
             </div>
+            <p className="text-text-secondary text-sm mt-4">
+              The engines are in <code className="text-accent-tertiary px-1">data\engines</code> and
+              the fuels in <code className="text-accent-tertiary px-1">data\fuels</code>. See also{' '}
+              <Link
+                href="/faq/#engines-and-parts"
+                className="text-accent-primary hover:text-accent-tertiary underline"
+              >
+                which engines and parts are included
+              </Link>
+              .
+            </p>
           </div>
 
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Browsing Parts</h3>
-            <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-              $ piston parts --list --family gm_ls
-            </code>
+            <p className="text-text-secondary mb-3">
+              Each of these is a subcommand of{' '}
+              <code className="text-accent-tertiary px-1">bin\piston.exe parts</code>. Their options
+              are in{' '}
+              <code className="text-accent-tertiary px-1">docs\user_guide\parts_selection.md</code>{' '}
+              in the download.
+            </p>
             <div className="mt-3 bg-background-secondary p-4">
-              <pre className="text-accent-tertiary font-mono text-xs">
-                {`GM LS Family Parts Database:
-
-CYLINDER HEADS:
-- gm_ls3_243_head      LS3 243 Casting (68cc, 2.16"/1.59" valves)
-- gm_ls7_ls7_head      LS7 Titanium Intake (70cc, 2.20"/1.61" valves)
-- gm_lsa_blower_head   LSA Supercharged Head (68cc, reinforced)
-
-CAMSHAFTS:
-- gm_ls3_stock_cam     LS3 Stock (204°/211° @ .050", .551"/.522" lift)
-- gm_ls7_stock_cam     LS7 Stock (211°/230° @ .050", .591"/.604" lift)
-- comp_cams_ls3_stage1 COMP Stage 1 (220°/228° @ .050", .624"/.624" lift)
-
-INTAKE MANIFOLDS:
-- gm_ls3_stock_intake  LS3 Stock Intake (11L plenum, 90mm TB)
-- fast_lsxr_intake     FAST LSXR (13L plenum, 102mm TB, +25hp)
-
-EXHAUST HEADERS:
-- gm_ls3_stock_headers LS3 Factory (1.75" primary, 800mm length)
-- kooks_longtube_175   Kooks Long Tube (1.75" primary, 1200mm)
-- kooks_longtube_188   Kooks Long Tube (1.875" primary, 1200mm)`}
+              <pre className="text-accent-tertiary font-mono text-xs overflow-x-auto">
+                {`list         List parts from database
+search       Search for parts
+show         Show detailed part information
+apply        Apply catalogued parts to an engine config and write the result
+compatible   Find compatible parts`}
               </pre>
             </div>
           </div>
@@ -588,71 +623,43 @@ EXHAUST HEADERS:
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Compatibility Checking</h3>
             <p className="text-text-secondary mb-3">
-              PISTON automatically validates part compatibility based on:
+              PISTON&apos;s compatibility checker tests a combination of parts for:
             </p>
             <ul className="space-y-2 text-text-secondary">
               <li className="flex items-start gap-2">
                 <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
                 <span>
-                  <strong>Bore Spacing:</strong> Ensures heads fit block architecture
+                  <strong>Head to Block:</strong> Bore within 0.5 mm and bore spacing within 1.0 mm
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
                 <span>
-                  <strong>Valve Clearance:</strong> Prevents piston-to-valve contact
+                  <strong>Rod Ratio:</strong> Warns when the rod length is unusual for the stroke
+                  and rejects unreasonable combinations
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
                 <span>
-                  <strong>Port Matching:</strong> Flags mismatched intake/exhaust ports
+                  <strong>Deck Height:</strong> Checks that the crank, rod and piston stack fits the
+                  block&apos;s deck height
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
                 <span>
-                  <strong>Physical Fitment:</strong> Checks mounting patterns and bolt holes
+                  <strong>Bearings and Pins:</strong> Main and rod bearings, and wrist pins, must
+                  match within 0.05 mm
                 </span>
               </li>
             </ul>
-            <div className="mt-4 bg-background-secondary p-4">
-              <h4 className="font-mono font-bold mb-2">Example Validation Output:</h4>
-              <pre className="bg-black text-accent-tertiary p-3 font-mono text-xs">
-                {`$ piston validate
-
-✓ Configuration Valid
-
-Compatibility Report:
-✓ Cylinder head fits block (LS3 4.065" bore spacing)
-✓ Piston-to-valve clearance: 0.120" (minimum 0.080")
-✓ Intake manifold port match: Good
-⚠ Header primary diameter: 1.75" (consider 1.875" for >450hp)
-
-Recommendations:
-• Consider FAST LSXR intake for +25hp gain
-• Headers are adequate for current power level
-• Camshaft duration well-suited for street use`}
-              </pre>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-mono text-xl font-bold mb-3">Custom Parts (Coming Soon)</h3>
-            <div className="bg-background-secondary border-l-4 border-accent-tertiary p-4">
-              <p className="text-sm text-text-secondary">
-                Custom part creation is planned for a future release. You&apos;ll be able to define
-                your own parts with custom specifications or import parts data from manufacturers.
-                Stay tuned for updates on the{' '}
-                <a
-                  href="/changelog"
-                  className="text-accent-primary hover:text-accent-tertiary underline"
-                >
-                  changelog
-                </a>
-                .
-              </p>
-            </div>
+            <p className="text-text-secondary text-sm mt-4">
+              <code className="text-accent-tertiary px-1">parts compatible</code> finds the cylinder
+              heads that fit an engine block, and{' '}
+              <code className="text-accent-tertiary px-1">parts apply</code> writes catalogued parts
+              into an engine config only if the whole build validates.
+            </p>
           </div>
         </div>
       ),
@@ -667,7 +674,8 @@ Recommendations:
           <div>
             <h3 className="font-mono text-xl font-bold mb-3">Export Formats</h3>
             <p className="text-text-secondary mb-4">
-              PISTON supports CSV and JSON export formats for integration with external tools.
+              PISTON writes the curve to CSV, full results to CSV or JSON, and one-page HTML
+              reports.
             </p>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="border-2 border-dashed border-border p-4">
@@ -676,14 +684,14 @@ Recommendations:
                   Universal format for Excel, Google Sheets, MATLAB, Python pandas, R, etc.
                 </p>
                 <code className="block bg-black text-accent-tertiary p-2 font-mono text-xs mb-2">
-                  $ piston export --format csv --output results.csv
+                  bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o $HOME\coyote.csv
                 </code>
                 <div className="bg-background-secondary p-2 mt-2">
                   <pre className="text-xs font-mono">
-                    {`RPM,Power_HP,Torque_lbft,BSFC,VE
-1000,23.5,123.2,285.3,62.1
-1500,48.7,170.4,268.7,71.4
-2000,79.3,208.1,255.2,78.8
+                    {`RPM,Torque_Nm,Torque_lbft,Power_HP
+1000.00,91.13,67.21,12.80
+1250.00,130.62,96.34,22.93
+1500.00,196.94,145.26,41.49
 ...`}
                   </pre>
                 </div>
@@ -692,26 +700,30 @@ Recommendations:
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold text-accent-primary mb-2">JSON Export</h4>
                 <p className="text-sm text-text-secondary mb-3">
-                  Structured data for programming languages and APIs.
+                  <code className="text-accent-tertiary px-1">run</code> simulates an inertia-dyno
+                  pull and writes its results as CSV or JSON.{' '}
+                  <code className="text-accent-tertiary px-1">export</code> converts a{' '}
+                  <code className="text-accent-tertiary px-1">run</code> results file between the
+                  two, taking the format from the{' '}
+                  <code className="text-accent-tertiary px-1">-o</code> extension.
                 </p>
-                <code className="block bg-black text-accent-tertiary p-2 font-mono text-xs mb-2">
-                  $ piston export --format json --output results.json
-                </code>
-                <div className="bg-background-secondary p-2 mt-2">
-                  <pre className="text-xs font-mono">
-                    {`{
-  "engine_id": "ls3_stock",
-  "timestamp": "2024-01-15T10:30:00Z",
-  "results": [{
-    "rpm": 1000,
-    "power_hp": 23.5,
-    "torque_lbft": 123.2,
-    ...
-  }]
-}`}
-                  </pre>
-                </div>
+                <pre className="bg-black text-accent-tertiary p-2 font-mono text-xs mb-2 overflow-x-auto">
+                  {`bin\\piston.exe run -c data\\engines\\ford_coyote_50.json -o $HOME\\run.json --format json
+bin\\piston.exe export -i $HOME\\run.json -o $HOME\\run.csv`}
+                </pre>
               </div>
+            </div>
+
+            <div className="border-2 border-dashed border-border p-4 mt-4">
+              <h4 className="font-mono font-bold text-accent-primary mb-2">HTML Report</h4>
+              <p className="text-sm text-text-secondary mb-3">
+                A self-contained page with the engine spec, the test conditions, peak power and
+                torque, a power and torque chart and the full curve table. Open it in a browser or
+                print it to PDF.
+              </p>
+              <code className="block bg-black text-accent-tertiary p-2 font-mono text-xs">
+                bin\piston.exe report -c data\engines\ford_coyote_50.json -o $HOME\coyote.html
+              </code>
             </div>
           </div>
 
@@ -725,7 +737,8 @@ Recommendations:
                   <li>
                     Export data:{' '}
                     <code className="text-accent-tertiary px-1">
-                      piston export --format csv --output data.csv
+                      bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o
+                      $HOME\coyote.csv
                     </code>
                   </li>
                   <li>Open CSV in Excel or Google Sheets</li>
@@ -747,13 +760,13 @@ Recommendations:
 import matplotlib.pyplot as plt
 
 # Load data
-df = pd.read_csv('results.csv')
+df = pd.read_csv('coyote.csv')
 
 # Plot power curve
 plt.plot(df['RPM'], df['Power_HP'])
 plt.xlabel('RPM')
 plt.ylabel('Power (HP)')
-plt.title('LS3 Power Curve')
+plt.title('Ford Coyote 5.0 Power Curve')
 plt.show()`}
                   </pre>
                 </div>
@@ -765,13 +778,13 @@ plt.show()`}
                   <li>
                     Export PISTON simulation:{' '}
                     <code className="text-accent-tertiary px-1">
-                      piston export --format csv --output sim.csv
+                      bin\piston.exe simulate -c my_engine.json -o $HOME\sim.csv
                     </code>
                   </li>
                   <li>Export real dyno data from your dyno software</li>
                   <li>Load both datasets in Excel/Python</li>
                   <li>Plot on same graph to compare simulated vs. actual</li>
-                  <li>Calculate error metrics and correlation (R²)</li>
+                  <li>Compare peak power, peak torque and the RPM of each</li>
                 </ol>
               </div>
 
@@ -790,24 +803,6 @@ plt.show()`}
               </div>
             </div>
           </div>
-
-          <div className="bg-accent-primary/10 border-2 border-accent-primary p-6">
-            <h4 className="font-mono font-bold mb-3">Coming Soon: Advanced Integrations</h4>
-            <ul className="space-y-2 text-text-secondary text-sm">
-              <li>
-                • <strong>CAD Integration:</strong> Import 3D models for port flow analysis
-              </li>
-              <li>
-                • <strong>ECU Tuning:</strong> Export maps for HP Tuners, EFI Live
-              </li>
-              <li>
-                • <strong>API Access:</strong> Programmatic access for automation
-              </li>
-              <li>
-                • <strong>Cloud Sync:</strong> Save and share configurations online
-              </li>
-            </ul>
-          </div>
         </div>
       ),
     },
@@ -820,13 +815,13 @@ plt.show()`}
         <div className="space-y-6">
           <div>
             <p className="text-text-secondary mb-4">
-              For comprehensive FAQ covering all topics, visit the dedicated{' '}
-              <a
-                href="/faq"
+              For more questions and full answers, see the{' '}
+              <Link
+                href="/faq/"
                 className="text-accent-primary hover:text-accent-tertiary underline font-mono"
               >
                 FAQ page
-              </a>
+              </Link>
               .
             </p>
           </div>
@@ -837,32 +832,57 @@ plt.show()`}
               {[
                 {
                   q: 'How accurate is PISTON?',
-                  a: 'PISTON achieves <7% error when compared to certified dyno data for validated engines (LS3, LSA). Custom configurations may vary depending on how similar they are to validated platforms.',
+                  a: accuracyParagraph,
+                  anchor: 'accuracy',
                 },
                 {
                   q: 'Can I use PISTON for forced induction?',
-                  a: 'Forced induction (turbochargers, superchargers) is coming in Phase 3 of development. Currently, PISTON supports naturally aspirated engines only.',
+                  a: `Partly. Release ${release.version} includes turbocharger and supercharger models with compressor maps, but boosted results are not yet validated.`,
+                  anchor: 'forced-induction',
                 },
                 {
                   q: 'What file format should I use for export?',
-                  a: 'Use CSV for spreadsheet analysis (Excel, Google Sheets) and general compatibility. Use JSON for programming/API integration or when you need structured metadata.',
+                  a: 'CSV (simulate -o) for spreadsheets and plotting, the HTML report (report -o) for a one-page summary, and JSON (run --format json) for scripts. A CSV does not record the test conditions or the correction standard.',
                 },
                 {
-                  q: 'How do I report a bug or request a feature?',
-                  a: 'Report bugs and request features on our GitHub Issues page. Include your configuration file, steps to reproduce, and expected vs. actual results.',
+                  q: 'How do I report a bug?',
+                  a: (
+                    <>
+                      Open an issue on{' '}
+                      <a
+                        href="https://github.com/pistonsim/piston/issues/new?template=bug_report.md"
+                        className="text-accent-primary hover:text-accent-tertiary underline"
+                      >
+                        GitHub
+                      </a>
+                      , or email support@pistonsim.com, with the version (
+                      <code className="text-accent-tertiary px-1">bin\piston.exe version</code>),
+                      what you ran and what happened.
+                    </>
+                  ),
+                  anchor: 'report-a-bug',
                 },
                 {
                   q: 'Is PISTON free to use commercially?',
-                  a: 'Yes, during the alpha phase PISTON is completely free for both personal and commercial use. Future pricing will be announced with at least 30 days notice.',
+                  a: freeAnswer,
+                  anchor: 'is-it-free',
                 },
                 {
-                  q: 'Can I create custom parts?',
-                  a: 'Custom part creation is not available in the current alpha release but is planned for a future update. You can modify existing configurations manually via JSON editing.',
+                  q: 'Can I build my own engine?',
+                  a: 'Yes. Copy a bundled configuration from data\\engines, edit it (see the Configuration Reference above) and check it with validate, or run bin\\piston.exe wizard, which builds one interactively from a bundled engine of the same class.',
                 },
               ].map((faq, index) => (
                 <div key={index} className="border-2 border-dashed border-border p-4">
                   <h4 className="font-mono font-bold mb-2">{faq.q}</h4>
                   <p className="text-text-secondary text-sm">{faq.a}</p>
+                  {faq.anchor && (
+                    <Link
+                      href={`/faq/#${faq.anchor}`}
+                      className="inline-block mt-2 text-accent-primary hover:text-accent-tertiary underline text-sm"
+                    >
+                      Full answer in the FAQ
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -875,12 +895,12 @@ plt.show()`}
                 <FaQuestionCircle className="text-accent-primary" />
                 <span>
                   Check the{' '}
-                  <a
-                    href="/faq"
+                  <Link
+                    href="/faq/"
                     className="text-accent-primary hover:text-accent-tertiary underline"
                   >
                     complete FAQ
-                  </a>{' '}
+                  </Link>{' '}
                   for detailed answers
                 </span>
               </p>
@@ -888,18 +908,26 @@ plt.show()`}
                 <FaBook className="text-accent-primary" />
                 <span>
                   Visit the{' '}
-                  <a
-                    href="/help"
+                  <Link
+                    href="/help/"
                     className="text-accent-primary hover:text-accent-tertiary underline"
                   >
                     Help Center
-                  </a>{' '}
+                  </Link>{' '}
                   for troubleshooting guides
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <span className="text-accent-primary text-lg">💬</span>
-                <span>Join the Discord community for live support</span>
+                <FaExclamationTriangle className="text-accent-primary" />
+                <span>
+                  Report a bug on{' '}
+                  <a
+                    href="https://github.com/pistonsim/piston/issues/new?template=bug_report.md"
+                    className="text-accent-primary hover:text-accent-tertiary underline"
+                  >
+                    GitHub
+                  </a>
+                </span>
               </p>
               <p className="flex items-center gap-2">
                 <span className="text-accent-primary text-lg">📧</span>
@@ -940,7 +968,8 @@ plt.show()`}
               DOCUMENTATION
             </h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12">
-              Complete guide to using PISTON for professional engine simulation
+              Install PISTON, run a simulation from the GUI or the command line, and read the
+              results.
             </p>
           </m.div>
         </section>
@@ -952,6 +981,7 @@ plt.show()`}
               {docSections.map((section, index) => {
                 const Icon = section.icon
                 const isExpanded = expandedSection === section.id
+                const panelId = `${section.id}-panel`
 
                 return (
                   <m.div
@@ -968,6 +998,7 @@ plt.show()`}
                       onClick={() => toggleSection(section.id)}
                       className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors"
                       aria-expanded={isExpanded}
+                      aria-controls={panelId}
                     >
                       <div className="flex items-center gap-4">
                         <Icon className="w-6 h-6 text-accent-primary flex-shrink-0" />
@@ -987,12 +1018,15 @@ plt.show()`}
                       </div>
                     </button>
 
-                    {/* Section Content */}
-                    {isExpanded && (
-                      <div className="p-6 pt-0 border-t-2 border-dashed border-border">
-                        {section.content}
-                      </div>
-                    )}
+                    {/* Section Content: always in the HTML, hidden with a class when collapsed */}
+                    <div
+                      id={panelId}
+                      className={
+                        isExpanded ? 'p-6 pt-0 border-t-2 border-dashed border-border' : 'hidden'
+                      }
+                    >
+                      {section.content}
+                    </div>
                   </m.div>
                 )
               })}
@@ -1019,24 +1053,24 @@ plt.show()`}
                   title="Help Center"
                   description="Detailed guides and troubleshooting resources"
                 >
-                  <a
-                    href="/help"
+                  <Link
+                    href="/help/"
                     className="inline-block mt-4 text-accent-primary hover:text-accent-tertiary font-mono text-sm underline"
                   >
                     Get Help →
-                  </a>
+                  </Link>
                 </Card>
                 <Card
                   icon={FaTerminal}
                   title="Changelog"
                   description="Version history and feature updates"
                 >
-                  <a
-                    href="/changelog"
+                  <Link
+                    href="/changelog/"
                     className="inline-block mt-4 text-accent-primary hover:text-accent-tertiary font-mono text-sm underline"
                   >
                     See Changes →
-                  </a>
+                  </Link>
                 </Card>
               </div>
             </m.div>
