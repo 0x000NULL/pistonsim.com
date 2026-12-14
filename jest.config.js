@@ -22,6 +22,7 @@ const customJestConfig = {
     '!**/out/**',
     '!**/coverage/**',
   ],
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
   testMatch: [
     '**/__tests__/**/*.(test|spec).(js|jsx|ts|tsx)',
     '**/*.(test|spec).(js|jsx|ts|tsx)',
