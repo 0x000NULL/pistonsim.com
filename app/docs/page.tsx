@@ -84,9 +84,12 @@ export default function DocsPage(): React.ReactElement {
             <div className="space-y-4">
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold mb-2 flex items-center gap-2">
-                  <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
+                  <span
+                    className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm"
+                    aria-hidden="true"
+                  >
                     1
-                  </span>
+                  </span>{' '}
                   Open PowerShell in the PISTON Folder
                 </h4>
                 <p className="text-text-secondary text-sm">
@@ -100,9 +103,12 @@ export default function DocsPage(): React.ReactElement {
 
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold mb-2 flex items-center gap-2">
-                  <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
+                  <span
+                    className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm"
+                    aria-hidden="true"
+                  >
                     2
-                  </span>
+                  </span>{' '}
                   Check a Bundled Engine
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">
@@ -119,9 +125,12 @@ export default function DocsPage(): React.ReactElement {
 
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold mb-2 flex items-center gap-2">
-                  <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
+                  <span
+                    className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm"
+                    aria-hidden="true"
+                  >
                     3
-                  </span>
+                  </span>{' '}
                   Run Simulation
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">
@@ -135,9 +144,12 @@ export default function DocsPage(): React.ReactElement {
 
               <div className="border-2 border-dashed border-border p-4">
                 <h4 className="font-mono font-bold mb-2 flex items-center gap-2">
-                  <span className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm">
+                  <span
+                    className="flex items-center justify-center w-6 h-6 bg-accent-primary text-black font-bold rounded-full text-sm"
+                    aria-hidden="true"
+                  >
                     4
-                  </span>
+                  </span>{' '}
                   Write a Report
                 </h4>
                 <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm mt-2">

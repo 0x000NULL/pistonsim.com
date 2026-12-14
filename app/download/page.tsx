@@ -345,9 +345,12 @@ export default function DownloadPage(): React.ReactElement {
             >
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-3 flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full">
+                  <span
+                    className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full"
+                    aria-hidden="true"
+                  >
                     1
-                  </span>
+                  </span>{' '}
                   In the GUI
                 </h3>
                 <p className="text-text-secondary">
@@ -359,9 +362,12 @@ export default function DownloadPage(): React.ReactElement {
 
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-3 flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full">
+                  <span
+                    className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full"
+                    aria-hidden="true"
+                  >
                     2
-                  </span>
+                  </span>{' '}
                   From the command line
                 </h3>
                 <p className="text-text-secondary mb-3">

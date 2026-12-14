@@ -64,7 +64,7 @@ export default function DownloadButton({
     >
       <Icon className="w-5 h-5" aria-hidden="true" />
       <span>
-        {file.label}
+        {file.label}{' '}
         <span className="ml-2 text-xs opacity-75">
           v{release.version} · {sizeMB(file)} MB
         </span>

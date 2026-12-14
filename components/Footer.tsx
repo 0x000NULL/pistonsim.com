@@ -73,9 +73,9 @@ export default function Footer(): React.ReactElement {
 
             {/* Newsletter Signup */}
             <div>
-              <h3 className="font-display font-semibold text-text-primary mb-3 text-sm">
+              <p className="font-display font-semibold text-text-primary mb-3 text-sm">
                 Stay Updated
-              </h3>
+              </p>
               <p className="text-text-tertiary text-xs mb-4">
                 Get notified about new features and updates.
               </p>
