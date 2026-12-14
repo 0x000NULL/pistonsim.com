@@ -92,9 +92,8 @@ export default function PrivacyPage(): React.ReactElement {
               your engine configurations.
             </li>
             <li>
-              <strong>No Account Information:</strong> During alpha, no account creation is
-              required. We do not collect names, phone numbers, addresses, or other personal
-              identifiers.
+              <strong>No Account Information:</strong> PISTON has no accounts. We do not collect
+              names, phone numbers, addresses, or other personal identifiers.
             </li>
             <li>
               <strong>No Behavioral Tracking:</strong> We do not track your behavior across other
