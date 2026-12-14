@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect, FormEvent } from 'react'
+import { useState, useCallback, useEffect, useId, FormEvent } from 'react'
 import { validateNewsletterEmail } from '@/lib/validation'
 import { subscribeToNewsletter, checkRateLimit, recordSubmitAttempt } from '@/lib/newsletter'
 import { NewsletterFormState } from '@/lib/types'
@@ -31,6 +31,8 @@ export default function NewsletterForm({
   placeholder = 'Enter your email',
   className = '',
 }: NewsletterFormProps): React.ReactElement {
+  const inputId = useId()
+  const errorId = `${inputId}-error`
   const [formState, setFormState] = useState<NewsletterFormState>({
     email: '',
     isSubmitting: false,
@@ -122,18 +124,18 @@ export default function NewsletterForm({
         noValidate
       >
         <div className="flex-1">
-          <label htmlFor="newsletter-email" className="sr-only">
+          <label htmlFor={inputId} className="sr-only">
             Email address for newsletter
           </label>
           <input
-            id="newsletter-email"
+            id={inputId}
             type="email"
             value={formState.email}
             onChange={(e) => handleEmailChange(e.target.value)}
             placeholder={placeholder}
             disabled={formState.isSubmitting || formState.isSuccess}
             aria-invalid={!!formState.error}
-            aria-describedby={formState.error ? 'newsletter-error' : undefined}
+            aria-describedby={formState.error ? errorId : undefined}
             className={`
               w-full px-4 py-3
               bg-background-secondary
@@ -187,11 +189,7 @@ export default function NewsletterForm({
       </form>
 
       {formState.error && (
-        <div
-          id="newsletter-error"
-          className="mt-3 flex items-start gap-2 text-red-500 text-sm"
-          role="alert"
-        >
+        <div id={errorId} className="mt-3 flex items-start gap-2 text-red-500 text-sm" role="alert">
           <FiAlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
           <span>{formState.error}</span>
         </div>

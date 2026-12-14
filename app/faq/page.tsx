@@ -136,7 +136,7 @@ export default function FAQPage(): React.ReactElement {
   return (
     <>
       <StructuredData data={getFAQSchema(faqData)} />
-      <main className="min-h-screen bg-background">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-background">
       {/* Hero Section */}
       <section className="section-isolated py-24 px-6">
         <div className="container-custom mx-auto">

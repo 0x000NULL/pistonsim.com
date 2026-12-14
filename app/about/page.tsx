@@ -16,7 +16,7 @@ export default function About(): React.ReactElement {
     <>
       <StructuredData data={getOrganizationSchema()} />
       <Header />
-      <main id="main-content" className="min-h-screen pt-24">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         {/* Hero Section */}
         <section className="py-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">

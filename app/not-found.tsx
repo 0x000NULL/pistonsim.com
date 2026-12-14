@@ -8,7 +8,11 @@ export const metadata: Metadata = {
 
 export default function NotFound(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-background-primary flex items-center justify-center px-4">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="focus:outline-none min-h-screen bg-background-primary flex items-center justify-center px-4"
+    >
       <div className="max-w-md w-full text-center">
         <h1 className="font-display text-8xl md:text-9xl font-bold text-accent-primary mb-4">
           404
@@ -28,6 +32,6 @@ export default function NotFound(): React.ReactElement {
           </Button>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

@@ -28,7 +28,7 @@ export default function LegalLayout({
   children,
 }: LegalLayoutProps): React.ReactElement {
   return (
-    <main className="min-h-screen bg-background py-24 px-6">
+    <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-background py-24 px-6">
       <div className="container-custom mx-auto max-w-4xl">
         {/* Breadcrumb */}
         <Breadcrumb

@@ -13,7 +13,7 @@ export default function ContactPage(): React.ReactElement {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-black text-white">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-black text-white">
       {/* Hero Section */}
       <section className="container-custom py-20 md:py-32">
         <m.div

@@ -52,7 +52,7 @@ export default function Error({ error: rawError, reset }: ErrorProps): React.Rea
   }, [error])
 
   return (
-    <div className="min-h-screen bg-background-primary flex items-center justify-center px-4">
+    <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-background-primary flex items-center justify-center px-4">
       <m.div
         variants={fadeInUp}
         initial="initial"
@@ -86,6 +86,6 @@ export default function Error({ error: rawError, reset }: ErrorProps): React.Rea
           </details>
         )}
       </m.div>
-    </div>
+    </main>
   )
 }

@@ -21,7 +21,7 @@ export default function Home(): React.ReactElement {
       <StructuredData data={getSoftwareApplicationSchema()} />
       <StructuredData data={getWebSiteSchema()} />
       <Header />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen">
         {/* Hero Section */}
         <section className="pt-32 pb-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
