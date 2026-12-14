@@ -1,4 +1,5 @@
 import { FAQItem } from './types'
+import { definition } from './release'
 
 /**
  * Generates JSON-LD structured data for SoftwareApplication schema
@@ -11,23 +12,24 @@ export function getSoftwareApplicationSchema(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'PISTON',
-    applicationCategory: 'EngineeringApplication',
-    applicationSubCategory: 'Engine Simulation Software',
-    operatingSystem: 'Windows, macOS, Linux',
-    description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
+    applicationCategory: 'DesignApplication',
+    applicationSubCategory: 'Engine simulation and virtual dynamometer',
+    operatingSystem: 'Windows (64-bit)',
+    description: definition,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      description: 'Free during alpha development phase',
     },
     featureList: [
-      'Virtual dyno with <7% error rate',
-      'Real parts database with 50+ components',
-      'Thermodynamic engine modeling',
-      'Validated against certified GM dyno data',
+      'Thermodynamic engine cycle with Wiebe combustion and Woschni heat transfer',
+      'Virtual inertia and brake dyno with SAE J1349 correction',
+      'Slider-crank kinematics and Chen-Flynn friction',
+      'Desktop GUI and command-line tool',
+      'CSV and JSON export; self-contained HTML reports',
+      'Seeded parts database (alpha)',
+      'Turbocharger and supercharger models (unvalidated)',
     ],
     url: 'https://pistonsim.com',
   }
@@ -87,6 +89,6 @@ export function getWebSiteSchema(): Record<string, unknown> {
     '@type': 'WebSite',
     name: 'PISTON',
     url: 'https://pistonsim.com',
-    description: 'Professional engine simulation software',
+    description: definition,
   }
 }

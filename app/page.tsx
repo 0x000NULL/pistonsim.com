@@ -14,6 +14,7 @@ import TerminalDemo from '@/components/TerminalDemo'
 import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiActivity, FiDatabase, FiCpu, FiArrowRight, FiDownload } from '@/lib/icons'
 import { getSoftwareApplicationSchema, getWebSiteSchema } from '@/lib/structuredData'
+import { accuracy, accuracyParagraph, definition, platformLine, release } from '@/lib/release'
 
 export default function Home(): React.ReactElement {
   return (
@@ -35,28 +36,26 @@ export default function Home(): React.ReactElement {
               {/* Badge */}
               <div className="inline-block">
                 <span className="font-mono text-xs px-3 py-1.5 border border-dashed border-accent-primary text-accent-primary tracking-wider">
-                  FREE ALPHA — OPEN SOURCE
+                  FREE ALPHA · 64-BIT WINDOWS
                 </span>
               </div>
 
               {/* Headline */}
-              <h1 className="font-display font-bold text-5xl md:text-7xl lg:text-8xl text-cyan leading-[1.05] tracking-tight">
-                ENGINE SIMULATION
-                <br />
-                <span className="text-text-primary">FOR EVERYONE</span>
+              <h1 className="font-display font-bold text-5xl md:text-7xl lg:text-8xl text-cyan leading-[1.05] tracking-tight uppercase">
+                Free engine simulator <br />
+                <span className="text-text-primary">and virtual dyno</span>
               </h1>
 
               {/* Description */}
               <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-                Professional-grade thermodynamic modeling validated against real dyno data. The same
-                physics as $10,000+ tools — free and open source.
+                {definition} Free for any use, including commercial.
               </p>
 
               {/* CTA */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <Button href="/download/" size="lg">
                   <FiDownload className="mr-2" />
-                  Download Alpha
+                  Download for Windows (free)
                 </Button>
                 <Button href="/features/" size="lg" variant="secondary">
                   See How It Works
@@ -64,6 +63,9 @@ export default function Home(): React.ReactElement {
                 </Button>
               </div>
             </m.div>
+
+            {/* Platform line: kept outside the motion wrappers so it is visible without JavaScript */}
+            <p className="text-center text-text-tertiary text-sm -mt-6 mb-12">{platformLine}</p>
 
             {/* Metrics Strip */}
             <m.div
@@ -74,10 +76,13 @@ export default function Home(): React.ReactElement {
               className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mb-20"
             >
               {[
-                { value: '<7%', label: 'Error vs Dyno Data' },
-                { value: '222', label: 'Tests Passing' },
-                { value: '19,071', label: 'Assertions Verified' },
-                { value: '50+', label: 'Real Parts in DB' },
+                {
+                  value: `${accuracy.powerMape}%`,
+                  label: `Avg peak-power error (${accuracy.engines} engines)`,
+                },
+                { value: '32', label: 'Bundled engine configs' },
+                { value: '267', label: 'Catalogue parts (alpha)' },
+                { value: `v${release.version}`, label: release.date },
               ].map((metric) => (
                 <div key={metric.label} className="bg-background-primary p-6 text-center">
                   <div className="font-mono text-3xl md:text-4xl font-bold text-cyan mb-1">
@@ -105,8 +110,8 @@ export default function Home(): React.ReactElement {
                   SEE IT IN ACTION
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Real thermodynamic simulation running in your browser. Adjust RPM and watch the
-                  four-stroke cycle.
+                  Animated four-stroke cycle (an illustration). The simulator itself is a Windows
+                  app; the terminal shows its real output.
                 </p>
               </div>
 
@@ -131,7 +136,7 @@ export default function Home(): React.ReactElement {
                   CORE FEATURES
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Built from first principles with the same physics used by GT-POWER and Ricardo
+                  Built on textbook cycle models. It is not a 1-D gas-dynamics code like GT-POWER or
                   WAVE.
                 </p>
               </div>
@@ -140,17 +145,17 @@ export default function Home(): React.ReactElement {
                 <FeatureCard
                   icon={<FiActivity />}
                   title="Virtual Dyno System"
-                  description="Validated inertia dyno simulation with SAE J1349 correction. Tested against certified GM dyno data with <7% error rate."
+                  description="Inertia and brake dyno simulation with SAE J1349 and DIN 70020 correction, from a Windows GUI or the command line."
                 />
                 <FeatureCard
                   icon={<FiDatabase />}
-                  title="Real Parts Database"
-                  description="50+ real parts from GM, Honda, and more. Automatic compatibility checking, valve clearance validation, and pricing data."
+                  title="Parts Catalogue"
+                  description="A 267-part catalogue (blocks, heads, pistons, rods, cranks, cams, turbochargers, superchargers, intakes) with compatibility checking. Alpha: the data is still being audited."
                 />
                 <FeatureCard
                   icon={<FiCpu />}
                   title="Physics-Based Modeling"
-                  description="Two-zone combustion with Wiebe function, Chen-Flynn friction, slider-crank kinematics, and multi-fuel support."
+                  description="Single-zone crank-angle cycle with Wiebe combustion (a two-zone solver exists but is off by default), Chen-Flynn friction, slider-crank kinematics and 15 fuels."
                 />
               </div>
             </m.div>
@@ -170,8 +175,8 @@ export default function Home(): React.ReactElement {
                   UNDER THE HOOD
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  No magic numbers. Every calculation is traceable to published engineering
-                  literature.
+                  Each model is documented with its sources and its known limits in the docs that
+                  ship with the download.
                 </p>
               </div>
 
@@ -181,10 +186,14 @@ export default function Home(): React.ReactElement {
                     Thermodynamic Engine
                   </h3>
                   <ul className="space-y-3 text-text-secondary text-sm">
-                    <ListItem>Two-zone combustion with Wiebe burn profile</ListItem>
-                    <ListItem>Woschni heat transfer correlation</ListItem>
-                    <ListItem>Multiple fuel support (gasoline, E85, race gas)</ListItem>
-                    <ListItem>Volumetric efficiency modeling</ListItem>
+                    <ListItem>Crank-angle single-zone cycle with Wiebe heat release</ListItem>
+                    <ListItem>Woschni wall heat transfer</ListItem>
+                    <ListItem>Temperature-dependent gas properties</ListItem>
+                    <ListItem>Knock-limited spark advance (Livengood–Wu)</ListItem>
+                    <ListItem>
+                      Volumetric-efficiency model with cam phasing and VTEC (a calibrated
+                      correlation, not gas dynamics)
+                    </ListItem>
                   </ul>
                 </div>
 
@@ -193,10 +202,12 @@ export default function Home(): React.ReactElement {
                     Mechanical Systems
                   </h3>
                   <ul className="space-y-3 text-text-secondary text-sm">
-                    <ListItem>Slider-crank kinematics and dynamics</ListItem>
-                    <ListItem>Chen-Flynn friction model</ListItem>
-                    <ListItem>Reciprocating mass inertia</ListItem>
-                    <ListItem>Cam profile and valvetrain analysis</ListItem>
+                    <ListItem>Slider-crank kinematics and force analysis</ListItem>
+                    <ListItem>Chen–Flynn friction</ListItem>
+                    <ListItem>
+                      Inertia and brake dyno with SAE J1349 and DIN 70020 correction
+                    </ListItem>
+                    <ListItem>Turbo and supercharger models (unvalidated)</ListItem>
                   </ul>
                 </div>
               </div>
@@ -214,42 +225,47 @@ export default function Home(): React.ReactElement {
             >
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
-                  VALIDATED AGAINST REAL DATA
+                  HOW ACCURATE IS IT?
                 </h2>
-                <p className="text-text-secondary max-w-2xl mx-auto">
-                  Not just theoretical — tested against certified dynamometer results from real
-                  engines.
+                <p className="text-text-secondary max-w-3xl mx-auto leading-relaxed">
+                  {accuracyParagraph}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
-                  <div className="font-mono text-5xl font-bold text-cyan mb-3">&lt;7%</div>
+                  <div className="font-mono text-5xl font-bold text-cyan mb-3">
+                    {accuracy.powerMape}%
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
-                    Error Rate
+                    Peak power
                   </h3>
                   <p className="text-text-secondary text-sm">
-                    Across multiple RPM points tested against certified GM dyno data
+                    Average error across {accuracy.engines} engines
                   </p>
                 </div>
 
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
-                  <div className="font-mono text-5xl font-bold text-cyan mb-3">0.987</div>
+                  <div className="font-mono text-5xl font-bold text-cyan mb-3">
+                    {accuracy.torqueMape}%
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
-                    R² Correlation
+                    Peak torque
                   </h3>
                   <p className="text-text-secondary text-sm">
-                    Near-perfect correlation between simulated and measured power curves
+                    Average error across {accuracy.engines} engines
                   </p>
                 </div>
 
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
-                  <div className="font-mono text-5xl font-bold text-cyan mb-3">3</div>
+                  <div className="font-mono text-5xl font-bold text-cyan mb-3">
+                    {accuracy.engines}
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
-                    Validated Engines
+                    Engines compared
                   </h3>
                   <p className="text-text-secondary text-sm">
-                    LS3 6.2L V8, LSA supercharged, and 2JZ-GTE turbocharged platforms
+                    Peak values at wide-open throttle, PISTON {release.version}
                   </p>
                 </div>
               </div>
@@ -284,11 +300,9 @@ export default function Home(): React.ReactElement {
                     </thead>
                     <tbody className="divide-y divide-border">
                       {[
-                        ['Price', 'Free', '$10,000+/yr', '$8,000+/yr'],
+                        ['Price', 'Free', 'Quote only', 'Quote only'],
                         ['Physics-Based', '✓', '✓', '✓'],
                         ['Real Parts DB', '✓', '—', '—'],
-                        ['Open Source', '✓', '—', '—'],
-                        ['Dyno Validation', '<7% error', '<5% error', '<5% error'],
                         ['Learning Curve', 'Hours', 'Months', 'Months'],
                       ].map(([feature, piston, gt, wave]) => (
                         <tr
@@ -321,53 +335,27 @@ export default function Home(): React.ReactElement {
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   ROADMAP
                 </h2>
-                <p className="text-text-secondary max-w-2xl mx-auto">
-                  Active development with new features shipping regularly.
-                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary relative">
-                  <div className="absolute top-4 right-4">
-                    <span className="font-mono text-xs px-2 py-0.5 bg-accent-primary/20 text-accent-primary border border-accent-primary/30">
-                      CURRENT
-                    </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary">
+                  <div className="text-text-tertiary text-xs mb-3 font-mono">
+                    SHIPPED IN {release.version.toUpperCase()}, STILL UNVALIDATED
                   </div>
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 2</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Enhanced Models & GUI
-                  </h3>
                   <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ Improved combustion modeling</li>
-                    <li>→ Enhanced volumetric efficiency</li>
-                    <li>→ Brake dyno with PID control</li>
-                    <li>→ Dear ImGui interface</li>
+                    <li>→ Windows GUI</li>
+                    <li>→ Turbo and supercharger models</li>
+                    <li>→ Knock-limited spark advance</li>
+                    <li>→ Cam phasing and VTEC</li>
                   </ul>
                 </div>
 
                 <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 3</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Forced Induction
-                  </h3>
+                  <div className="text-text-tertiary text-xs mb-3 font-mono">NEXT</div>
                   <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ Turbocharger modeling</li>
-                    <li>→ Supercharger simulation</li>
-                    <li>→ Boost control systems</li>
-                    <li>→ Intercooler effectiveness</li>
-                  </ul>
-                </div>
-
-                <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 4+</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Advanced Systems
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ ECU simulation</li>
                     <li>→ Failure prediction</li>
-                    <li>→ Transmission modeling</li>
                     <li>→ Cost calculator</li>
+                    <li>→ A validated parts catalogue</li>
                   </ul>
                 </div>
               </div>
@@ -387,12 +375,12 @@ export default function Home(): React.ReactElement {
                 START SIMULATING
               </h2>
               <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto">
-                Free and open source. No registration required.
+                Free to use, including commercially. No registration required.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <Button href="/download/" size="lg">
                   <FiDownload className="mr-2" />
-                  Download Alpha
+                  Download for Windows (free)
                 </Button>
                 <Button href="/docs/" size="lg" variant="secondary">
                   Read the Docs

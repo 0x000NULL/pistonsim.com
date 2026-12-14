@@ -23,25 +23,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://pistonsim.com'),
   title: {
-    default: 'PISTON - Professional Engine Simulation',
+    default: 'PISTON Engine Simulator: Free Physics-Based Virtual Dyno',
     template: '%s | PISTON',
   },
   description:
-    'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
-  keywords: [
-    'engine simulation',
-    'dyno simulation',
-    'engine tuning',
-    'thermodynamics',
-    'automotive performance',
-    'engine building',
-    'virtual dyno',
-    'GT-POWER alternative',
-    'Ricardo WAVE alternative',
-    'LS engine simulation',
-    'engine modeling software',
-    'performance tuning',
-  ],
+    'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
   authors: [{ name: 'PISTON Development Team' }],
   creator: 'PISTON',
   publisher: 'PISTON',
@@ -50,9 +36,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://pistonsim.com',
     siteName: 'PISTON',
-    title: 'PISTON - Professional Engine Simulation',
+    title: 'PISTON Engine Simulator: Free Physics-Based Virtual Dyno',
     description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling validated against real dyno data.',
+      'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
     images: [
       {
         url: '/og-image.png',
@@ -62,13 +48,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'PISTON - Professional Engine Simulation',
-    description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. <7% error rate validated against certified dyno data.',
-    images: ['/og-image.png'],
-  },
+  // Next fills the Twitter title, description and image from each page's openGraph.
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,

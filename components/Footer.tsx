@@ -63,7 +63,7 @@ export default function Footer(): React.ReactElement {
               </span>
             </div>
             <p className="text-text-secondary text-sm mb-6">
-              Professional-grade engine simulation at enthusiast-accessible pricing.
+              Free physics-based engine simulator and virtual dyno for 64-bit Windows.
             </p>
 
             {/* Newsletter Signup */}
