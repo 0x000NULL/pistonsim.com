@@ -25,7 +25,7 @@ test.describe('Navigation', () => {
       .first()
       .click()
     await expect(page).toHaveURL(/.*features/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/features/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/what piston simulates/i)
   })
 
   test('should navigate to about page', async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe('Navigation', () => {
 
     await page.getByRole('link', { name: /about/i }).first().click()
     await expect(page).toHaveURL(/.*about/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/simulation accessible/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/what is piston/i)
   })
 
   test('should navigate to FAQ page', async ({ page }) => {

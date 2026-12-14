@@ -8,7 +8,8 @@ import SectionDivider from '@/components/SectionDivider'
 import ListItem from '@/components/ListItem'
 import NewsletterForm from '@/components/NewsletterForm'
 import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
-import { FiArrowRight } from '@/lib/icons'
+import { FiArrowRight, FiDownload } from '@/lib/icons'
+import { accuracy, accuracyParagraph, release } from '@/lib/release'
 
 export default function Features(): React.ReactElement {
   return (
@@ -25,14 +26,19 @@ export default function Features(): React.ReactElement {
               transition={fadeInUpTransition}
               className="text-center space-y-8 mb-20"
             >
-              <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight">
-                PROFESSIONAL ENGINE
-                <br />
-                SIMULATION FEATURES
+              <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
+                What PISTON simulates
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
-                PISTON combines professional-grade accuracy with real-world validation to deliver a
-                simulation platform you can trust.
+                What {release.version} does: a Windows GUI and a command-line tool; a crank-angle
+                thermodynamic cycle with Wiebe combustion and Woschni heat transfer; a virtual
+                inertia and brake dyno with SAE J1349 and DIN 70020 corrections; knock-limited spark
+                advance (Livengood–Wu); cam phasing (VVT) and VTEC; turbocharger and supercharger
+                models (partial, not yet validated); {release.contents.fuels} fuels, from 87-octane
+                gasoline to E85 and methanol; {release.contents.engines} bundled engines and a{' '}
+                {release.contents.parts}-part catalogue (alpha, being audited); CSV, JSON and
+                HTML-report output. The GUI is alpha: it works, but it is unvalidated and
+                incomplete.
               </p>
             </m.div>
 
@@ -58,8 +64,8 @@ export default function Features(): React.ReactElement {
                   <ul className="space-y-2 text-text-secondary text-sm">
                     <ListItem>SAE J1349 standard correction</ListItem>
                     <ListItem>DIN 70020 standard correction</ListItem>
-                    <ListItem>Industry-standard environmental compensation</ListItem>
-                    <ListItem>Accurate power measurements across conditions</ListItem>
+                    <ListItem>JIS, ECE and ISO 1585 corrections from the command line</ListItem>
+                    <ListItem>Altitude, pressure, temperature and humidity settings</ListItem>
                   </ul>
                 </div>
 
@@ -71,7 +77,7 @@ export default function Features(): React.ReactElement {
                     <ListItem>TIME_BASED: Realistic acceleration simulation</ListItem>
                     <ListItem>STATIC: Direct calculation for validation</ListItem>
                     <ListItem>Configurable inertia modeling</ListItem>
-                    <ListItem>Advanced loss modeling (friction + windage)</ListItem>
+                    <ListItem>Optional friction and windage loss modeling</ListItem>
                   </ul>
                 </div>
               </div>
@@ -79,17 +85,16 @@ export default function Features(): React.ReactElement {
               <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
                   <h3 className="font-display font-semibold text-xl text-cyan mb-2 md:mb-0">
-                    Real-World Validation
+                    Accuracy
                   </h3>
-                  <span className="text-success font-mono text-lg">&lt;7% Error Rate</span>
+                  <span className="text-success font-mono text-lg">
+                    {accuracy.powerMape}% avg peak-power error
+                  </span>
                 </div>
-                <p className="text-text-secondary mb-4">
-                  Tested against certified GM dyno data for LS3 6.2L V8. 52 dyno tests with 19,071
-                  assertions verified.
-                </p>
+                <p className="text-text-secondary mb-4">{accuracyParagraph}</p>
                 <div className="flex flex-wrap gap-4 text-xs font-mono text-text-tertiary">
                   <span className="border border-border px-3 py-1">LS3 6.2L V8</span>
-                  <span className="border border-border px-3 py-1">LSA Supercharged</span>
+                  <span className="border border-border px-3 py-1">LT4 Supercharged</span>
                   <span className="border border-border px-3 py-1">2JZ-GTE Turbocharged</span>
                 </div>
               </div>
@@ -105,9 +110,7 @@ export default function Features(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                REAL PARTS DATABASE
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">PARTS CATALOGUE</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors p-6 bg-background-secondary">
@@ -116,8 +119,8 @@ export default function Features(): React.ReactElement {
                   </h3>
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ LS1, LS2, LS3, LS7</li>
-                    <li>→ LSA, LS9 (Supercharged)</li>
-                    <li>→ LT1, LT4 (Gen V)</li>
+                    <li>→ LS9 (supercharged)</li>
+                    <li>→ LSA and LT4 supercharger cams</li>
                     <li>→ Compatible components</li>
                   </ul>
                 </div>
@@ -129,7 +132,6 @@ export default function Features(): React.ReactElement {
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ B16A, B18C (VTEC)</li>
                     <li>→ K20A, K24A</li>
-                    <li>→ High-rev components</li>
                     <li>→ Turbo applications</li>
                   </ul>
                 </div>
@@ -140,28 +142,30 @@ export default function Features(): React.ReactElement {
                   </h3>
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ 350, 383 stroker</li>
-                    <li>→ Classic components</li>
                     <li>→ Aftermarket support</li>
-                    <li>→ Budget builds</li>
                   </ul>
                 </div>
               </div>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
                 <h3 className="font-display font-semibold text-xl text-cyan mb-4">
-                  Intelligent Compatibility
+                  Compatibility Checks
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <ul className="space-y-2 text-text-secondary text-sm">
                     <ListItem>Automatic bore spacing validation</ListItem>
-                    <ListItem>Valve clearance checking</ListItem>
+                    <ListItem>Rod ratio, bearing and wrist-pin checks</ListItem>
                   </ul>
                   <ul className="space-y-2 text-text-secondary text-sm">
-                    <ListItem>Physical fitment verification</ListItem>
-                    <ListItem>Cost-benefit analysis with pricing data</ListItem>
+                    <ListItem>Physical fitment verification (deck-height stack)</ListItem>
+                    <ListItem>Applies a checked build to an engine config</ListItem>
                   </ul>
                 </div>
               </div>
+              <p className="text-text-tertiary text-sm mt-6">
+                The catalogue holds {release.contents.parts} parts. The parts data is alpha and is
+                still being audited.
+              </p>
             </m.div>
 
             <SectionDivider />
@@ -184,7 +188,7 @@ export default function Features(): React.ReactElement {
                     Thermodynamic Engine
                   </h3>
                   <ul className="space-y-2 text-text-secondary text-sm">
-                    <ListItem>Two-zone combustion model</ListItem>
+                    <ListItem>Knock-limited spark advance (Livengood–Wu)</ListItem>
                     <ListItem>Wiebe function implementation</ListItem>
                     <ListItem>Heat transfer to cylinder walls</ListItem>
                     <ListItem>Multiple fuel support (gasoline, E85, race gas)</ListItem>
@@ -199,33 +203,27 @@ export default function Features(): React.ReactElement {
                     <ListItem>Slider-crank kinematics</ListItem>
                     <ListItem>Chen-Flynn friction modeling</ListItem>
                     <ListItem>Force analysis (cylinder pressure → torque)</ListItem>
-                    <ListItem>Valvetrain mechanics</ListItem>
+                    <ListItem>Cam phasing (VVT) and VTEC</ListItem>
                   </ul>
                 </div>
               </div>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                <h3 className="font-display font-semibold text-xl text-cyan mb-6">
-                  Professional Validation
-                </h3>
-                <div className="grid grid-cols-3 gap-8 text-center mb-6">
-                  <div>
-                    <div className="font-mono text-3xl font-bold text-success mb-2">222</div>
-                    <div className="text-text-tertiary text-xs">Tests Passing</div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-3xl font-bold text-info mb-2">19,071</div>
-                    <div className="text-text-tertiary text-xs">Assertions Verified</div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-3xl font-bold text-cyan mb-2">70%+</div>
-                    <div className="text-text-tertiary text-xs">Code Coverage</div>
-                  </div>
+                <h3 className="font-display font-semibold text-xl text-cyan mb-4">Known Limits</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <ul className="space-y-2 text-text-secondary text-sm">
+                    <ListItem>
+                      No gas-exchange simulation: no valve flow, blowdown or ram effects
+                    </ListItem>
+                    <ListItem>No valve-spring, valve-float or surge model</ListItem>
+                  </ul>
+                  <ul className="space-y-2 text-text-secondary text-sm">
+                    <ListItem>Part throttle is modeled but not validated</ListItem>
+                    <ListItem>
+                      Diesel is partial and not validated; rotary engines are not supported
+                    </ListItem>
+                  </ul>
                 </div>
-                <p className="text-text-secondary text-sm text-center">
-                  Professional-grade testing with comprehensive validation against real-world dyno
-                  data.
-                </p>
               </div>
             </m.div>
 
@@ -244,35 +242,37 @@ export default function Features(): React.ReactElement {
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
                 <div className="text-center mb-6">
                   <p className="text-text-secondary mb-4">
-                    Clean, terminal-inspired interface with real-time visualization
+                    The download includes a Windows GUI (
+                    <code className="font-mono">bin\piston-gui.exe</code>) and a command-line tool (
+                    <code className="font-mono">bin\piston.exe</code>).
                   </p>
                   <div className="inline-block px-4 py-2 bg-accent-primary/10 border border-dashed border-accent-primary rounded text-accent-primary text-sm font-display font-semibold">
-                    Coming in Phase 2: Dear ImGui Interface
+                    Alpha: unvalidated and incomplete
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                   <div>
                     <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                      Planned Features
+                      Panels
                     </h3>
                     <ul className="space-y-2 text-text-secondary">
-                      <ListItem>Real-time performance graphs and dyno curves</ListItem>
+                      <ListItem>Live RPM, power and torque gauges during a run</ListItem>
+                      <ListItem>Power and torque curves in the Results panel</ListItem>
                       <ListItem>Interactive parts browser with compatibility checking</ListItem>
                       <ListItem>Configuration save/load management</ListItem>
-                      <ListItem>Export data to CSV and other formats</ListItem>
                     </ul>
                   </div>
 
                   <div>
                     <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                      Design Philosophy
+                      Workflow
                     </h3>
                     <ul className="space-y-2 text-text-secondary">
-                      <ListItem>Focus on data density and clarity</ListItem>
-                      <ListItem>Keyboard shortcuts for power users</ListItem>
-                      <ListItem>Cross-platform native performance</ListItem>
-                      <ListItem>Minimal distractions, maximum information</ListItem>
+                      <ListItem>Dockable panels you can rearrange</ListItem>
+                      <ListItem>Comparison panel for several runs</ListItem>
+                      <ListItem>Ctrl+R runs a simulation, Ctrl+E exports results</ListItem>
+                      <ListItem>Export results to CSV or JSON</ListItem>
                     </ul>
                   </div>
                 </div>
@@ -289,121 +289,41 @@ export default function Features(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">SAMPLE OUTPUT</h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">OUTPUT</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="border-2 border-dashed border-border p-6 bg-background-secondary">
                   <h3 className="font-display font-semibold text-lg text-cyan mb-4">
                     Performance Curves
                   </h3>
-                  <div className="font-mono text-xs text-text-secondary space-y-1 mb-4">
-                    <div>RPM | Power (HP) | Torque (lb-ft)</div>
-                    <div className="border-t border-dashed border-border pt-1">
-                      2000 | 125.3 | 328.4
-                    </div>
-                    <div>3000 | 215.7 | 377.2</div>
-                    <div>4000 | 305.1 | 399.8</div>
-                    <div>5000 | 385.2 | 403.9</div>
-                    <div>6000 | 445.8 | 389.5</div>
-                    <div>7000 | 462.1 | 346.0</div>
-                  </div>
+                  <code className="block font-mono text-xs text-text-secondary mb-4 break-all">
+                    bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o coyote.csv
+                  </code>
                   <p className="text-text-tertiary text-xs">
-                    Example: LS3 6.2L with mild cam upgrade
+                    Writes the swept RPM, torque and power curve to a CSV file.
                   </p>
                 </div>
 
                 <div className="border-2 border-dashed border-border p-6 bg-background-secondary">
-                  <h3 className="font-display font-semibold text-lg text-cyan mb-4">
-                    Validation Report
-                  </h3>
-                  <div className="font-mono text-xs text-text-secondary space-y-1 mb-4">
-                    <div>Configuration: LS3 Stock</div>
-                    <div>Peak Power: 430 HP @ 5900 RPM</div>
-                    <div>Peak Torque: 424 lb-ft @ 4600 RPM</div>
-                    <div className="border-t border-dashed border-border pt-1 mt-2">
-                      Validation vs GM Dyno:
-                    </div>
-                    <div>Mean Error: 4.2%</div>
-                    <div>Max Error: 6.8%</div>
-                    <div>R² Correlation: 0.985</div>
-                  </div>
+                  <h3 className="font-display font-semibold text-lg text-cyan mb-4">HTML Report</h3>
+                  <code className="block font-mono text-xs text-text-secondary mb-4 break-all">
+                    bin\piston.exe report -c data\engines\ford_coyote_50.json -o coyote.html
+                  </code>
                   <p className="text-text-tertiary text-xs">
-                    Validated against certified dynamometer data
+                    A self-contained page with the engine spec, the curve and the peaks.
                   </p>
                 </div>
               </div>
 
               <div className="mt-6 p-6 border-2 border-dashed border-accent-primary bg-background-secondary">
                 <h3 className="font-display font-semibold text-lg text-text-primary mb-3">
-                  Comprehensive Data Export
+                  Data Export
                 </h3>
                 <p className="text-text-secondary text-sm">
-                  All simulation results can be exported to CSV format for further analysis in
-                  Excel, Python, MATLAB, or your preferred data analysis tools. Full thermodynamic
-                  state data available for advanced users.
+                  Results export to CSV or JSON for further analysis in Excel, Python, MATLAB, or
+                  your preferred data analysis tools. The <code className="font-mono">export</code>{' '}
+                  command converts a run&apos;s results between the two formats.
                 </p>
-              </div>
-            </m.div>
-
-            <SectionDivider />
-
-            {/* Development Roadmap */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                DEVELOPMENT ROADMAP
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">
-                    PHASE 2 • MONTHS 4-6
-                  </div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Enhanced Models & GUI
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ Improved combustion modeling</li>
-                    <li>→ Enhanced volumetric efficiency</li>
-                    <li>→ Brake dyno with PID control</li>
-                    <li>→ Dear ImGui graphical interface</li>
-                  </ul>
-                </div>
-
-                <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">
-                    PHASE 3 • MONTHS 7-9
-                  </div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Forced Induction
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ Turbocharger modeling with maps</li>
-                    <li>→ Supercharger simulation</li>
-                    <li>→ Boost control systems</li>
-                    <li>→ Intercooler effectiveness</li>
-                  </ul>
-                </div>
-
-                <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">
-                    PHASE 4+ • PRODUCTION MVP
-                  </div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
-                    Advanced Systems
-                  </h3>
-                  <ul className="space-y-2 text-text-secondary text-sm">
-                    <li>→ ECU simulation (fuel/ignition/boost)</li>
-                    <li>→ Component failure prediction</li>
-                    <li>→ Transmission and drivetrain</li>
-                    <li>→ Comprehensive cost calculator</li>
-                  </ul>
-                </div>
               </div>
             </m.div>
 
@@ -424,8 +344,12 @@ export default function Features(): React.ReactElement {
                 Start testing your engine configurations today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <Button href="/" size="lg">
-                  Back to Home
+                <Button href="/download/" size="lg">
+                  <FiDownload className="mr-2" />
+                  Download for Windows (free)
+                </Button>
+                <Button href="/docs/" size="lg" variant="secondary">
+                  Read the quick start
                   <FiArrowRight className="ml-2" />
                 </Button>
               </div>
