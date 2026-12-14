@@ -1,20 +1,10 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Features | PISTON Engine Simulation',
-  description:
-    "Explore PISTON's advanced engine simulation capabilities: high-fidelity physics, virtual dyno system, real parts database, and comprehensive data export.",
-  openGraph: {
-    title: 'Features | PISTON Engine Simulation',
-    description:
-      'Professional-grade engine simulation software with advanced physics modeling and real-time analysis.',
-    url: 'https://pistonsim.com/features/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/features/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'Engine Simulator Features: Dyno, Physics, Parts',
+  'What the free PISTON engine simulator does today: inertia and brake virtual dyno with SAE J1349 correction, Wiebe/Woschni cycle model, GUI, CLI, CSV.'
+)
 
 export default function FeaturesLayout({
   children,

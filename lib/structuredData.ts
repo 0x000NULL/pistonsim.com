@@ -48,7 +48,7 @@ export function getOrganizationSchema(): Record<string, unknown> {
     '@type': 'Organization',
     name: PUBLISHER,
     url: 'https://pistonsim.com',
-    logo: 'https://pistonsim.com/og-image.png',
+    logo: 'https://pistonsim.com/logo.png',
   }
 }
 

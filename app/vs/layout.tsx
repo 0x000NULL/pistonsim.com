@@ -1,20 +1,10 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Compare Engine Simulation Software',
-  description:
-    'Compare PISTON to GT-POWER, Ricardo WAVE, and other engine simulation tools. See how professional-grade simulation compares across accuracy, features, and pricing.',
-  openGraph: {
-    title: 'PISTON vs Other Engine Simulation Software',
-    description:
-      'Professional engine simulation comparison: PISTON vs GT-POWER, WAVE, and alternatives.',
-    url: 'https://pistonsim.com/vs/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/vs/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'How PISTON Compares with Other Engine Simulation Tools',
+  "What the free PISTON engine simulator does and doesn't do compared with 1-D engine simulation codes, and when you need one of those instead."
+)
 
 export default function CompareLayout({
   children,

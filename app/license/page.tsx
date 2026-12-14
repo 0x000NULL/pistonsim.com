@@ -1,23 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import LegalLayout from '@/components/LegalLayout'
 import { parseMarkdownBlocks } from '@/lib/markdownBlocks'
 import { release } from '@/lib/release'
 
-export const metadata: Metadata = {
-  title: 'License Agreement',
-  description: 'End User License Agreement (EULA) for PISTON engine simulation software',
-  openGraph: {
-    title: 'License Agreement - PISTON',
-    description: 'EULA for PISTON engine simulation software',
-    url: 'https://pistonsim.com/license/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/license/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'PISTON End-User License Agreement (EULA)',
+  'The end-user licence for PISTON release binaries: free to run for any purpose, including commercial use. No redistribution or reverse engineering.'
+)
 
 /** EULA.md from the current release package, copied byte for byte (read at build time) */
 const eula = fs.readFileSync(

@@ -1,19 +1,10 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Help Center',
-  description:
-    'PISTON help center and support resources. Find answers, troubleshooting guides, tutorials, and technical documentation for engine simulation software.',
-  openGraph: {
-    title: 'PISTON Help Center - Support & Guides',
-    description: 'Get help with PISTON engine simulation software.',
-    url: 'https://pistonsim.com/help/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/help/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'PISTON Troubleshooting: SmartScreen, GUI and CSV Fixes',
+  "Fixes for common PISTON problems on Windows: the SmartScreen warning on unsigned builds, a GUI that won't start (OpenGL 3.3), results that won't save."
+)
 
 export default function HelpLayout({
   children,

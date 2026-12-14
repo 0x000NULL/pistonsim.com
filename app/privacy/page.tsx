@@ -1,19 +1,11 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import LegalLayout from '@/components/LegalLayout'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for PISTON engine simulation software',
-  openGraph: {
-    title: 'Privacy Policy - PISTON',
-    description: 'How PISTON protects your data and privacy',
-    url: 'https://pistonsim.com/privacy/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/privacy/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'Privacy Policy',
+  'What pistonsim.com collects (newsletter email via Resend, Cloudflare Web Analytics), why, how long it is kept, and how to exercise your privacy rights.'
+)
 
 export default function PrivacyPage(): React.ReactElement {
   return (

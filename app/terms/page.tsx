@@ -1,20 +1,12 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import LegalLayout from '@/components/LegalLayout'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Terms of Service for PISTON engine simulation software',
-  openGraph: {
-    title: 'Terms of Service - PISTON',
-    description: 'Legal terms for PISTON engine simulation software',
-    url: 'https://pistonsim.com/terms/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/terms/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'Terms of Service',
+  'Terms for using pistonsim.com: alpha-software and simulation-accuracy disclaimers and liability limits. The software licence is the EULA.'
+)
 
 export default function TermsPage(): React.ReactElement {
   return (

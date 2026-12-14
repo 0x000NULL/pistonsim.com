@@ -5,6 +5,7 @@ import SkipLink from '@/components/SkipLink'
 import MotionProvider from '@/components/MotionProvider'
 import WebVitals from '@/components/WebVitals'
 import { PUBLISHER } from '@/lib/release'
+import { SITE_NAME, ogImages } from '@/lib/seo'
 import '@/lib/polyfills'
 import './globals.css'
 
@@ -35,19 +36,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://pistonsim.com',
-    siteName: 'PISTON',
+    url: './',
+    siteName: SITE_NAME,
     title: 'PISTON Engine Simulator: Free Physics-Based Virtual Dyno',
     description:
       'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'PISTON Engine Simulation Software',
-      },
-    ],
+    images: ogImages,
   },
   // Next fills the Twitter title, description and image from each page's openGraph.
   twitter: { card: 'summary_large_image' },
@@ -68,7 +62,7 @@ export const metadata: Metadata = {
     // yandex: 'your-yandex-verification-code',
   },
   alternates: {
-    canonical: 'https://pistonsim.com',
+    canonical: './',
   },
 }
 

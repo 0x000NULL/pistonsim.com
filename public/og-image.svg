@@ -12,12 +12,12 @@
 
   <!-- Tagline -->
   <text x="600" y="330" font-family="'Inter', sans-serif" font-size="36" fill="#0693e3" text-anchor="middle">
-    Professional Engine Simulation Software
+    Engine simulator and virtual dyno
   </text>
 
   <!-- Description -->
   <text x="600" y="420" font-family="'Inter', sans-serif" font-size="24" fill="#999999" text-anchor="middle">
-    Open-source • High-precision • Research-grade
+    Free alpha for 64-bit Windows
   </text>
 
   <!-- URL -->

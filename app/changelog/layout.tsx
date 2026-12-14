@@ -1,19 +1,11 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import { release } from '@/lib/release'
 
-export const metadata: Metadata = {
-  title: 'Changelog',
-  description:
-    'PISTON release notes and version history. Track new features, improvements, bug fixes, and updates to our engine simulation software.',
-  openGraph: {
-    title: 'PISTON Changelog - Latest Updates',
-    description: 'Stay updated with the latest PISTON features and improvements.',
-    url: 'https://pistonsim.com/changelog/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/changelog/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  `PISTON Release Notes: v${release.version} for Windows`,
+  `What shipped in PISTON engine simulator v${release.version} for Windows (${release.date}), what is still unvalidated, and where to download it.`
+)
 
 export default function ChangelogLayout({
   children,

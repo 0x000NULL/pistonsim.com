@@ -1,19 +1,10 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Documentation',
-  description:
-    'Complete documentation for PISTON engine simulation software. Learn how to model engines, interpret results, and optimize performance with our comprehensive guides.',
-  openGraph: {
-    title: 'PISTON Documentation - Engine Simulation Guide',
-    description: 'Comprehensive guides for professional engine simulation and analysis.',
-    url: 'https://pistonsim.com/docs/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/docs/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'PISTON Docs: Quick Start, CLI Commands and Engine Configs',
+  'How to use the PISTON engine simulator: your first dyno pull in the GUI, the simulate, report and export commands, and the engine config JSON format.'
+)
 
 export default function DocsLayout({
   children,
