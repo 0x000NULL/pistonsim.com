@@ -198,14 +198,14 @@ export default function NewsletterForm({
       {formState.isSuccess && (
         <div className="mt-3 flex items-start gap-2 text-green-500 text-sm" role="status">
           <FiCheck className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
-          <span>Check your email for confirmation!</span>
+          <span>You're subscribed.</span>
         </div>
       )}
 
       {/* Screen reader announcements */}
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {formState.isSubmitting && 'Subscribing to newsletter...'}
-        {formState.isSuccess && 'Successfully subscribed! Check your email for confirmation.'}
+        {formState.isSuccess && 'Successfully subscribed.'}
         {formState.error && `Error: ${formState.error}`}
       </div>
     </div>

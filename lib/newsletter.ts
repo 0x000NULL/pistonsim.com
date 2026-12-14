@@ -40,7 +40,7 @@ export async function subscribeToNewsletter(email: string): Promise<NewsletterRe
     await response.json()
     return {
       success: true,
-      message: 'Successfully subscribed! Check your email for confirmation.',
+      message: 'Successfully subscribed.',
     }
   } catch (error) {
     return {

@@ -56,7 +56,7 @@ test.describe('Newsletter Signup', () => {
         contentType: 'application/json',
         body: JSON.stringify({
           success: true,
-          message: 'Successfully subscribed! Check your email for confirmation.',
+          message: 'Successfully subscribed.',
         }),
       })
     })
