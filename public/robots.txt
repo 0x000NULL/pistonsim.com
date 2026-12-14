@@ -1,0 +1,19 @@
+# robots.txt for pistonsim.com
+# All crawlers are welcome, including AI search and AI training crawlers.
+# Only the Next.js RSC payloads (index.txt files) are excluded: they are
+# client-side navigation data, not pages.
+#
+# Content Signals (https://contentsignals.org/):
+#   search   = building a search index and showing links and snippets
+#   ai-input = using content as input to AI answers (grounding, RAG)
+#   ai-train = training or fine-tuning AI models
+# Cloudflare's managed robots.txt and Bot Preference Sync are off on purpose,
+# and the AI crawler policies (Search, Agent, Training) are set to Allow.
+
+User-Agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /index.txt
+Disallow: /*/index.txt
+
+Sitemap: https://pistonsim.com/sitemap.xml
