@@ -1,8 +1,17 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+/** Open the homepage once React has hydrated the form; a click before that submits it natively. */
+async function openHome(page: Page) {
+  await page.goto('/')
+  await page.waitForFunction(() => {
+    const form = document.querySelector('form')
+    return !!form && Object.keys(form).some((key) => key.startsWith('__reactFiber'))
+  })
+}
 
 test.describe('Newsletter Signup', () => {
   test('should show newsletter form on homepage', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Check for newsletter form
     const newsletterForm = page.getByPlaceholder(/enter your email/i)
@@ -10,7 +19,7 @@ test.describe('Newsletter Signup', () => {
   })
 
   test('should validate email format', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Find and fill newsletter form with invalid email
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
@@ -34,7 +43,7 @@ test.describe('Newsletter Signup', () => {
       await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
     })
 
-    await page.goto('/')
+    await openHome(page)
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
     const submitButton = emailInput
@@ -61,7 +70,7 @@ test.describe('Newsletter Signup', () => {
       })
     })
 
-    await page.goto('/')
+    await openHome(page)
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
     const submitButton = emailInput
@@ -89,7 +98,7 @@ test.describe('Newsletter Signup', () => {
       })
     })
 
-    await page.goto('/')
+    await openHome(page)
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
     const submitButton = emailInput
@@ -116,7 +125,7 @@ test.describe('Newsletter Signup', () => {
       })
     })
 
-    await page.goto('/')
+    await openHome(page)
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
     const submitButton = emailInput
