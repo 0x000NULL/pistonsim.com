@@ -5,7 +5,9 @@ test.describe('FAQ Page', () => {
     await page.goto('/faq/')
 
     // Check page title
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/frequently asked questions/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      /frequently asked questions/i
+    )
 
     // Check at least one FAQ item is visible
     await expect(page.getByText(/what is piston/i)).toBeVisible()

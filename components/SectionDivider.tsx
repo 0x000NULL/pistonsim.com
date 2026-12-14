@@ -19,11 +19,7 @@ interface SectionDividerProps {
 const SectionDivider = memo(function SectionDivider({
   className = '',
 }: SectionDividerProps): React.ReactElement {
-  return (
-    <div
-      className={`border-t-2 border-dashed border-border my-20 ${className}`.trim()}
-    />
-  )
+  return <div className={`border-t-2 border-dashed border-border my-20 ${className}`.trim()} />
 })
 
 export default SectionDivider

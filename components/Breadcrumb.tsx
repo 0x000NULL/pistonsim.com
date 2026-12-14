@@ -37,7 +37,11 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items, className = '' }: BreadcrumbProps): React.ReactElement {
   return (
     <nav aria-label="Breadcrumb" className={`text-sm ${className}`.trim()}>
-      <ol className="flex items-center space-x-2" itemScope itemType="https://schema.org/BreadcrumbList">
+      <ol
+        className="flex items-center space-x-2"
+        itemScope
+        itemType="https://schema.org/BreadcrumbList"
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1
 
@@ -59,10 +63,7 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps): 
                     <span itemProp="name">{item.label}</span>
                   </Link>
                   <meta itemProp="position" content={String(index + 1)} />
-                  <FiChevronRight
-                    className="w-4 h-4 mx-2 text-text-tertiary"
-                    aria-hidden="true"
-                  />
+                  <FiChevronRight className="w-4 h-4 mx-2 text-text-tertiary" aria-hidden="true" />
                 </>
               ) : (
                 <>

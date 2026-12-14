@@ -14,7 +14,8 @@ export function getSoftwareApplicationSchema(): Record<string, unknown> {
     applicationCategory: 'EngineeringApplication',
     applicationSubCategory: 'Engine Simulation Software',
     operatingSystem: 'Windows, macOS, Linux',
-    description: 'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
+    description:
+      'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -91,7 +92,8 @@ export function getProductSchema(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'PISTON Engine Simulation Software',
-    description: 'Professional-grade thermodynamic engine modeling with virtual dyno, parts database, and validated accuracy.',
+    description:
+      'Professional-grade thermodynamic engine modeling with virtual dyno, parts database, and validated accuracy.',
     brand: {
       '@type': 'Brand',
       name: 'PISTON',

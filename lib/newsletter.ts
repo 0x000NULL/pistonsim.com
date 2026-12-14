@@ -17,9 +17,7 @@ const NEWSLETTER_CONFIG = {
  * @param email - Email address to subscribe
  * @returns Promise with subscription result
  */
-export async function subscribeToNewsletter(
-  email: string
-): Promise<NewsletterResponse> {
+export async function subscribeToNewsletter(email: string): Promise<NewsletterResponse> {
   try {
     const response = await fetch(NEWSLETTER_CONFIG.endpoint, {
       method: 'POST',

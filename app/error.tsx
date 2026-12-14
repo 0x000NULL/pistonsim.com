@@ -27,7 +27,7 @@ function validateError(error: unknown): globalThis.Error & { digest?: string; ca
     const basicError = new globalThis.Error(errorMessage)
     return Object.assign(basicError, {
       digest: undefined,
-      cause: error
+      cause: error,
     })
   }
 
@@ -52,7 +52,11 @@ export default function Error({ error: rawError, reset }: ErrorProps): React.Rea
   }, [error])
 
   return (
-    <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-background-primary flex items-center justify-center px-4">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="focus:outline-none min-h-screen bg-background-primary flex items-center justify-center px-4"
+    >
       <m.div
         variants={fadeInUp}
         initial="initial"

@@ -28,12 +28,18 @@ interface MetricProps {
  * <Metric value={222} label="Tests Passing" color="green" />
  * ```
  */
-const Metric = memo(function Metric({ value, label, suffix = '', color = 'red', className = '' }: MetricProps): React.ReactElement {
+const Metric = memo(function Metric({
+  value,
+  label,
+  suffix = '',
+  color = 'red',
+  className = '',
+}: MetricProps): React.ReactElement {
   const colorClasses = {
     red: 'text-accent-primary',
     blue: 'text-accent-secondary',
     green: 'text-success',
-    orange: 'text-accent-tertiary'
+    orange: 'text-accent-tertiary',
   }
 
   return (
@@ -45,11 +51,10 @@ const Metric = memo(function Metric({ value, label, suffix = '', color = 'red', 
       transition={{ duration: 0.5 }}
     >
       <div className={`font-mono font-bold text-4xl md:text-5xl ${colorClasses[color]} mb-2`}>
-        {value}{suffix}
+        {value}
+        {suffix}
       </div>
-      <div className="text-text-secondary text-sm md:text-base font-medium">
-        {label}
-      </div>
+      <div className="text-text-secondary text-sm md:text-base font-medium">{label}</div>
     </m.div>
   )
 })

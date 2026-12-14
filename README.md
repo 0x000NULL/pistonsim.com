@@ -121,6 +121,7 @@ Root directory: /
 ```
 
 **Environment Variables** (if needed):
+
 - None required for basic deployment
 - Add `NODE_VERSION=18` if you need a specific Node.js version
 
@@ -144,6 +145,7 @@ To use a custom domain like `pistonsim.com`:
 ### Automatic Deployments
 
 Once connected, Cloudflare Pages will automatically:
+
 - Deploy on every push to `main` branch
 - Create preview deployments for pull requests
 - Provide unique URLs for each deployment
@@ -154,11 +156,11 @@ The site is configured for static export in `next.config.ts`:
 
 ```typescript
 const nextConfig: NextConfig = {
-  output: 'export',           // Static export for Cloudflare Pages
+  output: 'export', // Static export for Cloudflare Pages
   images: {
-    unoptimized: true,       // Required for static export
+    unoptimized: true, // Required for static export
   },
-  trailingSlash: true,       // Better compatibility
+  trailingSlash: true, // Better compatibility
 }
 ```
 
@@ -176,15 +178,14 @@ See [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) for complete brand identity guideline
 ### Key Colors
 
 ```css
---accent-primary: #ff3b30     /* Performance red */
---accent-secondary: #0a84ff   /* Technical blue */
---accent-tertiary: #ff9500    /* Warning orange */
---bg-primary: #0a0a0a         /* Deep black */
+--accent-primary: #ff3b30 /* Performance red */ --accent-secondary: #0a84ff /* Technical blue */
+  --accent-tertiary: #ff9500 /* Warning orange */ --bg-primary: #0a0a0a /* Deep black */;
 ```
 
 ## Pages
 
 ### Landing Page (`/`)
+
 - Hero section with bold headline
 - Key metrics showcase
 - Feature grid (Dyno, Database, Physics, Value)
@@ -193,6 +194,7 @@ See [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) for complete brand identity guideline
 - CTA sections
 
 ### Features Page (`/features/`)
+
 - Detailed feature descriptions
 - Virtual Dyno System details
 - Parts Database showcase
@@ -200,12 +202,14 @@ See [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) for complete brand identity guideline
 - Development roadmap
 
 ### Documentation Hub (`/docs/`)
+
 - Documentation categories
 - Quick start guide
 - Links to GitHub documentation
 - Community resources
 
 ### Download Page (`/download/`)
+
 - System requirements
 - Installation instructions
 - Build from source guide

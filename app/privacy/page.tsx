@@ -24,13 +24,14 @@ export default function PrivacyPage(): React.ReactElement {
           <p className="mb-6 text-lg">
             At Piston LLC (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), we are committed to
             protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and
-            safeguard your information when you visit our website pistonsim.com (&quot;Website&quot;)
-            and use our PISTON engine simulation software (&quot;Software&quot;).
+            safeguard your information when you visit our website pistonsim.com
+            (&quot;Website&quot;) and use our PISTON engine simulation software
+            (&quot;Software&quot;).
           </p>
           <p className="mb-6">
             We believe in transparency and minimal data collection. This policy describes our
-            privacy practices in plain language so you understand exactly what information we collect
-            and how we use it.
+            privacy practices in plain language so you understand exactly what information we
+            collect and how we use it.
           </p>
           <p>
             By using our Website or Software, you agree to the collection and use of information in
@@ -98,8 +99,9 @@ export default function PrivacyPage(): React.ReactElement {
               your engine configurations.
             </li>
             <li>
-              <strong>No Account Information:</strong> During alpha, no account creation is required.
-              We do not collect names, phone numbers, addresses, or other personal identifiers.
+              <strong>No Account Information:</strong> During alpha, no account creation is
+              required. We do not collect names, phone numbers, addresses, or other personal
+              identifiers.
             </li>
             <li>
               <strong>No Behavioral Tracking:</strong> We do not track your behavior across other
@@ -172,9 +174,10 @@ export default function PrivacyPage(): React.ReactElement {
             your email from our list within 48 hours.
           </p>
           <p>
-            <strong className="text-text-primary">Managed by Resend:</strong> Our newsletters are sent
-            via Resend, a third-party email service provider. Resend processes your email address
-            solely for the purpose of sending emails on our behalf. See Section 5 for more details.
+            <strong className="text-text-primary">Managed by Resend:</strong> Our newsletters are
+            sent via Resend, a third-party email service provider. Resend processes your email
+            address solely for the purpose of sending emails on our behalf. See Section 5 for more
+            details.
           </p>
         </div>
 
@@ -197,8 +200,8 @@ export default function PrivacyPage(): React.ReactElement {
               provider to protect against spam and abuse
             </li>
             <li>
-              <strong>Newsletter Rate Limiting (Local Storage):</strong> We use browser local storage
-              (not cookies) to prevent duplicate newsletter signups
+              <strong>Newsletter Rate Limiting (Local Storage):</strong> We use browser local
+              storage (not cookies) to prevent duplicate newsletter signups
             </li>
           </ul>
 
@@ -230,7 +233,9 @@ export default function PrivacyPage(): React.ReactElement {
 
         {/* 5. Third-Party Services */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">5. Third-Party Services</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            5. Third-Party Services
+          </h2>
           <p className="mb-4">
             We use the following third-party services to operate our Website and Software:
           </p>
@@ -296,8 +301,8 @@ export default function PrivacyPage(): React.ReactElement {
           <p className="mb-4">
             <strong className="text-text-primary">Your Simulation Data:</strong> All engine
             configurations, simulation parameters, and results created in the PISTON Software are
-            stored locally on your computer. We do not have access to this data unless you explicitly
-            share it with us (e.g., for support purposes).
+            stored locally on your computer. We do not have access to this data unless you
+            explicitly share it with us (e.g., for support purposes).
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Website Data:</strong> Email addresses for
@@ -305,8 +310,8 @@ export default function PrivacyPage(): React.ReactElement {
             data (IP addresses, analytics) is processed by Cloudflare.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">Security Measures:</strong> We implement reasonable
-            security measures to protect your information:
+            <strong className="text-text-primary">Security Measures:</strong> We implement
+            reasonable security measures to protect your information:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>HTTPS encryption for all Website communications</li>
@@ -326,8 +331,8 @@ export default function PrivacyPage(): React.ReactElement {
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">7. Data Retention</h2>
           <p className="mb-4">
             <strong className="text-text-primary">Email Addresses:</strong> We retain newsletter
-            subscriber email addresses until you unsubscribe or request deletion. After unsubscribing,
-            your email is removed from our active list within 48 hours.
+            subscriber email addresses until you unsubscribe or request deletion. After
+            unsubscribing, your email is removed from our active list within 48 hours.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Technical Data:</strong> Log data and analytics
@@ -355,7 +360,8 @@ export default function PrivacyPage(): React.ReactElement {
               link
             </li>
             <li>
-              <strong>Request Deletion:</strong> Ask us to delete your email address from our records
+              <strong>Request Deletion:</strong> Ask us to delete your email address from our
+              records
             </li>
             <li>
               <strong>Access Information:</strong> Request information about what data we have about
@@ -405,11 +411,13 @@ export default function PrivacyPage(): React.ReactElement {
 
         {/* 9. Children's Privacy */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">9. Children&apos;s Privacy</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            9. Children&apos;s Privacy
+          </h2>
           <p className="mb-4">
             PISTON is not intended for children under the age of 13. We do not knowingly collect
-            personal information from children under 13. If you believe we have collected information
-            from a child under 13, please contact us immediately and we will delete it.
+            personal information from children under 13. If you believe we have collected
+            information from a child under 13, please contact us immediately and we will delete it.
           </p>
           <p>
             If you are a parent or guardian and believe your child has provided us with personal
@@ -419,7 +427,9 @@ export default function PrivacyPage(): React.ReactElement {
 
         {/* 10. Do Not Track Signals */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">10. Do Not Track Signals</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            10. Do Not Track Signals
+          </h2>
           <p className="mb-4">
             Some browsers support &quot;Do Not Track&quot; (DNT) signals. Because there is no
             industry standard for DNT, our Website does not specifically respond to DNT signals.
@@ -491,7 +501,9 @@ export default function PrivacyPage(): React.ReactElement {
 
         {/* Summary */}
         <div className="p-6 border-2 border-dashed border-accent-primary bg-accent-primary/5 rounded">
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">Privacy in Plain English</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            Privacy in Plain English
+          </h2>
           <p className="mb-4">
             <strong className="text-text-primary">Here&apos;s what you need to know:</strong>
           </p>
@@ -520,9 +532,9 @@ export default function PrivacyPage(): React.ReactElement {
         <div className="border-t-2 border-dashed border-border pt-8">
           <p className="text-text-tertiary text-sm">
             <strong>Legal Notice:</strong> This Privacy Policy was prepared in good faith to
-            accurately describe our privacy practices. While we strive for compliance with applicable
-            privacy laws, we recommend consulting with a legal professional if you have specific
-            compliance concerns or questions about your privacy rights.
+            accurately describe our privacy practices. While we strive for compliance with
+            applicable privacy laws, we recommend consulting with a legal professional if you have
+            specific compliance concerns or questions about your privacy rights.
           </p>
         </div>
       </div>

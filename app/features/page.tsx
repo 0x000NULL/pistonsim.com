@@ -34,8 +34,8 @@ export default function Features(): React.ReactElement {
                 SIMULATION FEATURES
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
-                PISTON combines professional-grade accuracy with real-world validation to deliver
-                a simulation platform you can trust.
+                PISTON combines professional-grade accuracy with real-world validation to deliver a
+                simulation platform you can trust.
               </p>
             </m.div>
 
@@ -87,7 +87,8 @@ export default function Features(): React.ReactElement {
                   <span className="text-success font-mono text-lg">&lt;7% Error Rate</span>
                 </div>
                 <p className="text-text-secondary mb-4">
-                  Tested against certified GM dyno data for LS3 6.2L V8. 52 dyno tests with 19,071 assertions verified.
+                  Tested against certified GM dyno data for LS3 6.2L V8. 52 dyno tests with 19,071
+                  assertions verified.
                 </p>
                 <div className="flex flex-wrap gap-4 text-xs font-mono text-text-tertiary">
                   <span className="border border-border px-3 py-1">LS3 6.2L V8</span>
@@ -113,7 +114,9 @@ export default function Features(): React.ReactElement {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors p-6 bg-background-secondary">
-                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">GM LS Family</h3>
+                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">
+                    GM LS Family
+                  </h3>
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ LS1, LS2, LS3, LS7</li>
                     <li>→ LSA, LS9 (Supercharged)</li>
@@ -123,7 +126,9 @@ export default function Features(): React.ReactElement {
                 </div>
 
                 <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors p-6 bg-background-secondary">
-                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">Honda B/K Series</h3>
+                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">
+                    Honda B/K Series
+                  </h3>
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ B16A, B18C (VTEC)</li>
                     <li>→ K20A, K24A</li>
@@ -133,7 +138,9 @@ export default function Features(): React.ReactElement {
                 </div>
 
                 <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors p-6 bg-background-secondary">
-                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">Small Block Chevy</h3>
+                  <h3 className="font-display font-semibold text-lg text-cyan mb-3">
+                    Small Block Chevy
+                  </h3>
                   <ul className="space-y-1 text-text-secondary text-sm">
                     <li>→ 350, 383 stroker</li>
                     <li>→ Classic components</li>
@@ -219,7 +226,8 @@ export default function Features(): React.ReactElement {
                   </div>
                 </div>
                 <p className="text-text-secondary text-sm text-center">
-                  Professional-grade testing with comprehensive validation against real-world dyno data.
+                  Professional-grade testing with comprehensive validation against real-world dyno
+                  data.
                 </p>
               </div>
             </m.div>
@@ -234,9 +242,7 @@ export default function Features(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                USER INTERFACE
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">USER INTERFACE</h2>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
                 <div className="text-center mb-6">
@@ -286,9 +292,7 @@ export default function Features(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                SAMPLE OUTPUT
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">SAMPLE OUTPUT</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="border-2 border-dashed border-border p-6 bg-background-secondary">
@@ -296,15 +300,15 @@ export default function Features(): React.ReactElement {
                     Performance Curves
                   </h3>
                   <div className="font-mono text-xs text-text-secondary space-y-1 mb-4">
-                    <div>RPM    | Power (HP) | Torque (lb-ft)</div>
+                    <div>RPM | Power (HP) | Torque (lb-ft)</div>
                     <div className="border-t border-dashed border-border pt-1">
-                      2000   | 125.3      | 328.4
+                      2000 | 125.3 | 328.4
                     </div>
-                    <div>3000   | 215.7      | 377.2</div>
-                    <div>4000   | 305.1      | 399.8</div>
-                    <div>5000   | 385.2      | 403.9</div>
-                    <div>6000   | 445.8      | 389.5</div>
-                    <div>7000   | 462.1      | 346.0</div>
+                    <div>3000 | 215.7 | 377.2</div>
+                    <div>4000 | 305.1 | 399.8</div>
+                    <div>5000 | 385.2 | 403.9</div>
+                    <div>6000 | 445.8 | 389.5</div>
+                    <div>7000 | 462.1 | 346.0</div>
                   </div>
                   <p className="text-text-tertiary text-xs">
                     Example: LS3 6.2L with mild cam upgrade
@@ -317,13 +321,13 @@ export default function Features(): React.ReactElement {
                   </h3>
                   <div className="font-mono text-xs text-text-secondary space-y-1 mb-4">
                     <div>Configuration: LS3 Stock</div>
-                    <div>Peak Power:    430 HP @ 5900 RPM</div>
-                    <div>Peak Torque:   424 lb-ft @ 4600 RPM</div>
+                    <div>Peak Power: 430 HP @ 5900 RPM</div>
+                    <div>Peak Torque: 424 lb-ft @ 4600 RPM</div>
                     <div className="border-t border-dashed border-border pt-1 mt-2">
                       Validation vs GM Dyno:
                     </div>
-                    <div>Mean Error:    4.2%</div>
-                    <div>Max Error:     6.8%</div>
+                    <div>Mean Error: 4.2%</div>
+                    <div>Max Error: 6.8%</div>
                     <div>R² Correlation: 0.985</div>
                   </div>
                   <p className="text-text-tertiary text-xs">
@@ -337,9 +341,9 @@ export default function Features(): React.ReactElement {
                   Comprehensive Data Export
                 </h3>
                 <p className="text-text-secondary text-sm">
-                  All simulation results can be exported to CSV format for further analysis in Excel,
-                  Python, MATLAB, or your preferred data analysis tools. Full thermodynamic state data
-                  available for advanced users.
+                  All simulation results can be exported to CSV format for further analysis in
+                  Excel, Python, MATLAB, or your preferred data analysis tools. Full thermodynamic
+                  state data available for advanced users.
                 </p>
               </div>
             </m.div>
@@ -360,7 +364,9 @@ export default function Features(): React.ReactElement {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 2 • MONTHS 4-6</div>
+                  <div className="text-text-tertiary text-xs mb-3 font-mono">
+                    PHASE 2 • MONTHS 4-6
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
                     Enhanced Models & GUI
                   </h3>
@@ -373,7 +379,9 @@ export default function Features(): React.ReactElement {
                 </div>
 
                 <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 3 • MONTHS 7-9</div>
+                  <div className="text-text-tertiary text-xs mb-3 font-mono">
+                    PHASE 3 • MONTHS 7-9
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
                     Forced Induction
                   </h3>
@@ -386,7 +394,9 @@ export default function Features(): React.ReactElement {
                 </div>
 
                 <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
-                  <div className="text-text-tertiary text-xs mb-3 font-mono">PHASE 4+ • PRODUCTION MVP</div>
+                  <div className="text-text-tertiary text-xs mb-3 font-mono">
+                    PHASE 4+ • PRODUCTION MVP
+                  </div>
                   <h3 className="font-display font-semibold text-lg text-text-primary mb-4">
                     Advanced Systems
                   </h3>

@@ -10,7 +10,9 @@ export const fadeInUp: Variants = {
 export const fadeInUpTransition: Transition = { duration: 0.6 }
 
 // Fade in animation with delay
-export const fadeInUpDelayed = (delay: number = 0.2): { variants: Variants; transition: Transition } => ({
+export const fadeInUpDelayed = (
+  delay: number = 0.2
+): { variants: Variants; transition: Transition } => ({
   variants: {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -50,9 +52,11 @@ export const viewportConfig = {
 }
 
 // Accessible animation variants that respect prefers-reduced-motion
-export const getAccessibleAnimation = (
-  normalAnimation: { initial: Variant; animate: Variant; transition?: Transition }
-): { initial: Variant; animate: Variant; transition: Transition } => {
+export const getAccessibleAnimation = (normalAnimation: {
+  initial: Variant
+  animate: Variant
+  transition?: Transition
+}): { initial: Variant; animate: Variant; transition: Transition } => {
   const prefersReducedMotion = getPrefersReducedMotion()
 
   if (prefersReducedMotion) {
@@ -71,13 +75,37 @@ export const getAccessibleAnimation = (
 }
 
 // Accessible fade in up
-export const accessibleFadeInUp = (): { initial: Variant; animate: Variant; transition: Transition } =>
-  getAccessibleAnimation({ initial: fadeInUp.initial!, animate: fadeInUp.animate!, transition: fadeInUpTransition })
+export const accessibleFadeInUp = (): {
+  initial: Variant
+  animate: Variant
+  transition: Transition
+} =>
+  getAccessibleAnimation({
+    initial: fadeInUp.initial!,
+    animate: fadeInUp.animate!,
+    transition: fadeInUpTransition,
+  })
 
 // Accessible fade in
-export const accessibleFadeIn = (): { initial: Variant; animate: Variant; transition: Transition } =>
-  getAccessibleAnimation({ initial: fadeIn.initial!, animate: fadeIn.animate!, transition: fadeInTransition })
+export const accessibleFadeIn = (): {
+  initial: Variant
+  animate: Variant
+  transition: Transition
+} =>
+  getAccessibleAnimation({
+    initial: fadeIn.initial!,
+    animate: fadeIn.animate!,
+    transition: fadeInTransition,
+  })
 
 // Accessible slide down
-export const accessibleSlideDown = (): { initial: Variant; animate: Variant; transition: Transition } =>
-  getAccessibleAnimation({ initial: slideDown.initial!, animate: slideDown.animate!, transition: slideDownTransition })
+export const accessibleSlideDown = (): {
+  initial: Variant
+  animate: Variant
+  transition: Transition
+} =>
+  getAccessibleAnimation({
+    initial: slideDown.initial!,
+    animate: slideDown.animate!,
+    transition: slideDownTransition,
+  })

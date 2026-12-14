@@ -8,13 +8,13 @@
 
 export interface ReleaseFile {
   /** What the file is, as shown to the user */
-  label: string;
+  label: string
   /** File name inside public/downloads/<version>/ */
-  name: string;
+  name: string
   /** Size in bytes */
-  bytes: number;
+  bytes: number
   /** Lower-case hex SHA-256 of the file */
-  sha256: string;
+  sha256: string
 }
 
 export const release = {
@@ -32,14 +32,14 @@ export const release = {
     bytes: 7593182,
     sha256: '7bfda6d91cf9d6da4fefe1ff437dac3a4518478c48d164710fafbd6f77eaa784',
   } satisfies ReleaseFile,
-} as const;
+} as const
 
 /** Site-relative URL of a release file */
 export function downloadUrl(file: ReleaseFile): string {
-  return `/downloads/${release.version}/${file.name}`;
+  return `/downloads/${release.version}/${file.name}`
 }
 
 /** File size in MB, one decimal */
 export function sizeMB(file: ReleaseFile): string {
-  return (file.bytes / 1_000_000).toFixed(1);
+  return (file.bytes / 1_000_000).toFixed(1)
 }

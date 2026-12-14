@@ -18,11 +18,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default function FAQLayout({
-  children,
-}: {
-  children: React.ReactNode
-}): React.ReactElement {
+export default function FAQLayout({ children }: { children: React.ReactNode }): React.ReactElement {
   return (
     <>
       <Header />

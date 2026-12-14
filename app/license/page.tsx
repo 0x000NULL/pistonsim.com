@@ -46,16 +46,17 @@ export default function LicensePage(): React.ReactElement {
           </h2>
           <p className="mb-4">
             Subject to your compliance with this Agreement, Piston LLC grants you a limited,
-            non-exclusive, non-transferable, revocable license to install and use the PISTON Software
-            for your personal or internal business purposes during the alpha evaluation period.
+            non-exclusive, non-transferable, revocable license to install and use the PISTON
+            Software for your personal or internal business purposes during the alpha evaluation
+            period.
           </p>
 
           <h3 className="font-display font-semibold text-xl text-text-primary mb-3 mt-6">
             1.1 Alpha Evaluation License
           </h3>
           <p className="mb-4">
-            During the alpha phase, the Software is provided free of charge as an evaluation version.
-            This license allows you to:
+            During the alpha phase, the Software is provided free of charge as an evaluation
+            version. This license allows you to:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Install and use the Software on devices you own or control</li>
@@ -69,27 +70,29 @@ export default function LicensePage(): React.ReactElement {
           </h3>
           <p className="mb-4">
             You may use the Software for commercial purposes during the alpha phase at no charge.
-            However, following the alpha period, commercial use may require a paid commercial license.
-            We will provide at least 30 days&apos; advance notice before requiring payment for
-            commercial use.
+            However, following the alpha period, commercial use may require a paid commercial
+            license. We will provide at least 30 days&apos; advance notice before requiring payment
+            for commercial use.
           </p>
           <p>
-            <strong className="text-text-primary">Commercial use</strong> means using the Software in
-            connection with a business, revenue-generating activity, or professional services for
+            <strong className="text-text-primary">Commercial use</strong> means using the Software
+            in connection with a business, revenue-generating activity, or professional services for
             which you receive compensation.
           </p>
         </div>
 
         {/* 2. License Restrictions */}
         <div className="p-6 border-2 border-dashed border-accent-primary bg-accent-primary/5 rounded">
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">2. License Restrictions</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            2. License Restrictions
+          </h2>
           <p className="mb-4">
             <strong className="text-text-primary">You expressly agree NOT to:</strong>
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>
-              <strong>Redistribute:</strong> Copy, distribute, sublicense, sell, rent, lease, or lend
-              the Software to any third party
+              <strong>Redistribute:</strong> Copy, distribute, sublicense, sell, rent, lease, or
+              lend the Software to any third party
             </li>
             <li>
               <strong>Modify Core Software:</strong> Reverse engineer, decompile, disassemble, or
@@ -100,8 +103,8 @@ export default function LicensePage(): React.ReactElement {
               derivative works based on the Software
             </li>
             <li>
-              <strong>Remove Notices:</strong> Remove, alter, or obscure any copyright, trademark, or
-              proprietary rights notices
+              <strong>Remove Notices:</strong> Remove, alter, or obscure any copyright, trademark,
+              or proprietary rights notices
             </li>
             <li>
               <strong>Circumvent Protection:</strong> Attempt to disable, bypass, or circumvent any
@@ -140,9 +143,11 @@ export default function LicensePage(): React.ReactElement {
             trademark, and trade secret laws.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">All rights not expressly granted in this Agreement
-            are reserved by Piston LLC.</strong> This license does not transfer ownership of the
-            Software to you; you are merely granted a limited right to use it under the terms herein.
+            <strong className="text-text-primary">
+              All rights not expressly granted in this Agreement are reserved by Piston LLC.
+            </strong>{' '}
+            This license does not transfer ownership of the Software to you; you are merely granted
+            a limited right to use it under the terms herein.
           </p>
 
           <h3 className="font-display font-semibold text-xl text-text-primary mb-3 mt-6">
@@ -155,7 +160,8 @@ export default function LicensePage(): React.ReactElement {
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Permitted Use:</strong> You may view, print, and
-            download Website content solely for your personal, non-commercial reference. You may not:
+            download Website content solely for your personal, non-commercial reference. You may
+            not:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>Reproduce, republish, or redistribute Website content</li>
@@ -186,8 +192,8 @@ export default function LicensePage(): React.ReactElement {
           </ul>
           <p className="mb-4">
             <strong className="text-text-primary">Limited License to Us:</strong> By using the
-            Software, you grant Piston LLC a limited, non-exclusive license to process your User Data
-            solely for the purpose of:
+            Software, you grant Piston LLC a limited, non-exclusive license to process your User
+            Data solely for the purpose of:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>
@@ -216,8 +222,14 @@ export default function LicensePage(): React.ReactElement {
             PISTON&quot;), but you may not:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Use our trademarks in a way that suggests endorsement or affiliation without permission</li>
-            <li>Register domain names, social media handles, or business names containing &quot;PISTON&quot; without authorization</li>
+            <li>
+              Use our trademarks in a way that suggests endorsement or affiliation without
+              permission
+            </li>
+            <li>
+              Register domain names, social media handles, or business names containing
+              &quot;PISTON&quot; without authorization
+            </li>
             <li>Modify or combine our trademarks with other marks or designs</li>
           </ul>
         </div>
@@ -236,8 +248,10 @@ export default function LicensePage(): React.ReactElement {
             strive for accuracy, <strong>simulation results are not guaranteed outcomes</strong>.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">Real-world engine performance depends on countless
-            variables including but not limited to:</strong>
+            <strong className="text-text-primary">
+              Real-world engine performance depends on countless variables including but not limited
+              to:
+            </strong>
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Manufacturing tolerances and component quality</li>
@@ -249,8 +263,10 @@ export default function LicensePage(): React.ReactElement {
             <li>Dynamometer accuracy and testing methodology</li>
           </ul>
           <p className="mb-4">
-            <strong className="text-text-primary">PISTON IS A DESIGN AND PLANNING TOOL, NOT A
-            SUBSTITUTE FOR PROFESSIONAL ENGINEERING ANALYSIS OR PHYSICAL TESTING.</strong>
+            <strong className="text-text-primary">
+              PISTON IS A DESIGN AND PLANNING TOOL, NOT A SUBSTITUTE FOR PROFESSIONAL ENGINEERING
+              ANALYSIS OR PHYSICAL TESTING.
+            </strong>
           </p>
           <p>
             You are solely responsible for verifying all design decisions through appropriate
@@ -306,8 +322,8 @@ export default function LicensePage(): React.ReactElement {
           <p className="mb-4">
             <strong className="text-text-primary">Software Updates:</strong> During the alpha phase,
             we may release updates, patches, bug fixes, or new versions of the Software. You are not
-            obligated to install updates, but we strongly recommend doing so for improved performance,
-            accuracy, and security.
+            obligated to install updates, but we strongly recommend doing so for improved
+            performance, accuracy, and security.
           </p>
           <p className="mb-4">
             Updates may introduce new features, remove existing features, or change functionality.
@@ -351,8 +367,9 @@ export default function LicensePage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">10. Termination</h2>
           <p className="mb-4">
-            <strong className="text-text-primary">Your Right to Terminate:</strong> You may terminate
-            this Agreement at any time by uninstalling the Software and ceasing to use the Website.
+            <strong className="text-text-primary">Your Right to Terminate:</strong> You may
+            terminate this Agreement at any time by uninstalling the Software and ceasing to use the
+            Website.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Our Right to Terminate:</strong> We reserve the
@@ -377,7 +394,9 @@ export default function LicensePage(): React.ReactElement {
 
         {/* 11. Warranty Disclaimer */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">11. Warranty Disclaimer</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            11. Warranty Disclaimer
+          </h2>
           <p className="mb-4">
             THE SOFTWARE AND WEBSITE ARE PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot;
             WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY.
@@ -396,8 +415,8 @@ export default function LicensePage(): React.ReactElement {
               will meet your specific needs or requirements
             </li>
             <li>
-              <strong>Accuracy:</strong> We do not warrant the accuracy, completeness, or reliability
-              of simulation results
+              <strong>Accuracy:</strong> We do not warrant the accuracy, completeness, or
+              reliability of simulation results
             </li>
             <li>
               <strong>Non-Infringement:</strong> We do not warrant that your use will not infringe
@@ -457,8 +476,8 @@ export default function LicensePage(): React.ReactElement {
           </p>
           <p>
             TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ALL CLAIMS SHALL NOT
-            EXCEED THE AMOUNT YOU PAID TO US FOR THE SOFTWARE IN THE TWELVE (12) MONTHS PRECEDING THE
-            CLAIM. DURING THE ALPHA PHASE, SINCE THE SOFTWARE IS FREE, THIS AMOUNT IS ZERO ($0).
+            EXCEED THE AMOUNT YOU PAID TO US FOR THE SOFTWARE IN THE TWELVE (12) MONTHS PRECEDING
+            THE CLAIM. DURING THE ALPHA PHASE, SINCE THE SOFTWARE IS FREE, THIS AMOUNT IS ZERO ($0).
           </p>
         </div>
 
@@ -478,8 +497,8 @@ export default function LicensePage(): React.ReactElement {
           </ul>
           <p className="mb-4">
             Your continued use of the Software or Website after changes are posted constitutes your
-            acceptance of the modified Agreement. If you do not agree to the modified terms, you must
-            stop using the Software and Website.
+            acceptance of the modified Agreement. If you do not agree to the modified terms, you
+            must stop using the Software and Website.
           </p>
           <p>
             <strong className="text-text-primary">Material Changes:</strong> For changes that
@@ -492,8 +511,8 @@ export default function LicensePage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">14. Governing Law</h2>
           <p className="mb-4">
-            This Agreement shall be governed by and construed in accordance with the laws of the State
-            of Nevada, United States, without regard to its conflict of law principles.
+            This Agreement shall be governed by and construed in accordance with the laws of the
+            State of Nevada, United States, without regard to its conflict of law principles.
           </p>
           <p>
             Any legal action or proceeding arising out of or relating to this Agreement shall be
@@ -504,7 +523,9 @@ export default function LicensePage(): React.ReactElement {
 
         {/* 15. Contact Information */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">15. Contact Information</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            15. Contact Information
+          </h2>
           <p className="mb-4">
             If you have questions about this License Agreement or wish to request permissions beyond
             the scope of this license, please contact us:
@@ -522,14 +543,16 @@ export default function LicensePage(): React.ReactElement {
 
         {/* Summary */}
         <div className="p-6 border-2 border-dashed border-accent-primary bg-accent-primary/5 rounded">
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">License in Plain English</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            License in Plain English
+          </h2>
           <p className="mb-4">
             <strong className="text-text-primary">Here&apos;s the summary:</strong>
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>
-              <strong>Free during alpha:</strong> Use PISTON for free (personal and commercial) while
-              we&apos;re in alpha testing
+              <strong>Free during alpha:</strong> Use PISTON for free (personal and commercial)
+              while we&apos;re in alpha testing
             </li>
             <li>
               <strong>Don&apos;t redistribute:</strong> You can&apos;t share, sell, or give the
@@ -540,8 +563,8 @@ export default function LicensePage(): React.ReactElement {
               the software itself (but you can customize engine configs)
             </li>
             <li>
-              <strong>You own your data:</strong> All engine designs and simulation results you create
-              are yours
+              <strong>You own your data:</strong> All engine designs and simulation results you
+              create are yours
             </li>
             <li>
               <strong>Use at your own risk:</strong> Simulations are estimates - verify everything

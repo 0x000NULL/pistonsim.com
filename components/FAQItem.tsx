@@ -50,18 +50,13 @@ const FAQItem = memo(function FAQItem({
         className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         type="button"
       >
-        <span className="font-display font-semibold text-text-primary text-lg">
-          {question}
-        </span>
+        <span className="font-display font-semibold text-text-primary text-lg">{question}</span>
         <m.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
           className="flex-shrink-0"
         >
-          <FiChevronDown
-            className="w-5 h-5 text-accent-primary"
-            aria-hidden="true"
-          />
+          <FiChevronDown className="w-5 h-5 text-accent-primary" aria-hidden="true" />
         </m.div>
       </button>
 
@@ -74,9 +69,7 @@ const FAQItem = memo(function FAQItem({
             transition={{ duration: 0.2, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-4 pt-2 text-text-secondary leading-relaxed">
-              {answer}
-            </div>
+            <div className="px-6 pb-4 pt-2 text-text-secondary leading-relaxed">{answer}</div>
           </m.div>
         )}
       </AnimatePresence>

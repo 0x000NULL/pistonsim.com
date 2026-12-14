@@ -7,7 +7,11 @@ const DEMO_LINES = [
   { text: '✓ Loaded: GM LS3 6.2L V8 (Stock)', type: 'success' as const, delay: 400 },
   { text: '  Bore: 103.25mm | Stroke: 92.0mm | CR: 10.7:1', type: 'info' as const, delay: 200 },
   { text: '', type: 'blank' as const, delay: 300 },
-  { text: '$ piston simulate --rpm-range 2000:6500 --step 500', type: 'command' as const, delay: 800 },
+  {
+    text: '$ piston simulate --rpm-range 2000:6500 --step 500',
+    type: 'command' as const,
+    delay: 800,
+  },
   { text: '⠋ Running thermodynamic simulation...', type: 'info' as const, delay: 600 },
   { text: '', type: 'blank' as const, delay: 200 },
   { text: ' RPM   │ Power (HP) │ Torque (lb-ft) │  VE %', type: 'header' as const, delay: 100 },
@@ -28,7 +32,11 @@ const DEMO_LINES = [
   { text: '  Peak Torque: 411.4 lb-ft @ 4500 RPM', type: 'result' as const, delay: 150 },
   { text: '  Error vs GM Dyno: 4.2% (R² = 0.987)', type: 'result' as const, delay: 150 },
   { text: '', type: 'blank' as const, delay: 500 },
-  { text: '$ piston export --format csv --output results.csv', type: 'command' as const, delay: 600 },
+  {
+    text: '$ piston export --format csv --output results.csv',
+    type: 'command' as const,
+    delay: 600,
+  },
   { text: '✓ Exported to results.csv (10 data points)', type: 'success' as const, delay: 400 },
 ]
 
@@ -125,11 +133,11 @@ export default function TerminalDemo(): React.ReactElement {
             {line.text || '\u00A0'}
           </div>
         ))}
-        {isTyping && (
-          <span className="inline-block w-2 h-4 bg-accent-primary animate-pulse" />
-        )}
+        {isTyping && <span className="inline-block w-2 h-4 bg-accent-primary animate-pulse" />}
         {!isTyping && hasStarted && (
-          <div className="text-text-tertiary mt-2">$ <span className="inline-block w-2 h-4 bg-text-tertiary animate-pulse" /></div>
+          <div className="text-text-tertiary mt-2">
+            $ <span className="inline-block w-2 h-4 bg-text-tertiary animate-pulse" />
+          </div>
         )}
       </div>
     </div>

@@ -6,7 +6,8 @@ export const metadata: Metadata = {
     'Compare PISTON to GT-POWER, Ricardo WAVE, and other engine simulation tools. See how professional-grade simulation compares across accuracy, features, and pricing.',
   openGraph: {
     title: 'PISTON vs Other Engine Simulation Software',
-    description: 'Professional engine simulation comparison: PISTON vs GT-POWER, WAVE, and alternatives.',
+    description:
+      'Professional engine simulation comparison: PISTON vs GT-POWER, WAVE, and alternatives.',
     url: 'https://pistonsim.com/vs/',
     type: 'website',
   },

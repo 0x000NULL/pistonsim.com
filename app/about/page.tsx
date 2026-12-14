@@ -33,8 +33,8 @@ export default function About(): React.ReactElement {
                 SIMULATION ACCESSIBLE
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
-                Breaking down the cost barrier that keeps advanced engine simulation
-                out of reach for builders, tuners, and enthusiasts.
+                Breaking down the cost barrier that keeps advanced engine simulation out of reach
+                for builders, tuners, and enthusiasts.
               </p>
             </m.div>
 
@@ -48,23 +48,26 @@ export default function About(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                THE PROBLEM
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">THE PROBLEM</h2>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
                 <p className="text-text-secondary text-lg mb-6">
-                  Professional engine simulation software like GT-POWER and Ricardo WAVE
-                  delivers exceptional accuracy through first-principles thermodynamics.
-                  But there&apos;s a catch: they cost <span className="text-cyan font-semibold">$10,000+</span> per license.
+                  Professional engine simulation software like GT-POWER and Ricardo WAVE delivers
+                  exceptional accuracy through first-principles thermodynamics. But there&apos;s a
+                  catch: they cost <span className="text-cyan font-semibold">$10,000+</span> per
+                  license.
                 </p>
                 <p className="text-text-secondary text-lg mb-6">
                   This pricing puts accurate engine modeling completely out of reach for:
                 </p>
                 <ul className="space-y-3 text-text-secondary text-lg mb-6">
                   <ListItem className="mr-1">Independent engine builders and tuning shops</ListItem>
-                  <ListItem className="mr-1">Automotive enthusiasts working on project cars</ListItem>
-                  <ListItem className="mr-1">Students and researchers without institutional licenses</ListItem>
+                  <ListItem className="mr-1">
+                    Automotive enthusiasts working on project cars
+                  </ListItem>
+                  <ListItem className="mr-1">
+                    Students and researchers without institutional licenses
+                  </ListItem>
                   <ListItem className="mr-1">Small racing teams on tight budgets</ListItem>
                 </ul>
                 <p className="text-text-secondary text-lg">
@@ -85,9 +88,7 @@ export default function About(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                OUR MISSION
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">OUR MISSION</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary">
@@ -95,9 +96,9 @@ export default function About(): React.ReactElement {
                     Democratize Simulation
                   </h3>
                   <p className="text-text-secondary">
-                    PISTON brings the same first-principles thermodynamic modeling used in
-                    $10,000+ professional software to an accessible price point. We believe
-                    accurate engine simulation shouldn&apos;t require a corporate budget.
+                    PISTON brings the same first-principles thermodynamic modeling used in $10,000+
+                    professional software to an accessible price point. We believe accurate engine
+                    simulation shouldn&apos;t require a corporate budget.
                   </p>
                 </div>
 
@@ -106,9 +107,9 @@ export default function About(): React.ReactElement {
                     Professional Grade, Enthusiast Price
                   </h3>
                   <p className="text-text-secondary">
-                    No compromises on physics. PISTON uses validated thermodynamic models,
-                    real parts data, and comprehensive testing to deliver results you can trust
-                    for real-world builds.
+                    No compromises on physics. PISTON uses validated thermodynamic models, real
+                    parts data, and comprehensive testing to deliver results you can trust for
+                    real-world builds.
                   </p>
                 </div>
               </div>
@@ -124,7 +125,8 @@ export default function About(): React.ReactElement {
                 </p>
                 <p className="text-text-secondary">
                   PISTON empowers builders, tuners, and enthusiasts to approach engine development
-                  with the same tools and confidence that professional engineers have enjoyed for decades.
+                  with the same tools and confidence that professional engineers have enjoyed for
+                  decades.
                 </p>
               </div>
             </m.div>
@@ -139,16 +141,14 @@ export default function About(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                ABOUT THE PROJECT
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">ABOUT THE PROJECT</h2>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
                 <p className="text-text-secondary text-lg mb-6">
-                  PISTON is built by an engineer with a passion for internal combustion engines
-                  and thermodynamic modeling. Frustrated by the cost barrier of professional
-                  simulation tools, the project started as an effort to make this technology
-                  accessible to the broader automotive community.
+                  PISTON is built by an engineer with a passion for internal combustion engines and
+                  thermodynamic modeling. Frustrated by the cost barrier of professional simulation
+                  tools, the project started as an effort to make this technology accessible to the
+                  broader automotive community.
                 </p>
                 <p className="text-text-secondary text-lg mb-6">
                   What began as a personal tool has evolved into a comprehensive simulation
@@ -156,10 +156,10 @@ export default function About(): React.ReactElement {
                   professional-grade accuracy at a fraction of the traditional cost.
                 </p>
                 <p className="text-text-secondary text-lg">
-                  PISTON is currently in active development, with continuous validation against
-                  real dyno data and regular feature additions. The software is designed for
-                  builders who want to understand the physics behind their engines, not just
-                  plug numbers into a black box.
+                  PISTON is currently in active development, with continuous validation against real
+                  dyno data and regular feature additions. The software is designed for builders who
+                  want to understand the physics behind their engines, not just plug numbers into a
+                  black box.
                 </p>
               </div>
             </m.div>
@@ -174,9 +174,7 @@ export default function About(): React.ReactElement {
               viewport={viewportConfig}
               className="mb-20"
             >
-              <h2 className="font-display font-bold text-3xl text-cyan mb-12">
-                ROADMAP & FUTURE
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-cyan mb-12">ROADMAP & FUTURE</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {/* Technical Milestones */}

@@ -20,7 +20,10 @@ test.describe('Navigation', () => {
   test('should navigate to features page', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByRole('link', { name: /features/i }).first().click()
+    await page
+      .getByRole('link', { name: /features/i })
+      .first()
+      .click()
     await expect(page).toHaveURL(/.*features/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/features/i)
   })
@@ -83,7 +86,11 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Mobile menu should be visible
-    await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' })).toBeVisible()
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Mobile navigation' })
+        .getByRole('link', { name: 'Features' })
+    ).toBeVisible()
   })
 
   test('should close mobile menu with escape key', async ({ page }) => {
@@ -94,7 +101,9 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Menu should be open
-    const featuresLink = page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' })
+    const featuresLink = page
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'Features' })
     await expect(featuresLink).toBeVisible()
 
     // Press escape
@@ -112,7 +121,10 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Click features link
-    await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' }).click()
+    await page
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'Features' })
+      .click()
 
     // Should navigate and close menu
     await expect(page).toHaveURL(/.*features/)

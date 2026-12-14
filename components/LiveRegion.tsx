@@ -33,12 +33,7 @@ export default function LiveRegion({
   }
 
   return (
-    <div
-      role="status"
-      aria-live={politeness}
-      aria-atomic={atomic}
-      className="sr-only"
-    >
+    <div role="status" aria-live={politeness} aria-atomic={atomic} className="sr-only">
       {message}
     </div>
   )

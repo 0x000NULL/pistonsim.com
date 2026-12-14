@@ -28,25 +28,22 @@ export default function LegalLayout({
   children,
 }: LegalLayoutProps): React.ReactElement {
   return (
-    <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-background py-24 px-6">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="focus:outline-none min-h-screen bg-background py-24 px-6"
+    >
       <div className="container-custom mx-auto max-w-4xl">
         {/* Breadcrumb */}
         <Breadcrumb
-          items={[
-            { label: 'Home', href: ROUTES.HOME },
-            { label: title },
-          ]}
+          items={[{ label: 'Home', href: ROUTES.HOME }, { label: title }]}
           className="mb-8"
         />
 
         {/* Header */}
         <header className="mb-12">
-          <h1 className="font-display font-bold text-4xl md:text-5xl text-cyan mb-4">
-            {title}
-          </h1>
-          <p className="text-text-tertiary text-sm">
-            Last updated: {lastUpdated}
-          </p>
+          <h1 className="font-display font-bold text-4xl md:text-5xl text-cyan mb-4">{title}</h1>
+          <p className="text-text-tertiary text-sm">Last updated: {lastUpdated}</p>
         </header>
 
         {/* Content */}

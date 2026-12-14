@@ -1,6 +1,6 @@
-import React from 'react';
-import { FaWindows, FaFileArchive } from 'react-icons/fa';
-import { release, downloadUrl, sizeMB, type ReleaseFile } from '@/lib/release';
+import React from 'react'
+import { FaWindows, FaFileArchive } from 'react-icons/fa'
+import { release, downloadUrl, sizeMB, type ReleaseFile } from '@/lib/release'
 
 /**
  * Download link for one file of the current release
@@ -22,9 +22,9 @@ import { release, downloadUrl, sizeMB, type ReleaseFile } from '@/lib/release';
  * ```
  */
 interface DownloadButtonProps {
-  file: ReleaseFile;
-  size?: 'sm' | 'md' | 'lg';
-  variant?: 'primary' | 'secondary';
+  file: ReleaseFile
+  size?: 'sm' | 'md' | 'lg'
+  variant?: 'primary' | 'secondary'
 }
 
 export default function DownloadButton({
@@ -32,18 +32,20 @@ export default function DownloadButton({
   size = 'md',
   variant = 'primary',
 }: DownloadButtonProps): React.ReactElement {
-  const Icon = file.name.endsWith('.zip') ? FaFileArchive : FaWindows;
+  const Icon = file.name.endsWith('.zip') ? FaFileArchive : FaWindows
 
   const sizeClasses = {
     sm: 'px-4 py-2 text-sm',
     md: 'px-6 py-3 text-base',
     lg: 'px-8 py-4 text-lg',
-  };
+  }
 
   const variantClasses = {
-    primary: 'bg-accent-primary hover:bg-accent-secondary border-accent-primary hover:border-accent-secondary',
-    secondary: 'bg-transparent hover:bg-background-secondary border-border hover:border-border-hover',
-  };
+    primary:
+      'bg-accent-primary hover:bg-accent-secondary border-accent-primary hover:border-accent-secondary',
+    secondary:
+      'bg-transparent hover:bg-background-secondary border-border hover:border-border-hover',
+  }
 
   return (
     <a
@@ -68,5 +70,5 @@ export default function DownloadButton({
         </span>
       </span>
     </a>
-  );
+  )
 }

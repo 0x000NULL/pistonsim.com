@@ -59,7 +59,14 @@ export default function AccessibleMotion({
 
   // If user prefers reduced motion, skip animations
   if (prefersReducedMotion) {
-    const { initial: _initial, animate: _animate, variants: _variants, transition: _transition, whileInView: _whileInView, ...restProps } = props
+    const {
+      initial: _initial,
+      animate: _animate,
+      variants: _variants,
+      transition: _transition,
+      whileInView: _whileInView,
+      ...restProps
+    } = props
     return createElement(as, restProps, children)
   }
 

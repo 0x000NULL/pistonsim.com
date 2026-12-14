@@ -40,7 +40,9 @@ export default function PistonAnimation(): React.ReactElement {
   const radians = (angle * Math.PI) / 180
   const pistonY =
     crankRadius * Math.cos(radians) +
-    Math.sqrt(rodLength * rodLength - crankRadius * crankRadius * Math.sin(radians) * Math.sin(radians))
+    Math.sqrt(
+      rodLength * rodLength - crankRadius * crankRadius * Math.sin(radians) * Math.sin(radians)
+    )
 
   // Normalize piston Y for SVG (top = TDC)
   const pistonTop = 60
@@ -53,9 +55,16 @@ export default function PistonAnimation(): React.ReactElement {
   const crankPinY = crankCenterY - crankRadius * Math.cos(radians)
 
   // Determine stroke phase (4-stroke: 720° = full cycle)
-  const phase = angle < 180 ? 'INTAKE' : angle < 360 ? 'COMPRESSION' : angle < 540 ? 'POWER' : 'EXHAUST'
+  const phase =
+    angle < 180 ? 'INTAKE' : angle < 360 ? 'COMPRESSION' : angle < 540 ? 'POWER' : 'EXHAUST'
   const phaseColor =
-    phase === 'INTAKE' ? '#0693e3' : phase === 'COMPRESSION' ? '#f59e0b' : phase === 'POWER' ? '#ef4444' : '#22c55e'
+    phase === 'INTAKE'
+      ? '#0693e3'
+      : phase === 'COMPRESSION'
+        ? '#f59e0b'
+        : phase === 'POWER'
+          ? '#ef4444'
+          : '#22c55e'
 
   // Simulated pressure (arbitrary units for visualization)
   const pressure =
@@ -98,9 +107,22 @@ export default function PistonAnimation(): React.ReactElement {
 
       <div className="flex gap-6 items-start">
         {/* SVG Animation */}
-        <svg viewBox="30 0 140 260" className="w-40 h-64 flex-shrink-0" aria-label="Piston animation">
+        <svg
+          viewBox="30 0 140 260"
+          className="w-40 h-64 flex-shrink-0"
+          aria-label="Piston animation"
+        >
           {/* Cylinder walls */}
-          <rect x="65" y="30" width="70" height="140" fill="none" stroke="#333" strokeWidth="2" strokeDasharray="4 2" />
+          <rect
+            x="65"
+            y="30"
+            width="70"
+            height="140"
+            fill="none"
+            stroke="#333"
+            strokeWidth="2"
+            strokeDasharray="4 2"
+          />
 
           {/* Combustion chamber glow during power stroke */}
           {phase === 'POWER' && (
@@ -140,7 +162,14 @@ export default function PistonAnimation(): React.ReactElement {
           />
 
           {/* Crankshaft */}
-          <circle cx={crankCenterX} cy={crankCenterY} r="5" fill="#333" stroke="#666" strokeWidth="1" />
+          <circle
+            cx={crankCenterX}
+            cy={crankCenterY}
+            r="5"
+            fill="#333"
+            stroke="#666"
+            strokeWidth="1"
+          />
           <circle cx={crankPinX} cy={crankPinY} r="4" fill="#0693e3" />
           <line
             x1={crankCenterX}
@@ -173,15 +202,21 @@ export default function PistonAnimation(): React.ReactElement {
             strokeWidth="0.5"
             rx="1"
           />
-          <text x="78" y="25" fill="#666" fontSize="6" textAnchor="middle" fontFamily="monospace">IN</text>
-          <text x="122" y="25" fill="#666" fontSize="6" textAnchor="middle" fontFamily="monospace">EX</text>
+          <text x="78" y="25" fill="#666" fontSize="6" textAnchor="middle" fontFamily="monospace">
+            IN
+          </text>
+          <text x="122" y="25" fill="#666" fontSize="6" textAnchor="middle" fontFamily="monospace">
+            EX
+          </text>
         </svg>
 
         {/* Data readout */}
         <div className="flex-1 font-mono text-xs space-y-2">
           <div className="flex justify-between border-b border-border pb-1">
             <span className="text-text-tertiary">PHASE</span>
-            <span style={{ color: phaseColor }} className="font-bold">{phase}</span>
+            <span style={{ color: phaseColor }} className="font-bold">
+              {phase}
+            </span>
           </div>
           <div className="flex justify-between border-b border-border pb-1">
             <span className="text-text-tertiary">CRANK °</span>

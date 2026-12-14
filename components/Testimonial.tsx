@@ -41,9 +41,7 @@ export default function Testimonial({
 
       {/* Quote */}
       <blockquote className="mb-6">
-        <p className="text-text-primary text-lg leading-relaxed">
-          &ldquo;{quote}&rdquo;
-        </p>
+        <p className="text-text-primary text-lg leading-relaxed">&ldquo;{quote}&rdquo;</p>
       </blockquote>
 
       {/* Attribution */}
@@ -58,9 +56,7 @@ export default function Testimonial({
           />
         )}
         <div>
-          <div className="font-display font-semibold text-text-primary">
-            {author}
-          </div>
+          <div className="font-display font-semibold text-text-primary">{author}</div>
           {(role || company) && (
             <div className="text-text-tertiary text-sm">
               {role}

@@ -22,11 +22,11 @@ export default function TermsPage(): React.ReactElement {
         {/* Introduction */}
         <div>
           <p className="mb-6 text-lg">
-            Welcome to PISTON. These Terms of Service (&quot;Terms&quot;) govern your access to and use of
-            the PISTON engine simulation software (&quot;Software&quot;) provided by Piston LLC
-            (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). By downloading, installing, or
-            using the Software, you agree to be bound by these Terms. If you do not agree to these
-            Terms, do not use the Software.
+            Welcome to PISTON. These Terms of Service (&quot;Terms&quot;) govern your access to and
+            use of the PISTON engine simulation software (&quot;Software&quot;) provided by Piston
+            LLC (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). By
+            downloading, installing, or using the Software, you agree to be bound by these Terms. If
+            you do not agree to these Terms, do not use the Software.
           </p>
         </div>
 
@@ -34,13 +34,13 @@ export default function TermsPage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">1. Acceptance of Terms</h2>
           <p className="mb-4">
-            By accessing or using PISTON, you acknowledge that you have read, understood, and agree to
-            be bound by these Terms and our Privacy Policy. These Terms constitute a legally binding
-            agreement between you and Piston LLC.
+            By accessing or using PISTON, you acknowledge that you have read, understood, and agree
+            to be bound by these Terms and our Privacy Policy. These Terms constitute a legally
+            binding agreement between you and Piston LLC.
           </p>
           <p>
-            If you are using the Software on behalf of an organization, you represent and warrant that
-            you have the authority to bind that organization to these Terms.
+            If you are using the Software on behalf of an organization, you represent and warrant
+            that you have the authority to bind that organization to these Terms.
           </p>
         </div>
 
@@ -86,8 +86,8 @@ export default function TermsPage(): React.ReactElement {
           </h2>
           <p className="mb-4">
             <strong className="text-text-primary">PISTON IS ALPHA SOFTWARE.</strong> This means the
-            Software is in early development and may contain bugs, errors, or incomplete features. You
-            acknowledge and accept the following:
+            Software is in early development and may contain bugs, errors, or incomplete features.
+            You acknowledge and accept the following:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>The Software may be unstable and could crash or cause data loss</li>
@@ -112,13 +112,15 @@ export default function TermsPage(): React.ReactElement {
             <strong className="text-primary">CRITICAL - READ CAREFULLY:</strong>
           </p>
           <p className="mb-4">
-            PISTON provides estimates based on thermodynamic modeling and simulation. While we strive
-            for accuracy and validate against real-world dyno data, <strong>simulation results are
-            approximations</strong> and should not be treated as guaranteed outcomes.
+            PISTON provides estimates based on thermodynamic modeling and simulation. While we
+            strive for accuracy and validate against real-world dyno data,{' '}
+            <strong>simulation results are approximations</strong> and should not be treated as
+            guaranteed outcomes.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">Actual engine performance depends on many factors
-            including but not limited to:</strong>
+            <strong className="text-text-primary">
+              Actual engine performance depends on many factors including but not limited to:
+            </strong>
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Build quality and component tolerances</li>
@@ -158,8 +160,8 @@ export default function TermsPage(): React.ReactElement {
           </h2>
           <p className="mb-4">
             TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL PISTON LLC, ITS
-            OFFICERS, DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
-            CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION:
+            OFFICERS, DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+            SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Loss of profits, revenue, or business opportunities</li>
@@ -170,15 +172,15 @@ export default function TermsPage(): React.ReactElement {
             <li>Personal injury or property damage</li>
           </ul>
           <p className="mb-4">
-            ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SOFTWARE, WHETHER BASED ON WARRANTY,
-            CONTRACT, TORT (INCLUDING NEGLIGENCE), OR ANY OTHER LEGAL THEORY, EVEN IF WE HAVE BEEN
-            ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+            ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SOFTWARE, WHETHER BASED ON
+            WARRANTY, CONTRACT, TORT (INCLUDING NEGLIGENCE), OR ANY OTHER LEGAL THEORY, EVEN IF WE
+            HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
           </p>
           <p>
-            TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY TO YOU FOR ALL CLAIMS ARISING
-            OUT OF OR RELATING TO THESE TERMS OR THE SOFTWARE SHALL NOT EXCEED THE AMOUNT YOU PAID TO
-            US FOR THE SOFTWARE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM. DURING THE ALPHA PHASE,
-            SINCE THE SOFTWARE IS FREE, THIS AMOUNT IS ZERO ($0).
+            TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY TO YOU FOR ALL CLAIMS
+            ARISING OUT OF OR RELATING TO THESE TERMS OR THE SOFTWARE SHALL NOT EXCEED THE AMOUNT
+            YOU PAID TO US FOR THE SOFTWARE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM. DURING
+            THE ALPHA PHASE, SINCE THE SOFTWARE IS FREE, THIS AMOUNT IS ZERO ($0).
           </p>
         </div>
 
@@ -186,9 +188,9 @@ export default function TermsPage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">6. Warranty Disclaimer</h2>
           <p className="mb-4">
-            THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT WARRANTIES
-            OF ANY KIND, WHETHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, PISTON
-            LLC DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO:
+            THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT
+            WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY
+            LAW, PISTON LLC DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO:
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>
@@ -200,8 +202,8 @@ export default function TermsPage(): React.ReactElement {
               will meet your specific requirements
             </li>
             <li>
-              <strong>Accuracy:</strong> We do not warrant the accuracy, completeness, or reliability
-              of simulation results
+              <strong>Accuracy:</strong> We do not warrant the accuracy, completeness, or
+              reliability of simulation results
             </li>
             <li>
               <strong>Non-Infringement:</strong> We do not warrant that your use will not infringe
@@ -225,20 +227,20 @@ export default function TermsPage(): React.ReactElement {
           </h2>
           <p className="mb-4">
             <strong className="text-text-primary">Our Property:</strong> The Software, including all
-            code, algorithms, user interface, documentation, trademarks, and related materials, is the
-            exclusive property of Piston LLC and is protected by U.S. and international copyright,
-            trademark, and other intellectual property laws. All rights not expressly granted in these
-            Terms are reserved by Piston LLC.
+            code, algorithms, user interface, documentation, trademarks, and related materials, is
+            the exclusive property of Piston LLC and is protected by U.S. and international
+            copyright, trademark, and other intellectual property laws. All rights not expressly
+            granted in these Terms are reserved by Piston LLC.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">Your Data:</strong> You retain all rights to engine
-            configuration data, simulation parameters, and results that you create using the Software.
-            We do not claim ownership of your configurations or data.
+            <strong className="text-text-primary">Your Data:</strong> You retain all rights to
+            engine configuration data, simulation parameters, and results that you create using the
+            Software. We do not claim ownership of your configurations or data.
           </p>
           <p>
             We may use anonymized, aggregated data from simulations to improve the Software and
-            validate our models, but we will not disclose your specific configurations or identifying
-            information without your consent.
+            validate our models, but we will not disclose your specific configurations or
+            identifying information without your consent.
           </p>
         </div>
 
@@ -253,10 +255,10 @@ export default function TermsPage(): React.ReactElement {
             commercial use. You are not required to provide payment information during this period.
           </p>
           <p className="mb-4">
-            <strong className="text-text-primary">Future Pricing:</strong> Following the alpha phase,
-            we reserve the right to introduce pricing for the Software or certain features. We will
-            provide at least thirty (30) days&apos; advance notice before charging for access to the
-            Software.
+            <strong className="text-text-primary">Future Pricing:</strong> Following the alpha
+            phase, we reserve the right to introduce pricing for the Software or certain features.
+            We will provide at least thirty (30) days&apos; advance notice before charging for
+            access to the Software.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Notice of Pricing Changes:</strong> Notice will be
@@ -282,14 +284,12 @@ export default function TermsPage(): React.ReactElement {
           <p className="mb-4">You agree to:</p>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Use the Software in compliance with all applicable laws and regulations</li>
-            <li>Provide accurate information if you create an account or subscribe to our services</li>
+            <li>
+              Provide accurate information if you create an account or subscribe to our services
+            </li>
             <li>Maintain the security of your account credentials (if applicable)</li>
-            <li>
-              Report bugs, errors, or security vulnerabilities to us in a responsible manner
-            </li>
-            <li>
-              Accept full responsibility for all engine designs and configurations you create
-            </li>
+            <li>Report bugs, errors, or security vulnerabilities to us in a responsible manner</li>
+            <li>Accept full responsibility for all engine designs and configurations you create</li>
           </ul>
           <p className="mb-4">You agree not to:</p>
           <ul className="list-disc list-inside space-y-2 ml-4">
@@ -309,8 +309,8 @@ export default function TermsPage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">10. Termination</h2>
           <p className="mb-4">
-            <strong className="text-text-primary">Your Right to Terminate:</strong> You may stop using
-            the Software at any time by uninstalling it from your device.
+            <strong className="text-text-primary">Your Right to Terminate:</strong> You may stop
+            using the Software at any time by uninstalling it from your device.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Our Right to Terminate:</strong> We reserve the
@@ -333,8 +333,8 @@ export default function TermsPage(): React.ReactElement {
             11. Governing Law and Dispute Resolution
           </h2>
           <p className="mb-4">
-            These Terms shall be governed by and construed in accordance with the laws of the State of
-            Nevada, United States, without regard to its conflict of law principles.
+            These Terms shall be governed by and construed in accordance with the laws of the State
+            of Nevada, United States, without regard to its conflict of law principles.
           </p>
           <p className="mb-4">
             Any legal action or proceeding arising out of or relating to these Terms or the Software
@@ -360,14 +360,16 @@ export default function TermsPage(): React.ReactElement {
           </ul>
           <p>
             Your continued use of the Software after any changes to these Terms constitutes your
-            acceptance of the revised Terms. If you do not agree to the modified Terms, you must stop
-            using the Software.
+            acceptance of the revised Terms. If you do not agree to the modified Terms, you must
+            stop using the Software.
           </p>
         </div>
 
         {/* 13. Contact Information */}
         <div>
-          <h2 className="font-display font-bold text-2xl text-cyan mb-4">13. Contact Information</h2>
+          <h2 className="font-display font-bold text-2xl text-cyan mb-4">
+            13. Contact Information
+          </h2>
           <p className="mb-4">
             If you have questions about these Terms or wish to report a violation, please contact us
             at:
@@ -387,19 +389,19 @@ export default function TermsPage(): React.ReactElement {
         <div>
           <h2 className="font-display font-bold text-2xl text-cyan mb-4">14. Entire Agreement</h2>
           <p>
-            These Terms, together with our Privacy Policy, constitute the entire agreement between you
-            and Piston LLC regarding the Software and supersede all prior agreements, understandings,
-            and representations, whether written or oral.
+            These Terms, together with our Privacy Policy, constitute the entire agreement between
+            you and Piston LLC regarding the Software and supersede all prior agreements,
+            understandings, and representations, whether written or oral.
           </p>
         </div>
 
         {/* Legal Notice */}
         <div className="border-t-2 border-dashed border-border pt-8">
           <p className="text-text-tertiary text-sm">
-            <strong>Legal Notice:</strong> These Terms of Service were prepared to protect both Piston
-            LLC and our users. While we have made every effort to ensure accuracy and completeness,
-            these terms should be reviewed by your own legal counsel if you have specific concerns or
-            are using the Software for critical applications.
+            <strong>Legal Notice:</strong> These Terms of Service were prepared to protect both
+            Piston LLC and our users. While we have made every effort to ensure accuracy and
+            completeness, these terms should be reviewed by your own legal counsel if you have
+            specific concerns or are using the Software for critical applications.
           </p>
         </div>
       </div>

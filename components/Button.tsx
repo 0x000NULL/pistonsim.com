@@ -99,29 +99,27 @@ export default function Button({
   // Runtime validation: ensure mutually exclusive props aren't both provided
   if (process.env.NODE_ENV === 'development') {
     if (href && onClick) {
-      throw new Error(
-        'Button: Cannot use both "href" and "onClick" props. Please use only one.'
-      )
+      throw new Error('Button: Cannot use both "href" and "onClick" props. Please use only one.')
     }
     if (external && !href) {
-      console.warn(
-        'Button: "external" prop has no effect without "href". Consider removing it.'
-      )
+      console.warn('Button: "external" prop has no effect without "href". Consider removing it.')
     }
   }
 
-  const baseClasses = 'inline-flex items-center justify-center font-display font-semibold rounded-lg transition-all duration-250'
+  const baseClasses =
+    'inline-flex items-center justify-center font-display font-semibold rounded-lg transition-all duration-250'
 
   const variantClasses = {
     primary: 'bg-accent-primary text-white hover:bg-accent-secondary',
-    secondary: 'border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white',
-    ghost: 'text-text-primary hover:text-accent-primary'
+    secondary:
+      'border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white',
+    ghost: 'text-text-primary hover:text-accent-primary',
   }
 
   const sizeClasses = {
     sm: 'px-4 py-2 text-sm',
     md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg'
+    lg: 'px-8 py-4 text-lg',
   }
 
   const classes = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`
@@ -129,12 +127,7 @@ export default function Button({
   if (href) {
     if (external) {
       return (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={classes}
-        >
+        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
           {children}
         </a>
       )
@@ -148,10 +141,7 @@ export default function Button({
   }
 
   return (
-    <button
-      onClick={onClick}
-      className={classes}
-    >
+    <button onClick={onClick} className={classes}>
       {children}
     </button>
   )

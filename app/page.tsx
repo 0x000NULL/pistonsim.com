@@ -48,8 +48,8 @@ export default function Home(): React.ReactElement {
 
               {/* Description */}
               <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-                Professional-grade thermodynamic modeling validated against real dyno data.
-                The same physics as $10,000+ tools — free and open source.
+                Professional-grade thermodynamic modeling validated against real dyno data. The same
+                physics as $10,000+ tools — free and open source.
               </p>
 
               {/* CTA */}
@@ -80,8 +80,12 @@ export default function Home(): React.ReactElement {
                 { value: '50+', label: 'Real Parts in DB' },
               ].map((metric) => (
                 <div key={metric.label} className="bg-background-primary p-6 text-center">
-                  <div className="font-mono text-3xl md:text-4xl font-bold text-cyan mb-1">{metric.value}</div>
-                  <div className="text-text-tertiary text-xs font-mono uppercase tracking-wide">{metric.label}</div>
+                  <div className="font-mono text-3xl md:text-4xl font-bold text-cyan mb-1">
+                    {metric.value}
+                  </div>
+                  <div className="text-text-tertiary text-xs font-mono uppercase tracking-wide">
+                    {metric.label}
+                  </div>
                 </div>
               ))}
             </m.div>
@@ -101,7 +105,8 @@ export default function Home(): React.ReactElement {
                   SEE IT IN ACTION
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Real thermodynamic simulation running in your browser. Adjust RPM and watch the four-stroke cycle.
+                  Real thermodynamic simulation running in your browser. Adjust RPM and watch the
+                  four-stroke cycle.
                 </p>
               </div>
 
@@ -126,7 +131,8 @@ export default function Home(): React.ReactElement {
                   CORE FEATURES
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Built from first principles with the same physics used by GT-POWER and Ricardo WAVE.
+                  Built from first principles with the same physics used by GT-POWER and Ricardo
+                  WAVE.
                 </p>
               </div>
 
@@ -164,7 +170,8 @@ export default function Home(): React.ReactElement {
                   UNDER THE HOOD
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  No magic numbers. Every calculation is traceable to published engineering literature.
+                  No magic numbers. Every calculation is traceable to published engineering
+                  literature.
                 </p>
               </div>
 
@@ -210,14 +217,17 @@ export default function Home(): React.ReactElement {
                   VALIDATED AGAINST REAL DATA
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
-                  Not just theoretical — tested against certified dynamometer results from real engines.
+                  Not just theoretical — tested against certified dynamometer results from real
+                  engines.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
                   <div className="font-mono text-5xl font-bold text-cyan mb-3">&lt;7%</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">Error Rate</h3>
+                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
+                    Error Rate
+                  </h3>
                   <p className="text-text-secondary text-sm">
                     Across multiple RPM points tested against certified GM dyno data
                   </p>
@@ -225,7 +235,9 @@ export default function Home(): React.ReactElement {
 
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
                   <div className="font-mono text-5xl font-bold text-cyan mb-3">0.987</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">R² Correlation</h3>
+                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
+                    R² Correlation
+                  </h3>
                   <p className="text-text-secondary text-sm">
                     Near-perfect correlation between simulated and measured power curves
                   </p>
@@ -233,7 +245,9 @@ export default function Home(): React.ReactElement {
 
                 <div className="border-2 border-dashed border-accent-primary p-8 bg-background-secondary text-center">
                   <div className="font-mono text-5xl font-bold text-cyan mb-3">3</div>
-                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">Validated Engines</h3>
+                  <h3 className="font-display font-semibold text-lg text-text-primary mb-2">
+                    Validated Engines
+                  </h3>
                   <p className="text-text-secondary text-sm">
                     LS3 6.2L V8, LSA supercharged, and 2JZ-GTE turbocharged platforms
                   </p>
@@ -277,7 +291,10 @@ export default function Home(): React.ReactElement {
                         ['Dyno Validation', '<7% error', '<5% error', '<5% error'],
                         ['Learning Curve', 'Hours', 'Months', 'Months'],
                       ].map(([feature, piston, gt, wave]) => (
-                        <tr key={feature} className="hover:bg-background-secondary/50 transition-colors">
+                        <tr
+                          key={feature}
+                          className="hover:bg-background-secondary/50 transition-colors"
+                        >
                           <td className="p-4 text-text-secondary">{feature}</td>
                           <td className="p-4 text-center text-cyan font-bold">{piston}</td>
                           <td className="p-4 text-center text-text-tertiary">{gt}</td>

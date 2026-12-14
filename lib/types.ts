@@ -38,7 +38,7 @@ export const ROUTES = {
   LICENSE: '/license/',
 } as const
 
-export type Route = typeof ROUTES[keyof typeof ROUTES]
+export type Route = (typeof ROUTES)[keyof typeof ROUTES]
 
 // Newsletter
 export interface NewsletterFormState {

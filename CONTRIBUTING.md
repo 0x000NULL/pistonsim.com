@@ -12,17 +12,20 @@ Thank you for your interest in contributing to the PISTON marketing website! Thi
 ### Getting Started
 
 1. Clone the repository
+
 ```bash
 git clone https://github.com/yourusername/pistonsim.com.git
 cd pistonsim.com
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 3. Run the development server
+
 ```bash
 npm run dev
 ```
@@ -95,6 +98,7 @@ npm test             # Run Jest tests
 ## Pull Request Process
 
 1. **Create a feature branch** from `main`
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -102,6 +106,7 @@ npm test             # Run Jest tests
 2. **Make your changes** following the code style guidelines
 
 3. **Test your changes**
+
    ```bash
    npm run lint
    npm run type-check
@@ -110,11 +115,13 @@ npm test             # Run Jest tests
    ```
 
 4. **Commit your changes** with clear, descriptive messages
+
    ```bash
    git commit -m "Add feature: description of feature"
    ```
 
 5. **Push to your fork** and create a pull request
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -139,6 +146,7 @@ Follow conventional commits format:
 - `chore:` Maintenance tasks
 
 Examples:
+
 ```
 feat: add contact form component
 fix: resolve mobile menu animation glitch

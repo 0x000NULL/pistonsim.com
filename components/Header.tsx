@@ -42,11 +42,14 @@ export default function Header(): React.ReactElement {
   }, [pathname])
 
   // Memoized Escape key handler for mobile menu
-  const handleEscape = useCallback((e: KeyboardEvent): void => {
-    if (e.key === 'Escape' && isMenuOpen) {
-      setIsMenuOpen(false)
-    }
-  }, [isMenuOpen])
+  const handleEscape = useCallback(
+    (e: KeyboardEvent): void => {
+      if (e.key === 'Escape' && isMenuOpen) {
+        setIsMenuOpen(false)
+      }
+    },
+    [isMenuOpen]
+  )
 
   useEffect(() => {
     document.addEventListener('keydown', handleEscape)
@@ -74,9 +77,7 @@ export default function Header(): React.ReactElement {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href={ROUTES.HOME} className="flex items-center space-x-2 group">
-            <span className="font-display font-bold text-2xl tracking-tight text-cyan">
-              PISTON
-            </span>
+            <span className="font-display font-bold text-2xl tracking-tight text-cyan">PISTON</span>
           </Link>
 
           {/* Desktop Navigation */}

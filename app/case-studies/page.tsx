@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import { m } from 'framer-motion';
+import React, { useState } from 'react'
+import { m } from 'framer-motion'
 import {
   FaChartLine,
   FaDollarSign,
@@ -12,42 +12,42 @@ import {
   FaWrench,
   FaTachometerAlt,
   FaCog,
-} from 'react-icons/fa';
-import { fadeInUp } from '@/lib/animations';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+} from 'react-icons/fa'
+import { fadeInUp } from '@/lib/animations'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
 
 interface CaseStudy {
-  id: string;
-  title: string;
-  subtitle: string;
-  icon: React.ComponentType<{ className?: string }>;
-  problem: string;
-  approach: string;
+  id: string
+  title: string
+  subtitle: string
+  icon: React.ComponentType<{ className?: string }>
+  problem: string
+  approach: string
   results: {
-    before: string;
-    after: string;
-    improvement: string;
-  };
+    before: string
+    after: string
+    improvement: string
+  }
   validation: {
-    simulated: string;
-    actual: string;
-    error: string;
-  };
+    simulated: string
+    actual: string
+    error: string
+  }
   cost: {
-    total: string;
-    perHp: string;
-  };
-  lessonsLearned: string[];
-  partsUsed: string[];
+    total: string
+    perHp: string
+  }
+  lessonsLearned: string[]
+  partsUsed: string[]
 }
 
 export default function CaseStudiesPage(): React.ReactElement {
-  const [expandedStudy, setExpandedStudy] = useState<string | null>('ls3-stage-2');
+  const [expandedStudy, setExpandedStudy] = useState<string | null>('ls3-stage-2')
 
   const toggleStudy = (id: string) => {
-    setExpandedStudy(expandedStudy === id ? null : id);
-  };
+    setExpandedStudy(expandedStudy === id ? null : id)
+  }
 
   const caseStudies: CaseStudy[] = [
     {
@@ -247,235 +247,244 @@ export default function CaseStudiesPage(): React.ReactElement {
         'Professional dyno tune ($300 - essential for cam timing)',
       ],
     },
-  ];
+  ]
 
   return (
     <>
       <Header />
-    <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen bg-black text-white">
-      {/* Hero Section */}
-      <section className="container-custom py-20 md:py-32">
-        <m.div
-          initial="initial"
-          animate="animate"
-          variants={fadeInUp}
-          className="text-center max-w-4xl mx-auto"
-        >
-          <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
-            CASE STUDIES
-          </h1>
-          <p className="text-lg md:text-xl text-text-secondary mb-12">
-            Real-world engine builds validated with dyno data. See how PISTON helps builders make smarter decisions.
-          </p>
-        </m.div>
-      </section>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="focus:outline-none min-h-screen bg-black text-white"
+      >
+        {/* Hero Section */}
+        <section className="container-custom py-20 md:py-32">
+          <m.div
+            initial="initial"
+            animate="animate"
+            variants={fadeInUp}
+            className="text-center max-w-4xl mx-auto"
+          >
+            <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
+              CASE STUDIES
+            </h1>
+            <p className="text-lg md:text-xl text-text-secondary mb-12">
+              Real-world engine builds validated with dyno data. See how PISTON helps builders make
+              smarter decisions.
+            </p>
+          </m.div>
+        </section>
 
-      {/* Case Studies */}
-      <section className="py-20 bg-background-secondary">
-        <div className="container-custom max-w-5xl">
-          <div className="space-y-6">
-            {caseStudies.map((study, index) => {
-              const Icon = study.icon;
-              const isExpanded = expandedStudy === study.id;
+        {/* Case Studies */}
+        <section className="py-20 bg-background-secondary">
+          <div className="container-custom max-w-5xl">
+            <div className="space-y-6">
+              {caseStudies.map((study, index) => {
+                const Icon = study.icon
+                const isExpanded = expandedStudy === study.id
 
-              return (
-                <m.div
-                  key={study.id}
-                  initial="initial"
-                  whileInView="animate"
-                  viewport={{ once: true }}
-                  variants={fadeInUp}
-                  transition={{ delay: index * 0.05 }}
-                  className="border-2 border-dashed border-border"
-                >
-                  {/* Study Header */}
-                  <button
-                    onClick={() => toggleStudy(study.id)}
-                    className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors"
-                    aria-expanded={isExpanded}
+                return (
+                  <m.div
+                    key={study.id}
+                    initial="initial"
+                    whileInView="animate"
+                    viewport={{ once: true }}
+                    variants={fadeInUp}
+                    transition={{ delay: index * 0.05 }}
+                    className="border-2 border-dashed border-border"
                   >
-                    <div className="flex items-center gap-4">
-                      <Icon className="w-6 h-6 text-accent-primary flex-shrink-0" />
-                      <div className="text-left">
-                        <h2 className="font-mono text-xl md:text-2xl font-bold">{study.title}</h2>
-                        <p className="text-text-secondary text-sm mt-1">{study.subtitle}</p>
-                      </div>
-                    </div>
-                    <div className="text-accent-primary">
-                      {isExpanded ? (
-                        <FaChevronDown className="w-5 h-5" />
-                      ) : (
-                        <FaChevronRight className="w-5 h-5" />
-                      )}
-                    </div>
-                  </button>
-
-                  {/* Study Content */}
-                  {isExpanded && (
-                    <div className="p-6 pt-0 border-t-2 border-dashed border-border space-y-6">
-                      {/* Problem */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaCog className="text-accent-primary" />
-                          The Challenge
-                        </h3>
-                        <p className="text-text-secondary">{study.problem}</p>
-                      </div>
-
-                      {/* Approach */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaWrench className="text-accent-primary" />
-                          Simulation Approach
-                        </h3>
-                        <p className="text-text-secondary">{study.approach}</p>
-                      </div>
-
-                      {/* Results */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaChartLine className="text-accent-primary" />
-                          Results
-                        </h3>
-                        <div className="grid md:grid-cols-3 gap-4">
-                          <div className="bg-background-secondary p-4 border-l-4 border-text-tertiary">
-                            <p className="text-xs text-text-tertiary mb-1">BEFORE</p>
-                            <p className="font-mono font-bold">{study.results.before}</p>
-                          </div>
-                          <div className="bg-background-secondary p-4 border-l-4 border-accent-primary">
-                            <p className="text-xs text-text-tertiary mb-1">AFTER</p>
-                            <p className="font-mono font-bold">{study.results.after}</p>
-                          </div>
-                          <div className="bg-accent-primary/10 p-4 border-l-4 border-accent-tertiary">
-                            <p className="text-xs text-text-tertiary mb-1">IMPROVEMENT</p>
-                            <p className="font-mono font-bold text-accent-tertiary">
-                              {study.results.improvement}
-                            </p>
-                          </div>
+                    {/* Study Header */}
+                    <button
+                      onClick={() => toggleStudy(study.id)}
+                      className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors"
+                      aria-expanded={isExpanded}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Icon className="w-6 h-6 text-accent-primary flex-shrink-0" />
+                        <div className="text-left">
+                          <h2 className="font-mono text-xl md:text-2xl font-bold">{study.title}</h2>
+                          <p className="text-text-secondary text-sm mt-1">{study.subtitle}</p>
                         </div>
                       </div>
+                      <div className="text-accent-primary">
+                        {isExpanded ? (
+                          <FaChevronDown className="w-5 h-5" />
+                        ) : (
+                          <FaChevronRight className="w-5 h-5" />
+                        )}
+                      </div>
+                    </button>
 
-                      {/* Validation */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaCheckCircle className="text-accent-primary" />
-                          Dyno Validation
-                        </h3>
-                        <div className="bg-background-secondary p-4">
-                          <div className="grid md:grid-cols-3 gap-4 text-sm">
-                            <div>
-                              <p className="text-text-tertiary mb-1">Simulated</p>
-                              <p className="font-mono font-bold">{study.validation.simulated}</p>
+                    {/* Study Content */}
+                    {isExpanded && (
+                      <div className="p-6 pt-0 border-t-2 border-dashed border-border space-y-6">
+                        {/* Problem */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaCog className="text-accent-primary" />
+                            The Challenge
+                          </h3>
+                          <p className="text-text-secondary">{study.problem}</p>
+                        </div>
+
+                        {/* Approach */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaWrench className="text-accent-primary" />
+                            Simulation Approach
+                          </h3>
+                          <p className="text-text-secondary">{study.approach}</p>
+                        </div>
+
+                        {/* Results */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaChartLine className="text-accent-primary" />
+                            Results
+                          </h3>
+                          <div className="grid md:grid-cols-3 gap-4">
+                            <div className="bg-background-secondary p-4 border-l-4 border-text-tertiary">
+                              <p className="text-xs text-text-tertiary mb-1">BEFORE</p>
+                              <p className="font-mono font-bold">{study.results.before}</p>
                             </div>
-                            <div>
-                              <p className="text-text-tertiary mb-1">Actual Dyno</p>
-                              <p className="font-mono font-bold">{study.validation.actual}</p>
+                            <div className="bg-background-secondary p-4 border-l-4 border-accent-primary">
+                              <p className="text-xs text-text-tertiary mb-1">AFTER</p>
+                              <p className="font-mono font-bold">{study.results.after}</p>
                             </div>
-                            <div>
-                              <p className="text-text-tertiary mb-1">Error</p>
-                              <p className="font-mono font-bold text-accent-primary">
-                                {study.validation.error}
+                            <div className="bg-accent-primary/10 p-4 border-l-4 border-accent-tertiary">
+                              <p className="text-xs text-text-tertiary mb-1">IMPROVEMENT</p>
+                              <p className="font-mono font-bold text-accent-tertiary">
+                                {study.results.improvement}
                               </p>
                             </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Cost Analysis */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaDollarSign className="text-accent-primary" />
-                          Cost Analysis
-                        </h3>
-                        <div className="grid md:grid-cols-2 gap-4">
+                        {/* Validation */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaCheckCircle className="text-accent-primary" />
+                            Dyno Validation
+                          </h3>
                           <div className="bg-background-secondary p-4">
-                            <p className="text-xs text-text-tertiary mb-1">TOTAL INVESTMENT</p>
-                            <p className="font-mono font-bold text-lg">{study.cost.total}</p>
-                          </div>
-                          <div className="bg-background-secondary p-4">
-                            <p className="text-xs text-text-tertiary mb-1">COST PER HP</p>
-                            <p className="font-mono font-bold text-lg">{study.cost.perHp}</p>
+                            <div className="grid md:grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <p className="text-text-tertiary mb-1">Simulated</p>
+                                <p className="font-mono font-bold">{study.validation.simulated}</p>
+                              </div>
+                              <div>
+                                <p className="text-text-tertiary mb-1">Actual Dyno</p>
+                                <p className="font-mono font-bold">{study.validation.actual}</p>
+                              </div>
+                              <div>
+                                <p className="text-text-tertiary mb-1">Error</p>
+                                <p className="font-mono font-bold text-accent-primary">
+                                  {study.validation.error}
+                                </p>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Parts Used */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3">Parts List</h3>
-                        <ul className="space-y-2">
-                          {study.partsUsed.map((part, i) => (
-                            <li key={i} className="flex items-start gap-2 text-text-secondary text-sm">
-                              <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                              <span>{part}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                        {/* Cost Analysis */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaDollarSign className="text-accent-primary" />
+                            Cost Analysis
+                          </h3>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="bg-background-secondary p-4">
+                              <p className="text-xs text-text-tertiary mb-1">TOTAL INVESTMENT</p>
+                              <p className="font-mono font-bold text-lg">{study.cost.total}</p>
+                            </div>
+                            <div className="bg-background-secondary p-4">
+                              <p className="text-xs text-text-tertiary mb-1">COST PER HP</p>
+                              <p className="font-mono font-bold text-lg">{study.cost.perHp}</p>
+                            </div>
+                          </div>
+                        </div>
 
-                      {/* Lessons Learned */}
-                      <div>
-                        <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                          <FaExclamationTriangle className="text-accent-primary" />
-                          Key Lessons & Insights
-                        </h3>
-                        <ul className="space-y-3">
-                          {study.lessonsLearned.map((lesson, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-3 p-3 bg-background-secondary text-sm"
-                            >
-                              <span className="text-accent-primary font-bold flex-shrink-0">
-                                {i + 1}.
-                              </span>
-                              <span className="text-text-secondary">{lesson}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  )}
-                </m.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                        {/* Parts Used */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3">Parts List</h3>
+                          <ul className="space-y-2">
+                            {study.partsUsed.map((part, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-2 text-text-secondary text-sm"
+                              >
+                                <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
+                                <span>{part}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-      {/* CTA Section */}
-      <section className="py-20">
-        <div className="container-custom">
-          <m.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">
-              START YOUR OWN BUILD
-            </h2>
-            <p className="text-lg text-text-secondary mb-8">
-              Use PISTON to simulate your engine configuration and make data-driven decisions before spending money.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/download"
-                className="inline-block px-8 py-4 bg-accent-primary hover:bg-accent-secondary border-2 border-dashed border-accent-primary hover:border-accent-secondary font-mono font-bold uppercase transition-all duration-200 hover:scale-105"
-              >
-                Download PISTON
-              </a>
-              <a
-                href="/docs"
-                className="inline-block px-8 py-4 bg-transparent hover:bg-background-secondary border-2 border-dashed border-border hover:border-border-hover font-mono font-bold uppercase transition-all duration-200"
-              >
-                Read Documentation
-              </a>
+                        {/* Lessons Learned */}
+                        <div>
+                          <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
+                            <FaExclamationTriangle className="text-accent-primary" />
+                            Key Lessons & Insights
+                          </h3>
+                          <ul className="space-y-3">
+                            {study.lessonsLearned.map((lesson, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-3 p-3 bg-background-secondary text-sm"
+                              >
+                                <span className="text-accent-primary font-bold flex-shrink-0">
+                                  {i + 1}.
+                                </span>
+                                <span className="text-text-secondary">{lesson}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+                  </m.div>
+                )
+              })}
             </div>
-          </m.div>
-        </div>
-      </section>
-    </main>
-    <Footer />
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20">
+          <div className="container-custom">
+            <m.div
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="max-w-3xl mx-auto text-center"
+            >
+              <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">
+                START YOUR OWN BUILD
+              </h2>
+              <p className="text-lg text-text-secondary mb-8">
+                Use PISTON to simulate your engine configuration and make data-driven decisions
+                before spending money.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="/download"
+                  className="inline-block px-8 py-4 bg-accent-primary hover:bg-accent-secondary border-2 border-dashed border-accent-primary hover:border-accent-secondary font-mono font-bold uppercase transition-all duration-200 hover:scale-105"
+                >
+                  Download PISTON
+                </a>
+                <a
+                  href="/docs"
+                  className="inline-block px-8 py-4 bg-transparent hover:bg-background-secondary border-2 border-dashed border-border hover:border-border-hover font-mono font-bold uppercase transition-all duration-200"
+                >
+                  Read Documentation
+                </a>
+              </div>
+            </m.div>
+          </div>
+        </section>
+      </main>
+      <Footer />
     </>
   )
 }
