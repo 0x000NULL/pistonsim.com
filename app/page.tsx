@@ -80,8 +80,8 @@ export default function Home(): React.ReactElement {
                   value: `${accuracy.powerMape}%`,
                   label: `Avg peak-power error (${accuracy.engines} engines)`,
                 },
-                { value: '32', label: 'Bundled engine configs' },
-                { value: '267', label: 'Catalogue parts (alpha)' },
+                { value: String(release.contents.engines), label: 'Bundled engine configs' },
+                { value: String(release.contents.parts), label: 'Catalogue parts (alpha)' },
                 { value: `v${release.version}`, label: release.date },
               ].map((metric) => (
                 <div key={metric.label} className="bg-background-primary p-6 text-center">
@@ -150,12 +150,12 @@ export default function Home(): React.ReactElement {
                 <FeatureCard
                   icon={<FiDatabase />}
                   title="Parts Catalogue"
-                  description="A 267-part catalogue (blocks, heads, pistons, rods, cranks, cams, turbochargers, superchargers, intakes) with compatibility checking. Alpha: the data is still being audited."
+                  description={`A ${release.contents.parts}-part catalogue (blocks, heads, pistons, rods, cranks, cams, turbochargers, superchargers, intakes) with compatibility checking. Alpha: the data is still being audited.`}
                 />
                 <FeatureCard
                   icon={<FiCpu />}
                   title="Physics-Based Modeling"
-                  description="Single-zone crank-angle cycle with Wiebe combustion (a two-zone solver exists but is off by default), Chen-Flynn friction, slider-crank kinematics and 15 fuels."
+                  description={`Crank-angle cycle with Wiebe combustion and Woschni heat transfer, Chen-Flynn friction, slider-crank kinematics and ${release.contents.fuels} fuels.`}
                 />
               </div>
             </m.div>

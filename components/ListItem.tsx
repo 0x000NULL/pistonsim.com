@@ -18,7 +18,7 @@ interface ListItemProps {
  * @example
  * ```tsx
  * <ul className="space-y-2">
- *   <ListItem>Two-zone combustion model</ListItem>
+ *   <ListItem>Wiebe combustion model</ListItem>
  *   <ListItem marker="•">Alternative marker style</ListItem>
  * </ul>
  * ```

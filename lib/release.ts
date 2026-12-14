@@ -32,6 +32,8 @@ export const release = {
     bytes: 7593182,
     sha256: '7bfda6d91cf9d6da4fefe1ff437dac3a4518478c48d164710fafbd6f77eaa784',
   } satisfies ReleaseFile,
+  /** What the release package bundles: files in data/engines and data/fuels, rows in the parts database */
+  contents: { engines: 32, parts: 267, fuels: 15, dieselEngines: 3 },
 } as const
 
 /** Site-relative URL of a release file */
