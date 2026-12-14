@@ -1,5 +1,5 @@
 import { FAQItem } from './types'
-import { definition } from './release'
+import { PUBLISHER, definition } from './release'
 
 /**
  * Generates JSON-LD structured data for SoftwareApplication schema
@@ -32,12 +32,13 @@ export function getSoftwareApplicationSchema(): Record<string, unknown> {
       'Turbocharger and supercharger models (unvalidated)',
     ],
     url: 'https://pistonsim.com',
+    publisher: { '@type': 'Organization', name: PUBLISHER },
   }
 }
 
 /**
  * Generates JSON-LD structured data for Organization schema
- * Used on the about page to describe PISTON as an organization
+ * Used on the about page to describe PISTON's publisher
  *
  * @returns Organization schema object
  */
@@ -45,14 +46,9 @@ export function getOrganizationSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'PISTON',
+    name: PUBLISHER,
     url: 'https://pistonsim.com',
     logo: 'https://pistonsim.com/og-image.png',
-    description: 'Making professional-grade engine simulation accessible to everyone',
-    foundingDate: '2024',
-    sameAs: [
-      // Add social media URLs when available
-    ],
   }
 }
 

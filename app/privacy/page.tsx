@@ -17,16 +17,17 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage(): React.ReactElement {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="November 4, 2025">
+    <LegalLayout title="Privacy Policy" lastUpdated="2026-12-14">
       <div className="space-y-12 text-text-secondary">
         {/* Introduction */}
         <div>
           <p className="mb-6 text-lg">
-            At Piston LLC (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), we are committed to
+            At Fimil, Inc. (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), we are committed to
             protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and
             safeguard your information when you visit our website pistonsim.com
             (&quot;Website&quot;) and use our PISTON engine simulation software
-            (&quot;Software&quot;).
+            (&quot;Software&quot;). Fimil, Inc. is the controller of the personal data described in
+            this policy.
           </p>
           <p className="mb-6">
             We believe in transparency and minimal data collection. This policy describes our
@@ -271,7 +272,9 @@ export default function PrivacyPage(): React.ReactElement {
               <strong>Purpose:</strong> Newsletter delivery and email communications
             </li>
             <li>
-              <strong>Data Shared:</strong> Email addresses of newsletter subscribers only
+              <strong>Data Shared:</strong> The email address you submit and the date it was added
+              to the mailing list. When a newsletter is sent, Resend also records whether each email
+              was delivered, bounced or marked as spam, and any unsubscribe.
             </li>
             <li>
               <strong>Privacy Policy:</strong>{' '}
@@ -447,7 +450,7 @@ export default function PrivacyPage(): React.ReactElement {
             11. International Data Transfers
           </h2>
           <p className="mb-4">
-            Piston LLC operates in the United States. If you access our Website from outside the
+            Fimil, Inc. operates in the United States. If you access our Website from outside the
             U.S., your information may be transferred to, stored in, and processed in the United
             States or other countries where our service providers operate.
           </p>
@@ -487,7 +490,7 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <div className="p-4 border border-dashed border-border bg-background-secondary rounded">
             <p className="font-mono">
-              <strong className="text-text-primary">Piston LLC</strong>
+              <strong className="text-text-primary">Fimil, Inc.</strong>
               <br />
               Email: support@pistonsim.com
               <br />

@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { NavLink, ROUTES } from '@/lib/types'
 import NewsletterForm from '@/components/NewsletterForm'
+import { PUBLISHER } from '@/lib/release'
 
 /**
  * Site footer with navigation, newsletter signup, and legal links
@@ -134,7 +135,7 @@ export default function Footer(): React.ReactElement {
         <div className="pt-8 border-t-2 border-dashed border-border">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-text-tertiary text-sm">
-              © {currentYear} PISTON. All rights reserved.
+              © {currentYear} {PUBLISHER} All rights reserved.
             </p>
           </div>
         </div>

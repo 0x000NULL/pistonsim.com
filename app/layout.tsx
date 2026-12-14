@@ -4,6 +4,7 @@ import ErrorBoundary from '@/components/ErrorBoundary'
 import SkipLink from '@/components/SkipLink'
 import MotionProvider from '@/components/MotionProvider'
 import WebVitals from '@/components/WebVitals'
+import { PUBLISHER } from '@/lib/release'
 import '@/lib/polyfills'
 import './globals.css'
 
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
   },
   description:
     'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
-  authors: [{ name: 'PISTON Development Team' }],
-  creator: 'PISTON',
-  publisher: 'PISTON',
+  authors: [{ name: 'Ethan Aldrich', url: 'https://ethanaldrich.org' }],
+  creator: 'Ethan Aldrich',
+  publisher: PUBLISHER,
   openGraph: {
     type: 'website',
     locale: 'en_US',
