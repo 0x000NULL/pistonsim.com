@@ -302,8 +302,7 @@ export default function Home(): React.ReactElement {
                       {[
                         ['Price', 'Free', 'Quote only', 'Quote only'],
                         ['Physics-Based', '✓', '✓', '✓'],
-                        ['Real Parts DB', '✓', '—', '—'],
-                        ['Learning Curve', 'Hours', 'Months', 'Months'],
+                        ['1-D gas dynamics', '—', '✓', '✓'],
                       ].map(([feature, piston, gt, wave]) => (
                         <tr
                           key={feature}
