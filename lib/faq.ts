@@ -110,7 +110,7 @@ export const faqData: FAQItem[] = [
     category: 'What it does',
     question: 'Is my data stored in the cloud?',
     answer:
-      'No. PISTON runs on your PC and uploads nothing. Your engine configurations, results and settings stay on your computer.',
+      'No. PISTON runs on your PC and uploads nothing. Your engine configurations and results stay where you save them, and settings stay in %APPDATA%\\PISTON.',
   },
   {
     id: 'accuracy',
