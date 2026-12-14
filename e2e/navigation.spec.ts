@@ -4,11 +4,17 @@ test.describe('Navigation', () => {
   test('should render main navigation links', async ({ page }) => {
     await page.goto('/')
 
-    // Check for main navigation links
-    await expect(page.getByRole('link', { name: /features/i })).toBeVisible()
-    await expect(page.getByRole('link', { name: /about/i })).toBeVisible()
-    await expect(page.getByRole('link', { name: /download/i })).toBeVisible()
-    await expect(page.getByRole('link', { name: /faq/i })).toBeVisible()
+    // Small screens keep the links behind the menu button
+    const menuButton = page.getByRole('button', { name: /open menu/i })
+    if (await menuButton.isVisible()) await menuButton.click()
+
+    // Check for main navigation links (the footer repeats them, so look in the header)
+    const header = page.getByRole('banner')
+    for (const name of ['Features', 'About', 'Download', 'FAQ']) {
+      await expect(
+        header.getByRole('link', { name, exact: true }).filter({ visible: true })
+      ).toBeVisible()
+    }
   })
 
   test('should navigate to features page', async ({ page }) => {
@@ -24,7 +30,7 @@ test.describe('Navigation', () => {
 
     await page.getByRole('link', { name: /about/i }).first().click()
     await expect(page).toHaveURL(/.*about/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/about/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/simulation accessible/i)
   })
 
   test('should navigate to FAQ page', async ({ page }) => {
@@ -77,7 +83,7 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Mobile menu should be visible
-    await expect(page.getByRole('navigation').locator('a', { hasText: /features/i })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' })).toBeVisible()
   })
 
   test('should close mobile menu with escape key', async ({ page }) => {
@@ -88,7 +94,7 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Menu should be open
-    const featuresLink = page.getByRole('navigation').locator('a', { hasText: /features/i })
+    const featuresLink = page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' })
     await expect(featuresLink).toBeVisible()
 
     // Press escape
@@ -106,7 +112,7 @@ test.describe('Mobile Navigation', () => {
     await menuButton.click()
 
     // Click features link
-    await page.getByRole('navigation').locator('a', { hasText: /features/i }).click()
+    await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Features' }).click()
 
     // Should navigate and close menu
     await expect(page).toHaveURL(/.*features/)

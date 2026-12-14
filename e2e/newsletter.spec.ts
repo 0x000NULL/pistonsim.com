@@ -14,20 +14,32 @@ test.describe('Newsletter Signup', () => {
 
     // Find and fill newsletter form with invalid email
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
-    const submitButton = emailInput.locator('..').getByRole('button', { name: /subscribe/i })
+    const submitButton = emailInput
+      .locator('xpath=ancestor::form')
+      .getByRole('button', { name: /subscribe/i })
 
     await emailInput.fill('invalid-email')
     await submitButton.click()
 
     // Should show validation error
-    await expect(page.getByText(/please enter a valid email/i)).toBeVisible()
+    await expect(
+      page.getByRole('alert').filter({ hasText: /please enter a valid email/i })
+    ).toBeVisible()
   })
 
   test('should accept valid email format', async ({ page }) => {
+    // Hold the API response so the loading state can be observed
+    await page.route('**/api/newsletter', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+    })
+
     await page.goto('/')
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
-    const submitButton = emailInput.locator('..').getByRole('button', { name: /subscribe/i })
+    const submitButton = emailInput
+      .locator('xpath=ancestor::form')
+      .getByRole('button', { name: /subscribe/i })
 
     await emailInput.fill('test@example.com')
     await submitButton.click()
@@ -52,7 +64,9 @@ test.describe('Newsletter Signup', () => {
     await page.goto('/')
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
-    const submitButton = emailInput.locator('..').getByRole('button', { name: /subscribe/i })
+    const submitButton = emailInput
+      .locator('xpath=ancestor::form')
+      .getByRole('button', { name: /subscribe/i })
 
     await emailInput.fill('success@example.com')
     await submitButton.click()
@@ -78,13 +92,15 @@ test.describe('Newsletter Signup', () => {
     await page.goto('/')
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
-    const submitButton = emailInput.locator('..').getByRole('button', { name: /subscribe/i })
+    const submitButton = emailInput
+      .locator('xpath=ancestor::form')
+      .getByRole('button', { name: /subscribe/i })
 
     await emailInput.fill('duplicate@example.com')
     await submitButton.click()
 
     // Should show error message
-    await expect(page.getByText(/subscription failed/i)).toBeVisible()
+    await expect(page.getByRole('alert').filter({ hasText: /subscription failed/i })).toBeVisible()
   })
 
   test('should clear form after successful submission', async ({ page }) => {
@@ -103,7 +119,9 @@ test.describe('Newsletter Signup', () => {
     await page.goto('/')
 
     const emailInput = page.getByPlaceholder(/enter your email/i).first()
-    const submitButton = emailInput.locator('..').getByRole('button', { name: /subscribe/i })
+    const submitButton = emailInput
+      .locator('xpath=ancestor::form')
+      .getByRole('button', { name: /subscribe/i })
 
     await emailInput.fill('test@example.com')
     await submitButton.click()

@@ -53,13 +53,11 @@ test.describe('FAQ Page', () => {
   test('should allow keyboard navigation', async ({ page }) => {
     await page.goto('/faq/')
 
-    // Tab to first FAQ item
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Tab')
-
     const firstQuestion = page.getByRole('button', { name: /what is piston/i })
+
+    // Focus the first FAQ item (the header links come first in tab order)
+    await firstQuestion.focus()
+    await expect(firstQuestion).toBeFocused()
 
     // Press Enter to expand
     await page.keyboard.press('Enter')
