@@ -157,8 +157,15 @@ export default function DocsPage(): React.ReactElement {
                   bin\piston.exe report -c data\engines\ford_coyote_50.json -o $HOME\coyote.html
                 </code>
                 <p className="text-text-secondary text-sm mt-2">
-                  Writes a self-contained HTML report with the engine spec, the curve and the peaks.{' '}
-                  <code className="text-accent-tertiary px-1">bin\piston.exe --help</code> lists
+                  Writes a self-contained HTML report with the engine spec, the curve and the peaks
+                  (
+                  <Link
+                    href="/docs/examples/ford-coyote-50/"
+                    className="text-accent-primary hover:underline"
+                  >
+                    see the report this command writes
+                  </Link>
+                  ). <code className="text-accent-tertiary px-1">bin\piston.exe --help</code> lists
                   every command.
                 </p>
               </div>

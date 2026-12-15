@@ -91,7 +91,13 @@ export default function Home(): React.ReactElement {
                 </h2>
                 <p className="text-text-secondary max-w-2xl mx-auto">
                   Animated four-stroke cycle (an illustration). The engine simulator itself is a
-                  Windows app; the terminal shows its real output.
+                  Windows app; the terminal shows its real output.{' '}
+                  <Link
+                    href="/docs/examples/ford-coyote-50/"
+                    className="text-accent-primary hover:underline"
+                  >
+                    See a full HTML report it wrote
+                  </Link>
                 </p>
               </div>
 

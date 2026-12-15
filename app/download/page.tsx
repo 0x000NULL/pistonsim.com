@@ -328,6 +328,14 @@ bin\\piston.exe report -c data\\engines\\ford_coyote_50.json -o $HOME\\coyote.ht
 # Every command
 bin\\piston.exe --help`}
                 </code>
+                <p className="text-text-secondary mt-3">
+                  <Link
+                    href="/docs/examples/ford-coyote-50/"
+                    className="text-accent-primary hover:underline"
+                  >
+                    See the HTML report these commands write for the Ford Coyote 5.0
+                  </Link>
+                </p>
               </div>
 
               <div className="mt-8 p-6 bg-background-secondary border-2 border-accent-primary">
