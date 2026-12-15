@@ -11,9 +11,11 @@ import {
   FaExclamationTriangle,
   FaClock,
 } from 'react-icons/fa'
+import Breadcrumb from '@/components/Breadcrumb'
 import NewsletterForm from '@/components/NewsletterForm'
 import { fadeInUp } from '@/lib/animations'
 import { accuracyParagraph, release } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
@@ -73,6 +75,7 @@ export default function ChangelogPage(): React.ReactElement {
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/changelog/')} className="mb-8" />
           <m.div
             initial="initial"
             animate="animate"

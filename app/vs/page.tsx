@@ -20,7 +20,9 @@ import {
   platformLine,
   release,
 } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 export default function ComparisonPage(): React.ReactElement {
@@ -34,6 +36,7 @@ export default function ComparisonPage(): React.ReactElement {
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/vs/')} className="mb-8" />
           <m.div
             initial="initial"
             animate="animate"

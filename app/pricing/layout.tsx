@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import StructuredData from '@/components/StructuredData'
 import { pageMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'Is PISTON Free? Pricing and License for the Engine Simulator',
@@ -11,5 +13,10 @@ export default function PricingLayout({
 }: {
   children: React.ReactNode
 }): React.ReactElement {
-  return <>{children}</>
+  return (
+    <>
+      <StructuredData data={pageGraph('/pricing/')} />
+      {children}
+    </>
+  )
 }

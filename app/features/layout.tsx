@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import StructuredData from '@/components/StructuredData'
 import { pageMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'Engine Simulator Features: Dyno, Physics, Parts',
@@ -11,5 +13,10 @@ export default function FeaturesLayout({
 }: {
   children: React.ReactNode
 }): React.ReactElement {
-  return <>{children}</>
+  return (
+    <>
+      <StructuredData data={pageGraph('/features/')} />
+      {children}
+    </>
+  )
 }

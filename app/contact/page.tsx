@@ -4,11 +4,13 @@ import React from 'react'
 import { m } from 'framer-motion'
 import Link from 'next/link'
 import { FaEnvelope, FaGithub, FaBug, FaLightbulb } from 'react-icons/fa'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
 import NewsletterForm from '@/components/NewsletterForm'
 import { fadeInUp } from '@/lib/animations'
+import { breadcrumbs } from '@/lib/structuredData'
 
 export default function ContactPage(): React.ReactElement {
   return (
@@ -21,6 +23,7 @@ export default function ContactPage(): React.ReactElement {
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/contact/')} className="mb-8" />
           <m.div
             initial="initial"
             animate="animate"

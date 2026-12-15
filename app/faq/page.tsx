@@ -2,13 +2,13 @@
 
 import { useState, useMemo } from 'react'
 import { m } from 'framer-motion'
+import Breadcrumb from '@/components/Breadcrumb'
 import FAQItem from '@/components/FAQItem'
 import NewsletterForm from '@/components/NewsletterForm'
-import StructuredData from '@/components/StructuredData'
 import { fadeIn, fadeInUp, fadeInUpTransition, viewportConfig } from '@/lib/animations'
-import { getFAQSchema } from '@/lib/structuredData'
 import { FAQ_CATEGORIES, faqData } from '@/lib/faq'
 import { FiSearch } from '@/lib/icons'
+import { breadcrumbs } from '@/lib/structuredData'
 
 export default function FAQPage(): React.ReactElement {
   const [searchQuery, setSearchQuery] = useState('')
@@ -30,7 +30,6 @@ export default function FAQPage(): React.ReactElement {
 
   return (
     <>
-      <StructuredData data={getFAQSchema(faqData)} />
       <main
         id="main-content"
         tabIndex={-1}
@@ -39,6 +38,7 @@ export default function FAQPage(): React.ReactElement {
         {/* Hero Section */}
         <section className="section-isolated py-24 px-6">
           <div className="container-custom mx-auto">
+            <Breadcrumb items={breadcrumbs('/faq/')} className="mb-8" />
             <m.div
               initial="initial"
               animate="animate"

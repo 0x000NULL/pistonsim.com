@@ -13,14 +13,14 @@ import PistonAnimation from '@/components/PistonAnimation'
 import TerminalDemo from '@/components/TerminalDemo'
 import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiActivity, FiDatabase, FiCpu, FiArrowRight, FiDownload } from '@/lib/icons'
-import { getSoftwareApplicationSchema, getWebSiteSchema } from '@/lib/structuredData'
+import { pageGraph } from '@/lib/structuredData'
 import { accuracy, accuracyParagraph, definition, platformLine, release } from '@/lib/release'
 
 export default function Home(): React.ReactElement {
   return (
     <>
-      <StructuredData data={getSoftwareApplicationSchema()} />
-      <StructuredData data={getWebSiteSchema()} />
+      {/* No route layout wraps the home page, so its graph renders here; the static export puts it in out/index.html */}
+      <StructuredData data={pageGraph('/')} />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen">
         {/* Hero Section */}

@@ -3,12 +3,14 @@
 import React from 'react'
 import { m } from 'framer-motion'
 import { FaCheckCircle, FaExclamationTriangle, FaCog, FaBook } from 'react-icons/fa'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import DownloadButton from '@/components/DownloadButton'
 import Card from '@/components/Card'
 import { fadeInUp } from '@/lib/animations'
 import { definition, downloadUrl, platformLine, release } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
 const codeClass = 'text-accent-tertiary bg-background-secondary px-2 py-1'
 const blockClass =
@@ -28,6 +30,7 @@ export default function DownloadPage(): React.ReactElement {
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/download/')} className="mb-8" />
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6 uppercase">
               Download the PISTON engine simulator for Windows

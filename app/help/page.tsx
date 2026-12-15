@@ -18,6 +18,8 @@ import {
 } from 'react-icons/fa'
 import { fadeInUp } from '@/lib/animations'
 import { release, accuracyParagraph } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
@@ -767,6 +769,7 @@ export default function HelpPage(): React.ReactElement {
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/help/')} className="mb-8" />
           <m.div
             initial="initial"
             animate="animate"

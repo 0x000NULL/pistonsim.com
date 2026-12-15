@@ -1,22 +1,21 @@
-import Script from 'next/script'
-
 interface StructuredDataProps {
   data: Record<string, unknown>
 }
 
 /**
- * Component to inject JSON-LD structured data into the page head
+ * A page's JSON-LD as a plain script element, so it is in the static HTML that crawlers fetch
+ * rather than injected after hydration. Render exactly one per page (lib/structuredData.ts
+ * pageGraph).
  *
  * @param data - The structured data object to be serialized
- * @returns Script component with JSON-LD data
+ * @returns Script element with the JSON-LD data
  */
 export default function StructuredData({ data }: StructuredDataProps): React.ReactElement {
   return (
-    <Script
-      id={`structured-data-${Math.random().toString(36).substring(7)}`}
+    <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-      strategy="afterInteractive"
+      // '<' written as \u003c, so no string in the data can close the tag early
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
     />
   )
 }

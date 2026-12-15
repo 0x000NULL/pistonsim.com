@@ -2,26 +2,26 @@
 
 import { m } from 'framer-motion'
 import Link from 'next/link'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import SectionDivider from '@/components/SectionDivider'
 import ListItem from '@/components/ListItem'
 import NewsletterForm from '@/components/NewsletterForm'
-import StructuredData from '@/components/StructuredData'
 import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiMail } from '@/lib/icons'
-import { getOrganizationSchema } from '@/lib/structuredData'
 import { PUBLISHER, accuracyParagraph, definition, freeAnswer } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
 export default function About(): React.ReactElement {
   return (
     <>
-      <StructuredData data={getOrganizationSchema()} />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         {/* Hero Section */}
         <section className="py-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
+            <Breadcrumb items={breadcrumbs('/about/')} className="mb-8" />
             <m.div
               variants={fadeInUp}
               initial="initial"
