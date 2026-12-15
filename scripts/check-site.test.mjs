@@ -81,6 +81,15 @@ test('a clean site passes', () => {
   assert.equal(r.code, 0, r.out)
 })
 
+test("a competitor's published figure passes only when attributed to it", () => {
+  const said = (text) => ({ 'out/index.html': page('/', `<p>Published accuracy: ${text} of dyno results</p>`) })
+  const ok = run(said('Motion Software states: typically within 5%'))
+  assert.equal(ok.code, 0, ok.out)
+  const bad = run(said('typically within 5%'))
+  assert.equal(bad.code, 1, bad.out)
+  assert.match(bad.out, /\[FACTS\]/)
+})
+
 test('a parts apply option added through a helper is a real option', () => {
   const r = run({ 'app/docs/page.tsx': `const c = 'bin\\\\piston.exe parts apply -c a.json --block 3'` })
   assert.equal(r.code, 0, r.out)

@@ -280,6 +280,12 @@ export default function Home(): React.ReactElement {
                   </table>
                 </div>
               </div>
+              <p className="text-center text-text-secondary mt-6">
+                Sources, dates and more tools, including Engine Simulator and DynoSim:{' '}
+                <Link href="/vs/" className="text-accent-primary hover:underline">
+                  PISTON vs other engine simulators
+                </Link>
+              </p>
             </div>
 
             <SectionDivider />

@@ -153,13 +153,17 @@ export const faqData: FAQItem[] = [
     category: 'Alternatives',
     question: 'How does PISTON compare with Engine Simulator by AngeTheGreat?',
     answer: `They do different jobs. Engine Simulator is a free Windows program focused on real-time engine sound and feel, and its README says it is not a scientific tool. PISTON predicts power and torque from physics and publishes its error against ${accuracy.engines} engines. It makes no engine sound.`,
+    link: {
+      href: '/vs/engine-simulator-angethegreat/',
+      label: 'PISTON vs Engine Simulator, side by side',
+    },
   },
   {
     id: 'alternatives',
     category: 'Alternatives',
     question: 'What are the alternatives to PISTON?',
     answer:
-      'For engine sound, Engine Simulator by AngeTheGreat (free). For paid Windows dyno simulators with longer track records, DynoSim6 and Dynomation6 from Motion Software, or Engine Analyzer Pro from Performance Trends. For gas-dynamics work such as intake and exhaust tuning, engineers use 1-D codes like GT-POWER or Ricardo WAVE, which are priced on request.',
+      'For engine sound, Engine Simulator by AngeTheGreat (free). For paid Windows dyno simulators with longer track records, DynoSim6 and Dynomation6 from Motion Software, or Engine Analyzer Pro from Performance Trends. For gas-dynamics work such as intake and exhaust tuning, engineers use 1-D codes like GT-POWER or WAVE (from Realis Simulation, formerly Ricardo Software), which are priced on request. Prices change; see the comparison for sources and dates.',
     link: { href: '/vs/', label: 'Compare PISTON with other tools' },
   },
   {
