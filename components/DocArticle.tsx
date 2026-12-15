@@ -66,7 +66,7 @@ export default function DocArticle({
             <Breadcrumb items={breadcrumbs(page.path)} className="mb-8" />
             <h1 className="font-mono text-3xl md:text-5xl font-bold mb-6">{h1}</h1>
             <p className="text-text-secondary">
-              Applies to PISTON {release.version} ({release.date}).
+              Applies to the PISTON engine simulator {release.version} ({release.date}).
               {page.files.length > 0 && (
                 <>
                   {' '}

@@ -54,7 +54,9 @@ export default function DocsPage(): React.ReactElement {
         <div className="container-custom py-20 md:py-32 max-w-4xl space-y-16">
           <header>
             <Breadcrumb items={breadcrumbs('/docs/')} className="mb-8" />
-            <h1 className="font-mono text-4xl md:text-6xl font-bold mb-6">PISTON documentation</h1>
+            <h1 className="font-mono text-4xl md:text-6xl font-bold mb-6">
+              PISTON engine simulator documentation
+            </h1>
             <p className={`${prose} mb-4`}>{definition}</p>
             <p className={`${prose} mb-4`}>
               These pages are the user guide and physics reference shipped inside the download, for

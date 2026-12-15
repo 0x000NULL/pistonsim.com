@@ -26,7 +26,7 @@ export default function About(): React.ReactElement {
             <Breadcrumb items={breadcrumbs('/about/')} className="mb-8" />
             <div className="text-center space-y-8 mb-20">
               <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
-                What is PISTON?
+                What is the PISTON engine simulator?
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
                 {definition}
@@ -110,9 +110,9 @@ export default function About(): React.ReactElement {
                   engine sound.
                 </ListItem>
                 <ListItem>
-                  Unlike 1-D gas-dynamics codes such as GT-POWER or Ricardo WAVE, PISTON does not
-                  simulate gas exchange (no valve flow, blowdown or ram effects), so it can&apos;t
-                  tune intake runners or exhaust headers. It is free.
+                  Unlike 1-D gas-dynamics codes such as GT-POWER or WAVE, PISTON does not simulate
+                  gas exchange (no valve flow, blowdown or ram effects), so it can&apos;t tune
+                  intake runners or exhaust headers. It is free.
                 </ListItem>
               </ul>
               <Link href="/vs/" className={linkClass}>

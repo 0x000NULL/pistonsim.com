@@ -29,7 +29,7 @@ export default function ChangelogPage(): React.ReactElement {
             Changelog
           </h1>
           <p className="text-lg md:text-xl text-text-secondary mb-16">
-            Release notes for each PISTON release, newest first.
+            Release notes for each release of the PISTON engine simulator, newest first.
           </p>
 
           <article

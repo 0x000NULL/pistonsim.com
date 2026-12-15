@@ -23,7 +23,7 @@ export default function Features(): React.ReactElement {
             <Breadcrumb items={breadcrumbs('/features/')} className="mb-8" />
             <div className="text-center space-y-8 mb-20">
               <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
-                What PISTON simulates
+                What the PISTON engine simulator models
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
                 What {release.version} does: a Windows GUI and a command-line tool; a crank-angle
@@ -282,7 +282,12 @@ export default function Features(): React.ReactElement {
                     bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o coyote.csv
                   </code>
                   <p className="text-text-tertiary text-xs">
-                    Writes the swept RPM, torque and power curve to a CSV file.
+                    Writes the swept curve to a CSV file, one row per rpm step, with the columns{' '}
+                    <code className="font-mono">RPM,Torque_Nm,Torque_lbft,Power_HP</code>. The
+                    figures are uncorrected unless you pass{' '}
+                    <code className="font-mono">--correction</code> (for example{' '}
+                    <code className="font-mono">SAE_J1349</code> or{' '}
+                    <code className="font-mono">DIN_70020</code>).
                   </p>
                 </div>
 

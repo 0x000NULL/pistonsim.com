@@ -42,7 +42,7 @@ export default function FAQPage(): React.ReactElement {
                 Frequently asked questions
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto text-center mb-8">
-                Short answers about PISTON, the free engine simulator and virtual dyno for 64-bit
+                Short answers about the PISTON engine simulator, the free virtual dyno for 64-bit
                 Windows.
               </p>
 

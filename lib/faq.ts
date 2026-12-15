@@ -182,6 +182,6 @@ export const faqData: FAQItem[] = [
     category: 'Alternatives',
     question: 'Is PISTON related to other things called Piston?',
     answer:
-      'No. PISTON (pistonsim.com) is a physics-based engine simulator and virtual dyno for Windows. It is not affiliated with other software called Piston, such as mobile or browser engine-building games, puzzle games, synthesizers, the Piston game engine for Rust or the Piston code-execution API.',
+      'No. PISTON (pistonsim.com) is a physics-based engine simulator and virtual dyno for 64-bit Windows. It is not affiliated with other software called Piston, such as mobile or browser engine-building games, puzzle games, synthesizers, the Piston game engine for Rust or the Piston code-execution API.',
   },
 ]

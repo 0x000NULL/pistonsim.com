@@ -45,10 +45,10 @@ export default function ExampleReportPage(): React.ReactElement {
               {H1}
             </h1>
             <p className="text-text-secondary text-lg">
-              This is the HTML report that PISTON {release.version} writes for the {report.engine}{' '}
-              configuration in the download. Apart from one labelled conversion to kW, the figures
-              on this page are the report&apos;s own, unedited; only the layout is this site&apos;s.
-              It is a simulation, not a dyno measurement.
+              This is the HTML report that the PISTON engine simulator {release.version} writes for
+              the {report.engine} configuration in the download. Apart from one labelled conversion
+              to kW, the figures on this page are the report&apos;s own, unedited; only the layout
+              is this site&apos;s. It is a simulation, not a dyno measurement.
             </p>
             <p>
               <a href={exampleReport.file} className={link}>

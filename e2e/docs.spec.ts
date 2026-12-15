@@ -10,7 +10,9 @@ test('the docs hub leads to a docs page, and its next link to the following one'
   await expect(page).toHaveURL(/\/docs\/quick-start\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('PISTON Quickstart')
   await expect(
-    page.getByText(`Applies to PISTON ${release.version} (${release.date}).`, { exact: false })
+    page.getByText(`Applies to the PISTON engine simulator ${release.version} (${release.date}).`, {
+      exact: false,
+    })
   ).toBeVisible()
 
   await page
