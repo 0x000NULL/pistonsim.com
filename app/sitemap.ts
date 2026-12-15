@@ -25,6 +25,7 @@ const pages: [path: string, lastModified: string][] = [
   ['/privacy/', TRUTH_PASS],
   ['/license/', TRUTH_PASS],
   ['/trademarks/', '2026-12-14'],
+  ['/shops/', '2026-12-14'],
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
