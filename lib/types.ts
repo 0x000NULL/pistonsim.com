@@ -36,6 +36,7 @@ export const ROUTES = {
   TERMS: '/terms/',
   PRIVACY: '/privacy/',
   LICENSE: '/license/',
+  TRADEMARKS: '/trademarks/',
 } as const
 
 export type Route = (typeof ROUTES)[keyof typeof ROUTES]
