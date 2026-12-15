@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import StructuredData from '@/components/StructuredData'
 import facts from '@/lib/accuracy.generated.json'
 import {
   accuracy,
@@ -12,7 +14,7 @@ import {
   release,
 } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
-import { getAccuracyDatasetSchema } from '@/lib/structuredData'
+import { accuracyPage, breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'How Accurate Is PISTON? Measured vs. Published Engine Data',
@@ -67,15 +69,10 @@ const num = `${td} text-right tabular-nums`
 export default function AccuracyPage(): React.ReactElement {
   const measured = facts.perEngine.filter((e) => e.reference === 'measured').length
   const { engines: bundled, dieselEngines } = release.contents
-  const dataset = { '@context': 'https://schema.org', ...getAccuracyDatasetSchema() }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // '<' escaped so no value can close the script element early
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset).replace(/</g, '\\u003c') }}
-      />
+      <StructuredData data={pageGraph('/docs/accuracy/', accuracyPage)} />
       <Header />
       <main
         id="main-content"
@@ -84,6 +81,7 @@ export default function AccuracyPage(): React.ReactElement {
       >
         <article className="container-custom py-20 md:py-32 max-w-5xl space-y-16">
           <header>
+            <Breadcrumb items={breadcrumbs('/docs/accuracy/')} className="mb-8" />
             <h1 className="font-mono text-4xl md:text-6xl font-bold mb-10">
               How accurate is PISTON?
             </h1>
