@@ -1,0 +1,69 @@
+name: site
+# The build gate itself runs inside the Cloudflare Pages build (npm run build). This workflow adds what
+# a Pages build does not run: the unit and browser tests on every pull request and push to main, a check
+# that the release facts and the EULA still match the release ZIP, and a daily look at production for
+# settings that live in the Cloudflare dashboard, not in this repository.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash # with -eo pipefail, so a failing unzip fails its pipe
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    # GitHub-hosted only: this repository is public. Not ubuntu-latest (26.04) until @playwright/test
+    # is upgraded: Playwright 1.56 has no browser builds for 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Release facts and EULA match the release ZIP
+        run: |
+          version=$(sed -n "s/^  version: '\(.*\)',$/\1/p" lib/release.ts)
+          zip=$(sed -n "s/^    name: '\(.*\.zip\)',$/\1/p" lib/release.ts)
+          [ -n "$version" ] && [ -n "$zip" ] || { echo '::error::no release version or ZIP name in lib/release.ts'; exit 1; }
+          pkg="public/downloads/$version/$zip"
+          unzip -p "$pkg" "${zip%.zip}/docs/validation/accuracy.generated.md" |
+            node scripts/release-facts.mjs --version "$version" --check lib/accuracy.generated.json ||
+            { echo "::error::lib/accuracy.generated.json does not match the accuracy report in $pkg"; exit 1; }
+          unzip -p "$pkg" "${zip%.zip}/EULA.md" | cmp - "content/legal/EULA-$version.md" ||
+            { echo "::error::content/legal/EULA-$version.md is not byte for byte the EULA.md in $pkg"; exit 1; }
+          echo "content/legal/EULA-$version.md is byte for byte the EULA.md in $pkg"
+      - run: npm run test:gate
+      - run: npm test -- --ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm run build # next build, then scripts/check-site.mjs: the same gate the Pages build runs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --reporter=line
+
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest # GitHub-hosted only: this repository is public
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-live.sh

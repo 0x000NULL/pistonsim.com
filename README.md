@@ -41,6 +41,8 @@ Cloudflare Pages builds every push: `main` is production, and other branches get
 
 `public/_headers` sets the security and cache headers, and `public/robots.txt` is static. After a production deploy that changes page text, run `node scripts/indexnow.mjs`.
 
+GitHub Actions (`.github/workflows/site.yml`) runs the checks above and Playwright on every pull request and push to `main`, and fails when `lib/accuracy.generated.json` or the EULA no longer match the release ZIP. Every day it runs `bash scripts/check-live.sh`, which checks the production settings no build can see: the redirects, HSTS, robots.txt, the download headers, security.txt and the CSP.
+
 ## Licence
 
 © Fimil, Inc. All rights reserved.
