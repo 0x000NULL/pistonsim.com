@@ -29,6 +29,7 @@ const PAGES: [path: string, label: string][] = [
   [`/changelog/${release.version.replace(/\./g, '-')}/`, `Release notes for ${release.version}`],
   ['/vs/', 'How PISTON compares with other engine simulation tools'],
   ['/vs/engine-simulator-angethegreat/', 'PISTON vs Engine Simulator by AngeTheGreat'],
+  ['/shops/', 'For shops with an engine dyno: become a validation partner'],
   ['/trademarks/', 'Trademarks and no-affiliation notice'],
   ['/contact/', 'Contact and support'],
 ]

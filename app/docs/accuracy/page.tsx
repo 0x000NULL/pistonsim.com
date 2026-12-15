@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
 import Header from '@/components/Header'
@@ -369,10 +370,10 @@ export default function AccuracyPage(): React.ReactElement {
               </p>
               <p>
                 Run an engine or chassis dyno and want to put a PISTON prediction to the test before
-                your next pull? Email{' '}
-                <a href="mailto:support@pistonsim.com?subject=Predict-then-dyno" className={link}>
-                  support@pistonsim.com
-                </a>
+                your next pull?{' '}
+                <Link href="/shops/" className={link}>
+                  Apply to be a validation partner
+                </Link>
                 .
               </p>
             </div>
