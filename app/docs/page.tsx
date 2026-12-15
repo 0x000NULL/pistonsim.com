@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { m } from 'framer-motion'
 import {
   FaRocket,
   FaBook,
@@ -22,7 +21,6 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
 import StructuredData from '@/components/StructuredData'
-import { fadeInUp } from '@/lib/animations'
 import { release, accuracyParagraph, freeAnswer, platformLine } from '@/lib/release'
 import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
@@ -976,12 +974,7 @@ plt.show()`}
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
           <Breadcrumb items={breadcrumbs('/docs/')} className="mb-8" />
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
               DOCUMENTATION
             </h1>
@@ -989,28 +982,20 @@ plt.show()`}
               Install PISTON, run a simulation from the GUI or the command line, and read the
               results.
             </p>
-          </m.div>
+          </div>
         </section>
 
         {/* Documentation Sections */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
             <div className="space-y-4">
-              {docSections.map((section, index) => {
+              {docSections.map((section) => {
                 const Icon = section.icon
                 const isExpanded = expandedSection === section.id
                 const panelId = `${section.id}-panel`
 
                 return (
-                  <m.div
-                    key={section.id}
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true }}
-                    variants={fadeInUp}
-                    transition={{ delay: index * 0.05 }}
-                    className="border-2 border-dashed border-border"
-                  >
+                  <div key={section.id} className="border-2 border-dashed border-border">
                     {/* Section Header */}
                     <button
                       onClick={() => toggleSection(section.id)}
@@ -1045,7 +1030,7 @@ plt.show()`}
                     >
                       {section.content}
                     </div>
-                  </m.div>
+                  </div>
                 )
               })}
             </div>
@@ -1055,13 +1040,7 @@ plt.show()`}
         {/* Additional Resources */}
         <section className="py-20">
           <div className="container-custom">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="max-w-4xl mx-auto"
-            >
+            <div className="max-w-4xl mx-auto">
               <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
                 ADDITIONAL RESOURCES
               </h2>
@@ -1091,7 +1070,7 @@ plt.show()`}
                   </Link>
                 </Card>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

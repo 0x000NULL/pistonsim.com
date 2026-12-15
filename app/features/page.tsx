@@ -1,6 +1,5 @@
 'use client'
 
-import { m } from 'framer-motion'
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -8,7 +7,6 @@ import Button from '@/components/Button'
 import SectionDivider from '@/components/SectionDivider'
 import ListItem from '@/components/ListItem'
 import NewsletterForm from '@/components/NewsletterForm'
-import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiArrowRight, FiDownload } from '@/lib/icons'
 import { accuracy, accuracyParagraph, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
@@ -22,13 +20,7 @@ export default function Features(): React.ReactElement {
         <section className="py-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
             <Breadcrumb items={breadcrumbs('/features/')} className="mb-8" />
-            <m.div
-              variants={fadeInUp}
-              initial="initial"
-              animate="animate"
-              transition={fadeInUpTransition}
-              className="text-center space-y-8 mb-20"
-            >
+            <div className="text-center space-y-8 mb-20">
               <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
                 What PISTON simulates
               </h1>
@@ -43,18 +35,12 @@ export default function Features(): React.ReactElement {
                 HTML-report output. The GUI is alpha: it works, but it is unvalidated and
                 incomplete.
               </p>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Virtual Dyno System */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <h2 className="font-display font-bold text-3xl text-cyan mb-12">
                 VIRTUAL DYNO SYSTEM
               </h2>
@@ -101,18 +87,12 @@ export default function Features(): React.ReactElement {
                   <span className="border border-border px-3 py-1">2JZ-GTE Turbocharged</span>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Parts Database */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <h2 className="font-display font-bold text-3xl text-cyan mb-12">PARTS CATALOGUE</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -169,18 +149,12 @@ export default function Features(): React.ReactElement {
                 The catalogue holds {release.contents.parts} parts. The parts data is alpha and is
                 still being audited.
               </p>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Physics-Based Modeling */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <h2 className="font-display font-bold text-3xl text-cyan mb-12">
                 PHYSICS-BASED THERMODYNAMICS
               </h2>
@@ -228,18 +202,12 @@ export default function Features(): React.ReactElement {
                   </ul>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* UI Preview Section */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <h2 className="font-display font-bold text-3xl text-cyan mb-12">USER INTERFACE</h2>
 
               <div className="border-2 border-dashed border-border p-8 bg-background-secondary">
@@ -280,18 +248,12 @@ export default function Features(): React.ReactElement {
                   </div>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Sample Output Section */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <h2 className="font-display font-bold text-3xl text-cyan mb-12">OUTPUT</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -328,18 +290,12 @@ export default function Features(): React.ReactElement {
                   command converts a run&apos;s results between the two formats.
                 </p>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* CTA */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="text-center border-2 border-dashed border-accent-primary p-12 bg-background-secondary"
-            >
+            <div className="text-center border-2 border-dashed border-accent-primary p-12 bg-background-secondary">
               <h2 className="font-display font-bold text-4xl text-cyan mb-4 leading-[1.1]">
                 READY TO BUILD?
               </h2>
@@ -367,7 +323,7 @@ export default function Features(): React.ReactElement {
                 </p>
                 <NewsletterForm variant="inline" placeholder="Enter your email" />
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

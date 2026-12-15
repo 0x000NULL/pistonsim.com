@@ -1,11 +1,9 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { m } from 'framer-motion'
 import Breadcrumb from '@/components/Breadcrumb'
 import FAQItem from '@/components/FAQItem'
 import NewsletterForm from '@/components/NewsletterForm'
-import { fadeIn, fadeInUp, fadeInUpTransition, viewportConfig } from '@/lib/animations'
 import { FAQ_CATEGORIES, faqData } from '@/lib/faq'
 import { FiSearch } from '@/lib/icons'
 import { breadcrumbs } from '@/lib/structuredData'
@@ -39,12 +37,7 @@ export default function FAQPage(): React.ReactElement {
         <section className="section-isolated py-24 px-6">
           <div className="container-custom mx-auto">
             <Breadcrumb items={breadcrumbs('/faq/')} className="mb-8" />
-            <m.div
-              initial="initial"
-              animate="animate"
-              variants={fadeInUp}
-              transition={fadeInUpTransition}
-            >
+            <div>
               <h1 className="font-display font-bold text-5xl md:text-7xl tracking-tight mb-6 text-cyan text-center uppercase">
                 Frequently asked questions
               </h1>
@@ -81,7 +74,7 @@ export default function FAQPage(): React.ReactElement {
                   </p>
                 )}
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
 
@@ -126,13 +119,7 @@ export default function FAQPage(): React.ReactElement {
         {/* Newsletter CTA */}
         <section className="section-isolated py-24 px-6">
           <div className="container-custom mx-auto max-w-2xl">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              variants={fadeIn}
-              className="text-center"
-            >
+            <div className="text-center">
               <h2 className="font-display font-bold text-3xl md:text-4xl mb-4 text-cyan">
                 Still have questions?
               </h2>
@@ -151,7 +138,7 @@ export default function FAQPage(): React.ReactElement {
                 placeholder="Enter your email"
                 className="max-w-md mx-auto"
               />
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

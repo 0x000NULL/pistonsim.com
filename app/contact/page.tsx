@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { m } from 'framer-motion'
 import Link from 'next/link'
 import { FaEnvelope, FaGithub, FaBug, FaLightbulb } from 'react-icons/fa'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -9,7 +8,6 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
 import NewsletterForm from '@/components/NewsletterForm'
-import { fadeInUp } from '@/lib/animations'
 import { breadcrumbs } from '@/lib/structuredData'
 
 export default function ContactPage(): React.ReactElement {
@@ -24,19 +22,14 @@ export default function ContactPage(): React.ReactElement {
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
           <Breadcrumb items={breadcrumbs('/contact/')} className="mb-8" />
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
               GET IN TOUCH
             </h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12">
               Questions, feedback, or need support? We&apos;re here to help.
             </p>
-          </m.div>
+          </div>
         </section>
 
         {/* Contact Methods */}
@@ -45,12 +38,7 @@ export default function ContactPage(): React.ReactElement {
             <h2 className="sr-only">Ways to contact us</h2>
             <div className="grid md:grid-cols-2 gap-8">
               {/* Email Support */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-              >
+              <div>
                 <Card
                   icon={FaEnvelope}
                   title="Email Support"
@@ -68,16 +56,10 @@ export default function ContactPage(): React.ReactElement {
                     </a>
                   </div>
                 </Card>
-              </m.div>
+              </div>
 
               {/* Bug Reports */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.1 }}
-              >
+              <div>
                 <Card
                   icon={FaBug}
                   title="Bug Reports"
@@ -111,16 +93,10 @@ export default function ContactPage(): React.ReactElement {
                     </p>
                   </div>
                 </Card>
-              </m.div>
+              </div>
 
               {/* Feature Requests */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.2 }}
-              >
+              <div>
                 <Card
                   icon={FaLightbulb}
                   title="Feature Requests"
@@ -144,7 +120,7 @@ export default function ContactPage(): React.ReactElement {
                     </p>
                   </div>
                 </Card>
-              </m.div>
+              </div>
             </div>
           </div>
         </section>
@@ -152,23 +128,11 @@ export default function ContactPage(): React.ReactElement {
         {/* What to Include */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               GETTING THE BEST SUPPORT
-            </m.h2>
+            </h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="space-y-8"
-            >
+            <div className="space-y-8">
               {/* Bug Reports Guide */}
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-4 flex items-center gap-3">
@@ -317,20 +281,14 @@ export default function ContactPage(): React.ReactElement {
                   </ul>
                 </div>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Newsletter Signup */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-2xl">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center"
-            >
+            <div className="text-center">
               <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">STAY UPDATED</h2>
               <p className="text-lg text-text-secondary mb-8">
                 Get notified about new features, updates, and important announcements
@@ -348,7 +306,7 @@ export default function ContactPage(): React.ReactElement {
                 </Link>
                 .
               </p>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

@@ -2,7 +2,6 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { m } from 'framer-motion'
 import {
   FaRocket,
   FaCheckCircle,
@@ -13,7 +12,6 @@ import {
 } from 'react-icons/fa'
 import Breadcrumb from '@/components/Breadcrumb'
 import NewsletterForm from '@/components/NewsletterForm'
-import { fadeInUp } from '@/lib/animations'
 import { accuracyParagraph, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 import Header from '@/components/Header'
@@ -76,32 +74,22 @@ export default function ChangelogPage(): React.ReactElement {
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
           <Breadcrumb items={breadcrumbs('/changelog/')} className="mb-8" />
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">CHANGELOG</h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12">
               Release notes for each PISTON release
             </p>
-          </m.div>
+          </div>
         </section>
 
         {/* Changelog Entries */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
             <div className="space-y-8">
-              {changelog.map((entry, index) => (
-                <m.div
+              {changelog.map((entry) => (
+                <div
                   key={entry.version}
                   id={`v${entry.version}`}
-                  initial="initial"
-                  whileInView="animate"
-                  viewport={{ once: true }}
-                  variants={fadeInUp}
-                  transition={{ delay: index * 0.05 }}
                   className={`scroll-mt-24 border-2 border-dashed p-8 ${
                     entry.status === 'current'
                       ? 'border-accent-primary bg-accent-primary/5'
@@ -205,7 +193,7 @@ export default function ChangelogPage(): React.ReactElement {
                       <p className="text-sm text-text-secondary">{entry.notes}</p>
                     </div>
                   )}
-                </m.div>
+                </div>
               ))}
             </div>
           </div>
@@ -214,13 +202,7 @@ export default function ChangelogPage(): React.ReactElement {
         {/* Subscribe for Updates */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-2xl">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center"
-            >
+            <div className="text-center">
               <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">STAY UPDATED</h2>
               <p className="text-lg text-text-secondary mb-8">
                 Get notified when new versions are released and features are added
@@ -238,7 +220,7 @@ export default function ChangelogPage(): React.ReactElement {
                 </Link>
                 .
               </p>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

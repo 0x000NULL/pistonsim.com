@@ -1,9 +1,7 @@
 'use client'
 
 import React from 'react'
-import { m } from 'framer-motion'
 import Button from '@/components/Button'
-import { fadeInUp, fadeInUpTransition } from '@/lib/animations'
 
 interface ErrorProps {
   error: globalThis.Error & {
@@ -57,13 +55,7 @@ export default function Error({ error: rawError, reset }: ErrorProps): React.Rea
       tabIndex={-1}
       className="focus:outline-none min-h-screen bg-background-primary flex items-center justify-center px-4"
     >
-      <m.div
-        variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        transition={fadeInUpTransition}
-        className="max-w-md w-full text-center"
-      >
+      <div className="max-w-md w-full text-center">
         <h1 className="font-display text-4xl md:text-5xl font-bold text-accent-primary mb-4">
           Something went wrong
         </h1>
@@ -89,7 +81,7 @@ export default function Error({ error: rawError, reset }: ErrorProps): React.Rea
             </pre>
           </details>
         )}
-      </m.div>
+      </div>
     </main>
   )
 }

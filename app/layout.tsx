@@ -73,6 +73,15 @@ export default function RootLayout({
 }>): React.ReactElement {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        {/* Without JavaScript, nothing may stay hidden behind an inline opacity:0 */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
+        />
+      </head>
       <body className="antialiased">
         <WebVitals />
         <SkipLink />

@@ -1,14 +1,12 @@
 'use client'
 
 import React from 'react'
-import { m } from 'framer-motion'
 import { FaCheckCircle, FaExclamationTriangle, FaCog, FaBook } from 'react-icons/fa'
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import DownloadButton from '@/components/DownloadButton'
 import Card from '@/components/Card'
-import { fadeInUp } from '@/lib/animations'
 import { definition, downloadUrl, platformLine, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 
@@ -59,12 +57,7 @@ export default function DownloadPage(): React.ReactElement {
         {/* Quick Navigation */}
         <section className="py-12 border-y-2 border-dashed border-border">
           <div className="container-custom">
-            <m.div
-              initial="initial"
-              animate="animate"
-              variants={fadeInUp}
-              className="max-w-5xl mx-auto"
-            >
+            <div className="max-w-5xl mx-auto">
               <p className="text-sm text-text-tertiary mb-4 text-center">JUMP TO:</p>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                 {[
@@ -83,30 +76,18 @@ export default function DownloadPage(): React.ReactElement {
                   </a>
                 ))}
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* System Requirements */}
         <section id="system-requirements" className="py-20 bg-background-secondary">
           <div className="container-custom">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               SYSTEM REQUIREMENTS
-            </m.h2>
+            </h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="max-w-2xl mx-auto"
-            >
+            <div className="max-w-2xl mx-auto">
               <Card
                 icon={FaCog}
                 title="Requirements"
@@ -141,32 +122,20 @@ export default function DownloadPage(): React.ReactElement {
                   </li>
                 </ul>
               </Card>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Installation Guide */}
         <section id="installation" className="py-20">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               INSTALLATION
-            </m.h2>
+            </h2>
 
             <div className="space-y-8">
               {/* Installer */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="border-2 border-dashed border-border p-6 md:p-8"
-              >
+              <div className="border-2 border-dashed border-border p-6 md:p-8">
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaCheckCircle className="text-accent-primary" />
                   Installer
@@ -185,17 +154,10 @@ export default function DownloadPage(): React.ReactElement {
                     included
                   </li>
                 </ol>
-              </m.div>
+              </div>
 
               {/* Portable */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.1 }}
-                className="border-2 border-dashed border-border p-6 md:p-8"
-              >
+              <div className="border-2 border-dashed border-border p-6 md:p-8">
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaCheckCircle className="text-accent-primary" />
                   Portable ZIP
@@ -215,7 +177,7 @@ export default function DownloadPage(): React.ReactElement {
                   runtime DLLs, the engine configs and examples, a seeded parts database, and the
                   documentation.
                 </p>
-              </m.div>
+              </div>
             </div>
           </div>
         </section>
@@ -223,22 +185,10 @@ export default function DownloadPage(): React.ReactElement {
         {/* Verify */}
         <section id="verify" className="py-20 bg-background-secondary">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-6 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6 text-center">
               THE BINARIES ARE UNSIGNED
-            </m.h2>
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="space-y-6"
-            >
+            </h2>
+            <div className="space-y-6">
               <div className="p-4 bg-black border-l-4 border-accent-primary text-text-secondary space-y-4">
                 <h3 className="font-mono text-xl font-bold text-white flex items-center gap-2">
                   <FaExclamationTriangle className="text-accent-primary flex-shrink-0" />
@@ -322,30 +272,18 @@ export default function DownloadPage(): React.ReactElement {
                   </li>
                 ))}
               </ul>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Quick Start */}
         <section id="quick-start" className="py-20">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               YOUR FIRST SIMULATION
-            </m.h2>
+            </h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="space-y-6"
-            >
+            <div className="space-y-6">
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-3 flex items-center gap-3">
                   <span
@@ -422,30 +360,16 @@ bin\\piston.exe --help`}
                   </li>
                 </ul>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Help */}
         <section className="py-20 bg-background-secondary" id="help">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
-              HELP
-            </m.h2>
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">HELP</h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="space-y-6"
-            >
+            <div className="space-y-6">
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-lg font-bold mb-2 text-accent-primary">
                   The GUI won&apos;t start
@@ -488,7 +412,7 @@ bin\\piston.exe --help`}
                   ran, and what happened.
                 </p>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>
