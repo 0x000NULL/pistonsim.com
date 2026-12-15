@@ -56,7 +56,7 @@ export default function ExampleReportPage(): React.ReactElement {
             </p>
             <p>
               <a href={exampleReport.file} className={link}>
-                Open coyote.html exactly as PISTON wrote it
+                Open the original report file, coyote.html
               </a>
             </p>
           </section>
