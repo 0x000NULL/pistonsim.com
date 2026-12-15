@@ -1,0 +1,23 @@
+engine,aspiration,reference_type,reference_hp,simulated_hp,hp_error_pct,reference_lbft,simulated_lbft,tq_error_pct,peak_at_redline
+GM LS3 6.2L V8,NA,measured,430,373,-13.2,425,432,1.7,false
+Ford Coyote 5.0L V8,NA,published,460,451,-1.9,420,379,-9.7,false
+GM LS1 5.7L V8,NA,published,350,316,-9.7,345,382,10.6,false
+Chevy LT4 6.2L SC V8,SC,measured,650,655,0.8,650,693,6.6,false
+Mopar 5.7L Hemi Eagle,NA,published,345,313,-9.2,375,366,-2.3,false
+Toyota 1UZ-FE VVT-i 4.0L V8,NA,published,300,306,1.9,310,294,-5.3,true
+Ford Flathead V8 239,NA,historical,100,84,-16.2,180,155,-13.8,false
+BMW S54 3.2L I6,NA,published,333,407,22.3,262,298,13.8,false
+Toyota 2JZ-GE 3.0L I6,NA,published,220,238,8.2,210,217,3.4,false
+Toyota 2JZ-GTE 3.0L I6,turbo,published,321,337,5,315,340,7.9,false
+Nissan RB26DETT 2.6L I6,turbo,published,330,359,8.8,289,288,-0.3,true
+Nissan RB26 NA 2.6L I6,NA,historical,190,206,8.6,180,176,-2.2,false
+Nissan L28E 2.8L I6,NA,published,145,142,-2,152,177,16.5,false
+Honda K24A2 2.4L I4,NA,published,200,209,4.6,171,176,3.2,false
+Honda K20A Type R 2.0L I4,NA,published,220,238,8.3,152,155,2.1,true
+Honda F20C 2.0L VTEC,NA,published,240,315,31.1,153,188,22.6,true
+Honda B18C 1.8L VTEC,NA,published,195,264,35.5,130,166,27.9,true
+Honda D16Y8 1.6L I4,NA,published,127,125,-1.7,107,115,7.5,false
+Honda J35A3 3.5L V6,NA,published,240,229,-4.6,212,235,11.1,false
+Toyota 4A-GE 1.6L I4,NA,published,160,167,4.2,115,120,4.3,true
+Nissan KA24DE 2.4L I4,NA,published,155,170,9.7,160,170,6.2,false
+Mazda BP 1.8L I4,NA,published,130,140,7.6,114,129,13.3,false

@@ -1,5 +1,15 @@
 import { FAQItem } from './types'
-import { PUBLISHER, definition, downloadUrl, release, sizeMB } from './release'
+import facts from './accuracy.generated.json'
+import {
+  PUBLISHER,
+  accuracyCredit,
+  accuracyCsvUrl,
+  accuracyParagraph,
+  definition,
+  downloadUrl,
+  release,
+  sizeMB,
+} from './release'
 
 /**
  * schema.org JSON-LD: one connected @graph per page, rendered into the static HTML by
@@ -168,5 +178,37 @@ export function pageGraph(path: PagePath, page: Node = {}): Node {
       webPage,
       ...(path === '/' ? [] : [breadcrumbList(path)]),
     ],
+  }
+}
+
+/**
+ * Dataset node for /docs/accuracy/: the accuracy table shipped in the release and its CSV.
+ * A bare node, without '@context', so a page's JSON-LD graph can hold it as it is.
+ *
+ * @returns Dataset schema node
+ */
+export function getAccuracyDatasetSchema(): Record<string, unknown> {
+  const site = 'https://pistonsim.com'
+  return {
+    '@type': 'Dataset',
+    '@id': `${site}/docs/accuracy/#dataset`,
+    name: `PISTON ${facts.version} accuracy: simulated vs. reference peak power and torque, ${facts.engines} engines`,
+    description: accuracyParagraph,
+    url: `${site}/docs/accuracy/`,
+    version: facts.version,
+    dateModified: facts.generated,
+    creator: {
+      '@type': 'Organization',
+      '@id': `${site}/#organization`,
+      name: PUBLISHER,
+      url: site,
+    },
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creditText: accuracyCredit,
+    distribution: {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${site}${accuracyCsvUrl}`,
+    },
   }
 }
