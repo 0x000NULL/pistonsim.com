@@ -59,6 +59,7 @@ const ALLOW = [
   'No Mac, Linux, mobile or web version', // /download/'s description
   'no Mac, Linux or mobile app', // /faq/'s description
   'is-it-open-source', // the anchor of the FAQ question above
+  'Motion Software states: typically within 5%', // a competitor's own published figure, sourced on /vs/
 ].map((s) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'), 'gi'))
 
 const findings = []

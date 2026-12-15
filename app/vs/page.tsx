@@ -1,617 +1,608 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
-import {
-  FaCheckCircle,
-  FaTimesCircle,
-  FaMinusCircle,
-  FaDollarSign,
-  FaChartLine,
-  FaRocket,
-} from 'react-icons/fa'
-import {
-  accuracy,
-  accuracyParagraph,
-  definition,
-  freeAnswer,
-  platformLine,
-  release,
-} from '@/lib/release'
-import { breadcrumbs } from '@/lib/structuredData'
-
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Button from '@/components/Button'
+import PageJsonLd from '@/components/PageJsonLd'
+import { Cite as CiteIn, SourceList } from '@/components/Sources'
+import { CHECKED, CHECKED_MONTH, type SourceId } from '@/lib/comparisons'
+import { PUBLISHER, accuracy, definition, platformLine, release } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
+
+// Footnote order on this page
+const ORDER = [
+  'esReadme',
+  'esLicense',
+  'ceReadme',
+  'esSteam',
+  'msHome',
+  'dynoSim6',
+  'dynomation6',
+  'msPrices',
+  'gtPower',
+  'gtEngine',
+  'gtPlatforms',
+  'gtXrt',
+  'wave',
+  'realis',
+  'vectis',
+  'converge',
+  'lotus',
+  'automation',
+  'omni',
+  'inch',
+] as const satisfies readonly SourceId[]
+
+const Cite = ({ ids }: { ids: SourceId[] }): React.ReactElement => (
+  <CiteIn ids={ids} order={ORDER} />
+)
+
+const link = 'text-accent-primary hover:underline'
+const h2 = 'font-display font-bold text-3xl text-cyan mb-6'
+const card = 'border-2 border-dashed border-border p-6 bg-background-secondary'
+
+interface Row {
+  tool: React.ReactNode
+  maker: React.ReactNode
+  price: React.ReactNode
+  platforms: React.ReactNode
+  models: React.ReactNode
+  accuracy: React.ReactNode
+  bestFor: React.ReactNode
+}
+
+const ROWS: Row[] = [
+  {
+    tool: 'PISTON (ours)',
+    maker: `${PUBLISHER}; built by Ethan Aldrich`,
+    price: (
+      <>
+        Free, including commercial use.{' '}
+        <Link href="/license/" className={link}>
+          Read the licence
+        </Link>
+      </>
+    ),
+    platforms: '64-bit Windows',
+    models:
+      'Power and torque curves from engine geometry, with a crank-angle cycle model. No gas exchange simulation, no sound.',
+    accuracy: (
+      <>
+        {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}% peak-torque error
+        across {accuracy.engines} engines.{' '}
+        <Link href="/faq/#accuracy" className={link}>
+          How it is measured
+        </Link>
+      </>
+    ),
+    bestFor: 'Comparing builds by the numbers before a dyno session',
+  },
+  {
+    tool: (
+      <Link href="/vs/engine-simulator-angethegreat/" className={link}>
+        Engine Simulator
+      </Link>
+    ),
+    maker: (
+      <>
+        AngeTheGreat (Ange Yaghi)
+        <Cite ids={['esLicense']} />
+      </>
+    ),
+    price: (
+      <>
+        Free (Community Edition)
+        <Cite ids={['ceReadme']} />. The Steam version has no price or release date yet
+        <Cite ids={['esSteam']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Windows
+        <Cite ids={['ceReadme', 'esSteam']} />
+      </>
+    ),
+    models: (
+      <>
+        A real-time engine simulation built to produce engine audio and response
+        <Cite ids={['esReadme']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        None. Its README calls it &quot;NOT a scientific tool&quot;
+        <Cite ids={['esReadme']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Hearing and feeling an engine
+        <Cite ids={['esReadme']} />
+      </>
+    ),
+  },
+  {
+    tool: 'DynoSim6',
+    maker: (
+      <>
+        Motion Software
+        <Cite ids={['dynoSim6']} />
+      </>
+    ),
+    price: (
+      <>
+        $149.95
+        <Cite ids={['msPrices']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Windows
+        <Cite ids={['dynoSim6']} />
+      </>
+    ),
+    models: (
+      <>
+        Engine dyno simulation with pressure-wave intake and exhaust modeling, turbochargers and
+        superchargers, spark-ignition and diesel engines
+        <Cite ids={['dynoSim6']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        Motion Software states: typically within 5% of dyno results
+        <Cite ids={['msHome']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Enthusiast builds; ships nearly 1,000 short-block configurations
+        <Cite ids={['dynoSim6']} />
+      </>
+    ),
+  },
+  {
+    tool: 'Dynomation-6',
+    maker: (
+      <>
+        Motion Software
+        <Cite ids={['dynomation6']} />
+      </>
+    ),
+    price: (
+      <>
+        $599.95 (regularly $695.95)
+        <Cite ids={['msPrices']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Windows
+        <Cite ids={['dynomation6']} />
+      </>
+    ),
+    models: (
+      <>
+        Full wave-dynamics simulation of intake and exhaust pressure waves and mass flow
+        <Cite ids={['dynomation6']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        Motion Software states: typically within 5% of dyno results, or better
+        <Cite ids={['msHome']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Intake, exhaust and cam tuning; early versions date from 1993
+        <Cite ids={['dynomation6']} />
+      </>
+    ),
+  },
+  {
+    tool: 'GT-POWER',
+    maker: (
+      <>
+        Gamma Technologies
+        <Cite ids={['gtPower']} />
+      </>
+    ),
+    price: (
+      <>
+        Quote only
+        <Cite ids={['gtPower']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Windows, Linux
+        <Cite ids={['gtPlatforms']} />
+      </>
+    ),
+    models: (
+      <>
+        1-D engine performance, gas exchange and combustion, including intake and exhaust manifold
+        design and acoustics
+        <Cite ids={['gtEngine', 'gtPower']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        No figure on the product page
+        <Cite ids={['gtPower']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Engine development; Gamma says all major engine manufacturers use it
+        <Cite ids={['gtPower']} />
+      </>
+    ),
+  },
+  {
+    tool: 'WAVE',
+    maker: (
+      <>
+        Realis Simulation (formerly Ricardo Software)
+        <Cite ids={['realis']} />
+      </>
+    ),
+    price: (
+      <>
+        Quote only
+        <Cite ids={['wave']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Not stated on the product page
+        <Cite ids={['wave']} />
+      </>
+    ),
+    models: (
+      <>
+        1-D CFD of engines: performance, combustion and emissions, acoustics, thermal analysis
+        <Cite ids={['wave']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        No figure on the product page
+        <Cite ids={['wave']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Engine development and calibration; WAVE-RT runs faster than real time for controls work
+        <Cite ids={['wave']} />
+      </>
+    ),
+  },
+]
+
+const COLUMNS: [keyof Row, string][] = [
+  ['maker', 'Maker'],
+  ['price', `Price (checked ${CHECKED})`],
+  ['platforms', 'Platforms'],
+  ['models', 'What it models'],
+  ['accuracy', 'Published accuracy'],
+  ['bestFor', 'Best for'],
+]
+
+const JOBS: [job: string, tools: React.ReactNode][] = [
+  [
+    'Hear and feel an engine',
+    <>
+      Engine Simulator by AngeTheGreat, built to produce engine audio
+      <Cite ids={['esReadme']} />
+    </>,
+  ],
+  [
+    'Play',
+    <>
+      Engine Simulator Community Edition, which its maker calls a game
+      <Cite ids={['ceReadme']} />; Automation: The Car Company Tycoon Game, with engine design
+      <Cite ids={['automation']} />
+    </>,
+  ],
+  [
+    'A quick number in a browser',
+    <>
+      Omni Calculator&apos;s horsepower calculator
+      <Cite ids={['omni']} />; Inch Calculator&apos;s engine and transmission calculators
+      <Cite ids={['inch']} />
+    </>,
+  ],
+  [
+    'Plan a build with numbers',
+    <>
+      PISTON (ours); DynoSim6
+      <Cite ids={['dynoSim6']} />
+    </>,
+  ],
+  [
+    'Intake and exhaust tuning with 1-D gas dynamics',
+    <>
+      GT-POWER
+      <Cite ids={['gtEngine']} />; WAVE
+      <Cite ids={['wave']} />
+    </>,
+  ],
+  [
+    'In-cylinder CFD',
+    <>
+      CONVERGE, CFD for engine sprays and combustion
+      <Cite ids={['converge']} />; VECTIS, with models for in-cylinder combustion
+      <Cite ids={['vectis']} />
+    </>,
+  ],
+  [
+    'ECU and HIL work',
+    <>
+      GT-POWER-xRT, a real-time engine model for ECU calibration
+      <Cite ids={['gtXrt']} />; WAVE-RT, for model-, software- and hardware-in-the-loop work
+      <Cite ids={['wave']} />
+    </>,
+  ],
+]
+
 export default function ComparisonPage(): React.ReactElement {
   return (
     <>
+      <PageJsonLd
+        path="/vs/"
+        name={`PISTON vs other engine simulators (${CHECKED_MONTH})`}
+        dateModified={CHECKED}
+      />
       <Header />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="focus:outline-none min-h-screen bg-black text-white"
-      >
-        {/* Hero Section */}
-        <section className="container-custom py-20 md:py-32">
-          <Breadcrumb items={breadcrumbs('/vs/')} className="mb-8" />
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
-              HOW PISTON COMPARES
+      <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
+        <div className="container-custom mx-auto max-w-6xl px-4 py-16 space-y-16">
+          <section className="max-w-4xl space-y-6">
+            <Breadcrumb items={breadcrumbs('/vs/')} className="mb-8" />
+            <h1 className="font-display font-bold text-4xl md:text-6xl text-cyan leading-[1.1] tracking-tight">
+              PISTON vs other engine simulators ({CHECKED_MONTH})
             </h1>
-            <p className="text-lg md:text-xl text-text-secondary mb-12">
-              What PISTON {release.version} does and does not do, next to 1-D engine codes and
-              online calculators.
+            <p className="text-text-secondary text-lg">{definition}</p>
+            <p className="text-text-secondary text-lg">
+              For engine sound, Engine Simulator by AngeTheGreat is free and built for exactly that
+              <Cite ids={['esReadme', 'ceReadme']} />. Motion Software&apos;s DynoSim6 and
+              Dynomation-6 are paid Windows programs
+              <Cite ids={['msPrices', 'dynoSim6', 'dynomation6']} /> from a vendor with a long track
+              record: early versions of Dynomation date from 1993
+              <Cite ids={['dynomation6']} />. For gas-dynamics work, engineers use 1-D codes such as
+              GT-POWER or WAVE, which list no price
+              <Cite ids={['gtEngine', 'gtPower', 'wave']} />.
             </p>
-          </div>
-        </section>
+            <p className="text-text-tertiary text-sm">
+              PISTON is our product. Every fact about another tool links to its source, each checked
+              on {CHECKED}. Prices change; check the vendor before you buy.
+            </p>
+          </section>
 
-        {/* Price Comparison - Visual */}
-        <section className="py-20 bg-background-secondary">
-          <div className="container-custom max-w-5xl">
-            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
-              PRICING COMPARISON
+          <section aria-labelledby="at-a-glance">
+            <h2 id="at-a-glance" className={h2}>
+              At a glance
             </h2>
-
-            <div className="grid md:grid-cols-4 gap-6">
-              {/* PISTON */}
-              <div className="border-2 border-dashed border-accent-primary bg-accent-primary/5 p-6">
-                <h3 className="font-mono text-xl font-bold mb-2">PISTON</h3>
-                <p className="text-text-tertiary text-sm mb-4">Alpha Release</p>
-                <div className="mb-4">
-                  <p className="text-5xl font-bold text-accent-primary">FREE</p>
-                  <p className="text-sm text-text-secondary mt-1">No paid tier today</p>
-                </div>
-                <p className="text-xs text-text-tertiary mb-4">Future pricing is not decided.</p>
-                <div className="space-y-2 text-sm">
-                  <p className="flex items-center gap-2">
-                    <FaCheckCircle className="text-accent-primary flex-shrink-0" />
-                    <span>Personal use</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <FaCheckCircle className="text-accent-primary flex-shrink-0" />
-                    <span>Commercial use</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* GT-POWER */}
-              <div className="border-2 border-dashed border-border p-6">
-                <h3 className="font-mono text-xl font-bold mb-2">GT-POWER</h3>
-                <p className="text-text-tertiary text-sm mb-4">1-D engine simulation</p>
-                <div className="mb-4">
-                  <p className="text-4xl font-bold">Quote only</p>
-                  <p className="text-sm text-text-secondary mt-1">Price on request</p>
-                </div>
-                <p className="text-xs text-text-tertiary mb-4">
-                  For gas-dynamics work such as intake and exhaust tuning
-                </p>
-              </div>
-
-              {/* Ricardo WAVE */}
-              <div className="border-2 border-dashed border-border p-6">
-                <h3 className="font-mono text-xl font-bold mb-2">Ricardo WAVE</h3>
-                <p className="text-text-tertiary text-sm mb-4">1-D engine simulation</p>
-                <div className="mb-4">
-                  <p className="text-4xl font-bold">Quote only</p>
-                  <p className="text-sm text-text-secondary mt-1">Price on request</p>
-                </div>
-                <p className="text-xs text-text-tertiary mb-4">
-                  For gas-dynamics work such as intake and exhaust tuning
-                </p>
-              </div>
-
-              {/* Online Calculators */}
-              <div className="border-2 border-dashed border-border p-6">
-                <h3 className="font-mono text-xl font-bold mb-2">Online Calculators</h3>
-                <p className="text-text-tertiary text-sm mb-4">Basic Estimation</p>
-                <div className="mb-4">
-                  <p className="text-4xl font-bold">Varies</p>
-                  <p className="text-sm text-text-secondary mt-1">by calculator</p>
-                </div>
-                <p className="text-xs text-text-tertiary mb-4">
-                  Simple formulas, limited accuracy, no real physics modeling
-                </p>
-                <div className="space-y-2 text-sm text-text-secondary">
-                  <p>• Very basic estimates</p>
-                  <p>• No validation data</p>
-                  <p>• Limited usefulness</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-12 bg-accent-primary/10 border-2 border-accent-primary p-6 text-center">
-              <h3 className="font-mono text-2xl font-bold mb-2">Is PISTON free?</h3>
-              <p className="text-text-secondary">{freeAnswer}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Feature Comparison Matrix */}
-        <section className="py-20">
-          <div className="container-custom">
-            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
-              FEATURE COMPARISON
-            </h2>
-
-            <div className="overflow-x-auto">
-              <table className="w-full border-2 border-dashed border-border text-sm">
-                <thead>
-                  <tr className="border-b-2 border-dashed border-border bg-background-secondary">
-                    <th className="text-left p-4 font-mono font-bold">Feature</th>
-                    <th className="text-center p-4 font-mono font-bold text-accent-primary border-l-2 border-dashed border-border">
-                      PISTON
+            <div className="overflow-x-auto border-2 border-dashed border-border">
+              <table className="w-full min-w-[60rem] text-sm text-left">
+                <caption className="sr-only">
+                  PISTON and other engine simulators: maker, price, platforms, what each models,
+                  published accuracy and what each is best for
+                </caption>
+                <thead className="bg-background-secondary font-mono text-text-primary">
+                  <tr>
+                    <th scope="col" className="p-3">
+                      Tool
                     </th>
-                    <th className="text-center p-4 font-mono font-bold border-l-2 border-dashed border-border">
-                      GT-POWER
-                    </th>
-                    <th className="text-center p-4 font-mono font-bold border-l-2 border-dashed border-border">
-                      Ricardo WAVE
-                    </th>
-                    <th className="text-center p-4 font-mono font-bold border-l-2 border-dashed border-border">
-                      Online Calc
-                    </th>
+                    {COLUMNS.map(([key, label]) => (
+                      <th key={key} scope="col" className="p-3">
+                        {label}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
-                <tbody>
-                  {/* Core Engine Simulation */}
-                  <tr className="border-b border-dashed border-border">
-                    <td className="p-4 font-bold" colSpan={5}>
-                      Core Engine Simulation
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Thermodynamic modeling</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Mechanical system modeling</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Wiebe combustion function</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Heat transfer modeling</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">SAE J1349 dyno correction</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                    </td>
-                  </tr>
-
-                  {/* Advanced Features */}
-                  <tr className="border-b border-dashed border-border">
-                    <td className="p-4 font-bold" colSpan={5}>
-                      Advanced Features
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Forced induction (turbo/super)</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">Partial (unvalidated)</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Variable valve timing</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">Partial (unvalidated)</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Knock prediction</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">Shipped (unvalidated)</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">3D CFD integration</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-
-                  {/* Usability */}
-                  <tr className="border-b border-dashed border-border">
-                    <td className="p-4 font-bold" colSpan={5}>
-                      Usability & Accessibility
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Graphical user interface</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">Alpha (unvalidated)</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Real parts database</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">
-                        {release.contents.parts} parts (alpha, being audited)
-                      </div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Generic</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Generic</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Platforms</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Windows (64-bit)
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Windows, Linux
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Windows, Linux
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Web-based
-                    </td>
-                  </tr>
-
-                  {/* Validation & Accuracy */}
-                  <tr className="border-b border-dashed border-border">
-                    <td className="p-4 font-bold" colSpan={5}>
-                      Validation & Accuracy
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Published accuracy figure</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      {accuracy.powerMape}% power, {accuracy.torqueMape}% torque
-                      <div className="text-xs text-text-tertiary">
-                        Average error across {accuracy.engines} engines. PISTON {release.version},
-                        peak values at wide-open throttle.{' '}
-                        <Link
-                          href="/docs/accuracy/"
-                          className="underline hover:text-accent-primary"
-                        >
-                          Every engine&apos;s result
-                        </Link>
-                      </div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Not published
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Not published
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      Not published
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Published validation data</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                      <div className="text-xs text-text-tertiary">
-                        {accuracy.engines}-engine table in the download
-                      </div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Extensive</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-green-500 w-5 h-5" />
-                      <div className="text-xs text-text-secondary">Extensive</div>
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-                  <tr className="border-b border-dashed border-border hover:bg-background-secondary">
-                    <td className="p-4">Transparent methodology</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaCheckCircle className="inline text-accent-primary w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaMinusCircle className="inline text-yellow-500 w-5 h-5" />
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border">
-                      <FaTimesCircle className="inline text-red-500 w-5 h-5" />
-                    </td>
-                  </tr>
-
-                  {/* Support */}
-                  <tr className="border-b border-dashed border-border">
-                    <td className="p-4 font-bold" colSpan={5}>
-                      Support
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-background-secondary">
-                    <td className="p-4">Technical support</td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-accent-primary">
-                      Email
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
-                      Premium
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-green-500">
-                      Premium
-                    </td>
-                    <td className="text-center p-4 border-l-2 border-dashed border-border text-text-secondary">
-                      None
-                    </td>
-                  </tr>
+                <tbody className="divide-y divide-border text-text-secondary align-top">
+                  {ROWS.map((row, i) => (
+                    <tr key={i} className={i === 0 ? 'bg-accent-primary/5' : undefined}>
+                      <th scope="row" className="p-3 font-mono font-bold text-text-primary">
+                        {row.tool}
+                      </th>
+                      {COLUMNS.map(([key]) => (
+                        <td key={key} className="p-3">
+                          {row[key]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-          </div>
-        </section>
-
-        {/* Use Case Fit */}
-        <section className="py-20 bg-background-secondary">
-          <div className="container-custom max-w-5xl">
-            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
-              WHICH TOOL IS RIGHT FOR YOU?
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* PISTON */}
-              <div className="border-2 border-dashed border-accent-primary bg-accent-primary/5 p-6">
-                <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
-                  <FaRocket className="text-accent-primary" />
-                  Choose PISTON if you are:
-                </h3>
-                <ul className="space-y-3 text-text-secondary">
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Independent engine builder</strong> comparing builds and trends before
-                      a real dyno session
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Tuner or performance shop</strong> optimizing customer builds
-                      cost-effectively
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Automotive enthusiast</strong> planning your own build with real
-                      physics
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Student or educator</strong> learning engine thermodynamics with
-                      practical tools
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* GT-POWER / Ricardo WAVE */}
-              <div className="border-2 border-dashed border-border p-6">
-                <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
-                  <FaChartLine className="text-text-secondary" />
-                  Choose GT-POWER or WAVE if you are:
-                </h3>
-                <ul className="space-y-3 text-text-secondary">
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>OEM manufacturer</strong> with large R&D budgets and compliance
-                      requirements
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Tier 1 supplier</strong> needing full CFD integration and advanced
-                      features
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Research institution</strong> requiring peer-reviewed validation and
-                      support contracts
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Large engineering firm</strong> with multi-seat licenses and IT
-                      infrastructure
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Professional race team</strong> (F1, NASCAR, etc.) where cost is no
-                      object
-                    </span>
-                  </li>
-                </ul>
-                <p className="mt-4 text-sm text-text-tertiary">
-                  You need one of these when intake or exhaust wave tuning, runner lengths,
-                  acoustics or emissions matter. PISTON does not simulate gas exchange (no valve
-                  flow, blowdown or ram effects), so it can&apos;t tune runners or headers.
-                </p>
-              </div>
-
-              {/* Online Calculators */}
-              <div className="border-2 border-dashed border-border p-6">
-                <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
-                  <FaDollarSign className="text-text-secondary" />
-                  Choose Online Calculators if:
-                </h3>
-                <ul className="space-y-3 text-text-secondary">
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Quick ballpark estimate</strong> is all you need
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Preliminary research</strong> before using proper simulation
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <FaCheckCircle className="w-4 h-4 text-text-secondary mt-1 flex-shrink-0" />
-                    <span>
-                      <strong>Educational purposes</strong> learning basic engine math
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Bottom Line */}
-        <section className="py-20">
-          <div className="container-custom max-w-4xl">
-            <div className="bg-accent-primary/10 border-2 border-accent-primary p-8">
-              <h2 className="font-mono text-3xl font-bold mb-6 text-center">THE BOTTOM LINE</h2>
-              <div className="space-y-4 text-text-secondary">
-                <p className="text-lg">{definition}</p>
-                <p>{accuracyParagraph}</p>
-                <p>
-                  <strong className="text-white">
-                    Use PISTON to compare builds and understand trends, not instead of a dyno.
-                  </strong>{' '}
-                  Confirm the numbers that matter on a real dynamometer.
-                </p>
-              </div>
-              <div className="mt-8 text-center">
-                <Link
-                  href="/download/"
-                  className="inline-block px-8 py-4 bg-accent-primary hover:bg-accent-secondary border-2 border-dashed border-accent-primary hover:border-accent-secondary font-mono font-bold uppercase transition-all duration-200 hover:scale-105"
-                >
-                  Download for Windows (free)
+            <div className="mt-6 space-y-3 text-text-secondary">
+              <p>
+                Engine Analyzer Pro from Performance Trends is not in the table: its website could
+                not be checked on {CHECKED}.
+              </p>
+              <p>
+                Lotus Engine Simulation is no longer sold: Lotus Engineering stopped selling and
+                supporting its engineering software products on 1 November 2023
+                <Cite ids={['lotus']} />.
+              </p>
+              <p>
+                <Link href="/vs/engine-simulator-angethegreat/" className={link}>
+                  PISTON vs Engine Simulator by AngeTheGreat
                 </Link>
+                : the two side by side, and how to try one engine in both.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="which-kind">
+            <h2 id="which-kind" className={h2}>
+              Which kind of engine software do you need?
+            </h2>
+            <div className="overflow-x-auto border-2 border-dashed border-border">
+              <table className="w-full text-sm text-left">
+                <caption className="sr-only">Engine software by the job it does</caption>
+                <thead className="bg-background-secondary font-mono text-text-primary">
+                  <tr>
+                    <th scope="col" className="p-3">
+                      The job
+                    </th>
+                    <th scope="col" className="p-3">
+                      Tools that do it
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border text-text-secondary align-top">
+                  {JOBS.map(([job, tools]) => (
+                    <tr key={job}>
+                      <th scope="row" className="p-3 font-medium text-text-primary">
+                        {job}
+                      </th>
+                      <td className="p-3">{tools}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-6 text-text-secondary">
+              PISTON fits one row: planning a build with numbers. It makes no sound, does not
+              simulate gas exchange or in-cylinder flow, and does not run in real time for ECU or
+              HIL work. PISTON is our product.
+            </p>
+          </section>
+
+          <section aria-labelledby="which-one">
+            <h2 id="which-one" className={h2}>
+              Which one should you use?
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-text-secondary">
+              <div className={card}>
+                <h3 className="font-display font-semibold text-xl text-text-primary mb-3">
+                  Use Engine Simulator if…
+                </h3>
+                <p>
+                  you want to hear an engine idle and rev and feel how it responds, in real time,
+                  and you don&apos;t need figures for engineering or tuning: its README says not to
+                  expect them
+                  <Cite ids={['esReadme']} />.
+                </p>
+              </div>
+              <div className={card}>
+                <h3 className="font-display font-semibold text-xl text-text-primary mb-3">
+                  Use DynoSim6 or Dynomation-6 if…
+                </h3>
+                <p>
+                  you want intake and exhaust pressure-wave modeling and large cam and engine
+                  libraries from a long-established vendor, at $149.95 or $599.95
+                  <Cite ids={['dynoSim6', 'dynomation6', 'msPrices']} />.
+                </p>
+              </div>
+              <div className={card}>
+                <h3 className="font-display font-semibold text-xl text-text-primary mb-3">
+                  Use GT-POWER or WAVE if…
+                </h3>
+                <p>
+                  you develop engines professionally and need 1-D gas dynamics, combustion and
+                  emissions, acoustics, or real-time engine models for controls work
+                  <Cite ids={['gtEngine', 'gtXrt', 'wave']} />.
+                </p>
+              </div>
+              <div className={`${card} border-accent-primary`}>
+                <h3 className="font-display font-semibold text-xl text-text-primary mb-3">
+                  Use PISTON if…
+                </h3>
+                <p>
+                  you want free, numbers-first comparisons of builds on Windows, with an error
+                  figure you can check: the accuracy table in the download covers {accuracy.engines}{' '}
+                  engines and lists every miss. You also accept an early alpha with no sound and no
+                  gas exchange simulation.
+                </p>
               </div>
             </div>
-            <p className="text-center text-sm text-text-tertiary mt-4">{platformLine}</p>
-          </div>
-        </section>
+          </section>
+
+          <section aria-labelledby="weaker">
+            <h2 id="weaker" className={h2}>
+              Where PISTON is weaker
+            </h2>
+            <ul className="space-y-3 text-text-secondary list-disc pl-6">
+              <li>
+                <strong className="text-text-primary">No wave dynamics.</strong> PISTON does not
+                simulate gas exchange (no valve flow, blowdown or ram effects), so it can&apos;t
+                tune runners or headers. DynoSim6 and Dynomation-6 model intake and exhaust pressure
+                waves
+                <Cite ids={['dynoSim6', 'dynomation6']} />, and GT-POWER and WAVE are 1-D
+                gas-dynamics codes
+                <Cite ids={['gtEngine', 'wave']} />.
+              </li>
+              <li>
+                <strong className="text-text-primary">Early alpha.</strong> The current release is{' '}
+                {release.version}, from {release.date}.
+              </li>
+              <li>
+                <strong className="text-text-primary">A smaller library.</strong>{' '}
+                {release.contents.engines} bundled engine configurations and a{' '}
+                {release.contents.parts}-part catalogue that is still being audited, where DynoSim6
+                ships nearly 1,000 short-block configurations
+                <Cite ids={['dynoSim6']} />.
+              </li>
+              <li>
+                <strong className="text-text-primary">Windows only.</strong> {platformLine}
+              </li>
+              <li>
+                <strong className="text-text-primary">No sound.</strong> PISTON shows figures and
+                curves; it makes no engine sound.
+              </li>
+              <li>
+                <strong className="text-text-primary">Peak figures only.</strong> Its published
+                error covers peak power and torque at wide-open throttle; curve shape and part
+                throttle are not validated.{' '}
+                <Link href="/faq/#accuracy" className={link}>
+                  How accurate is PISTON?
+                </Link>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="one-d" className="max-w-4xl">
+            <h2 id="one-d" className={h2}>
+              When you need a 1-D code instead
+            </h2>
+            <p className="text-text-secondary">
+              When intake or exhaust wave tuning, runner lengths, acoustics or emissions matter.
+              Gamma Technologies describes GT-POWER as the tool for optimizing valve and cam lift
+              profiles and timing, intake and exhaust manifold designs and turbocharger selection
+              <Cite ids={['gtEngine']} />; WAVE covers engine performance, combustion and emissions,
+              and acoustics
+              <Cite ids={['wave']} />. Neither lists a price. On an enthusiast budget, Dynomation-6
+              and DynoSim6 model intake and exhaust pressure waves too
+              <Cite ids={['dynomation6', 'dynoSim6']} />.
+            </p>
+          </section>
+
+          <section aria-labelledby="sources">
+            <h2 id="sources" className={h2}>
+              Sources
+            </h2>
+            <p className="text-text-secondary mb-4">
+              Last reviewed {CHECKED}. PISTON facts come from the {release.version} release.
+            </p>
+            <SourceList order={ORDER} />
+          </section>
+
+          <section className="text-center border-2 border-dashed border-accent-primary p-10 bg-background-secondary">
+            <h2 className="font-display font-bold text-3xl text-cyan mb-4">Try PISTON</h2>
+            <p className="text-text-secondary mb-8">
+              Use it to compare builds and understand trends, not instead of a dyno.
+            </p>
+            <Button href="/download/" size="lg">
+              Download for Windows (free)
+            </Button>
+            <p className="text-text-tertiary text-sm mt-4">{platformLine}</p>
+          </section>
+        </div>
       </main>
       <Footer />
     </>
