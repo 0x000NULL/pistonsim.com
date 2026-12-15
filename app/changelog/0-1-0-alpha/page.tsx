@@ -234,8 +234,9 @@ export default function ReleaseNotesPage(): React.ReactElement {
             <ul className={list}>
               <li>
                 The brake dyno works. Its speed controller pushed the wrong way, so it never loaded
-                the engine. The GUI's Run Simulation dialog offers it with all six correction
-                standards and limits the rpm range to the loaded engine's redline.
+                the engine. The GUI's Run Simulation dialog offers it with all five correction
+                standards (SAE J1349, DIN 70020, JIS B 8002, ECE R85, ISO 1585) or none (STD), and
+                limits the rpm range to the loaded engine's redline.
               </li>
               <li>
                 <code className={code}>piston report --correction</code> applies the chosen standard
