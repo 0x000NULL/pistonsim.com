@@ -6,6 +6,9 @@ import { PUBLISHER, definition, downloadUrl, release, sizeMB } from './release'
  * components/StructuredData.tsx. Every graph carries the site, its publisher, the maker and the
  * software, so it resolves on its own; the page node points at them by @id. Every value must
  * match what the site shows, and the release facts come from lib/release.ts.
+ *
+ * Render a page's graph from its route layout only if no page is nested under that route, since a
+ * layout also wraps the nested pages; otherwise render it from the page (as /docs/ does).
  */
 
 type Node = Record<string, unknown>

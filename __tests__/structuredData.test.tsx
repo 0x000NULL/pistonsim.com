@@ -15,12 +15,14 @@ const SITE = 'https://pistonsim.com'
 const ROOT = process.cwd()
 const paths = sitemap().map((entry) => entry.url.slice(SITE.length) || '/')
 
-/** A page as the static export renders it: the route layout, when there is one, around the page */
+/** A page as the static export renders it: inside every layout on its route, except the root one */
 async function renderPage(path: string): Promise<string> {
-  const dir = path.replace(/^\/|\/$/g, '')
-  const { default: Page } = await import(`@/app/${dir ? `${dir}/` : ''}page`)
+  const segments = path.split('/').filter(Boolean)
+  const { default: Page } = await import(`@/app/${segments.map((s) => `${s}/`).join('')}page`)
   let tree = <Page />
-  if (dir && existsSync(join(ROOT, 'app', dir, 'layout.tsx'))) {
+  for (let i = segments.length; i > 0; i--) {
+    const dir = segments.slice(0, i).join('/')
+    if (!existsSync(join(ROOT, 'app', dir, 'layout.tsx'))) continue
     const { default: Layout } = await import(`@/app/${dir}/layout`)
     tree = <Layout>{tree}</Layout>
   }

@@ -21,9 +21,10 @@ import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
+import StructuredData from '@/components/StructuredData'
 import { fadeInUp } from '@/lib/animations'
 import { release, accuracyParagraph, freeAnswer, platformLine } from '@/lib/release'
-import { breadcrumbs } from '@/lib/structuredData'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 interface DocSection {
   id: string
@@ -964,6 +965,8 @@ plt.show()`}
 
   return (
     <>
+      {/* Here, not in app/docs/layout.tsx: that layout also wraps the pages nested under /docs/ */}
+      <StructuredData data={pageGraph('/docs/')} />
       <Header />
       <main
         id="main-content"
