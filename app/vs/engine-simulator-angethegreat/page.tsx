@@ -153,7 +153,7 @@ export default function EngineSimulatorComparison(): React.ReactElement {
             </p>
             <p className="text-text-secondary text-lg">
               {definition} It makes no sound. In exchange, it publishes how far its peak figures are
-              from published ratings.
+              from reference figures.
             </p>
             <p className="text-text-tertiary text-sm">
               Last reviewed {CHECKED}. PISTON is our product; every fact about Engine Simulator
