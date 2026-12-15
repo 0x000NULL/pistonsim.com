@@ -4,18 +4,20 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
 import Breadcrumb from '@/components/Breadcrumb'
-import PageJsonLd from '@/components/PageJsonLd'
+import StructuredData from '@/components/StructuredData'
 import { TERMINAL_OUTPUT } from '@/components/terminalDemoOutput'
 import FACTS from '@/lib/accuracy.generated.json'
 import { exampleReport, readExampleReport } from '@/lib/exampleReport'
 import { definition, platformLine, release } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'Example PISTON HTML Report: Ford Coyote 5.0',
   `A real report written by PISTON ${release.version} for the bundled Ford Coyote 5.0: peak power and torque, the spec, the curve table and the exact command that made it.`
 )
 
+const PATH = '/docs/examples/ford-coyote-50/'
 const report = readExampleReport()
 const H1 = `Example report: ${report.engine}`
 
@@ -33,18 +35,12 @@ export default function ExampleReportPage(): React.ReactElement {
   const [header, ...rows] = report.curve
   return (
     <>
-      <PageJsonLd path="/docs/examples/ford-coyote-50/" name={H1} dateModified="2026-12-14" />
+      <StructuredData data={pageGraph(PATH, { name: H1, dateModified: '2026-12-14' })} />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         <div className="container-custom mx-auto max-w-5xl px-4 py-16 space-y-16">
           <section className="space-y-6">
-            <Breadcrumb
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Docs', href: '/docs/' },
-                { label: 'Example report' },
-              ]}
-            />
+            <Breadcrumb items={breadcrumbs(PATH)} />
             <h1 className="font-display font-bold text-4xl md:text-6xl text-cyan leading-[1.1] tracking-tight">
               {H1}
             </h1>

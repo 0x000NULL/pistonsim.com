@@ -36,6 +36,7 @@ const crumbLabels = {
   '/features/': 'Features',
   '/docs/': 'Docs',
   '/docs/accuracy/': 'Accuracy',
+  '/docs/examples/ford-coyote-50/': 'Example report',
   '/faq/': 'FAQ',
   '/about/': 'About',
   '/pricing/': 'Is it free?',
