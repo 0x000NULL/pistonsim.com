@@ -3,11 +3,11 @@ import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
-import PageJsonLd from '@/components/PageJsonLd'
 import { Cite as CiteIn, SourceList } from '@/components/Sources'
+import StructuredData from '@/components/StructuredData'
 import { CHECKED, CHECKED_MONTH, type SourceId } from '@/lib/comparisons'
 import { PUBLISHER, accuracy, definition, platformLine, release } from '@/lib/release'
-import { breadcrumbs } from '@/lib/structuredData'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 // Footnote order on this page
 const ORDER = [
@@ -350,10 +350,12 @@ const JOBS: [job: string, tools: React.ReactNode][] = [
 export default function ComparisonPage(): React.ReactElement {
   return (
     <>
-      <PageJsonLd
-        path="/vs/"
-        name={`PISTON vs other engine simulators (${CHECKED_MONTH})`}
-        dateModified={CHECKED}
+      {/* Here, not in app/vs/layout.tsx: that layout also wraps the pages nested under /vs/ */}
+      <StructuredData
+        data={pageGraph('/vs/', {
+          name: `PISTON vs other engine simulators (${CHECKED_MONTH})`,
+          dateModified: CHECKED,
+        })}
       />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">

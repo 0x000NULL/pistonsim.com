@@ -4,17 +4,19 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
 import Breadcrumb from '@/components/Breadcrumb'
-import PageJsonLd from '@/components/PageJsonLd'
 import { Cite as CiteIn, SourceList } from '@/components/Sources'
+import StructuredData from '@/components/StructuredData'
 import { CHECKED, type SourceId } from '@/lib/comparisons'
 import { accuracy, definition, platformLine, release } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'PISTON vs Engine Simulator (AngeTheGreat): Sound vs Numbers',
   'Engine Simulator by AngeTheGreat is built for engine sound; PISTON for power and torque figures with a published error. The two side by side, with sources.'
 )
 
+const PATH = '/vs/engine-simulator-angethegreat/'
 const H1 = 'PISTON vs Engine Simulator by AngeTheGreat'
 
 // Footnote order on this page
@@ -131,18 +133,12 @@ const ROWS: [label: string, engineSimulator: React.ReactNode, piston: React.Reac
 export default function EngineSimulatorComparison(): React.ReactElement {
   return (
     <>
-      <PageJsonLd path="/vs/engine-simulator-angethegreat/" name={H1} dateModified={CHECKED} />
+      <StructuredData data={pageGraph(PATH, { name: H1, dateModified: CHECKED })} />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         <div className="container-custom mx-auto max-w-5xl px-4 py-16 space-y-16">
           <section className="space-y-6">
-            <Breadcrumb
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Compare', href: '/vs/' },
-                { label: 'PISTON vs Engine Simulator' },
-              ]}
-            />
+            <Breadcrumb items={breadcrumbs(PATH)} />
             <h1 className="font-display font-bold text-4xl md:text-6xl text-cyan leading-[1.1] tracking-tight">
               {H1}
             </h1>

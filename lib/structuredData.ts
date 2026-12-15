@@ -40,6 +40,7 @@ const crumbLabels = {
   '/about/': 'About',
   '/pricing/': 'Is it free?',
   '/vs/': 'Compare',
+  '/vs/engine-simulator-angethegreat/': 'Engine Simulator',
   '/changelog/': 'Release notes',
   '/changelog/0-1-0-alpha/': '0.1.0-alpha',
   '/help/': 'Troubleshooting',
