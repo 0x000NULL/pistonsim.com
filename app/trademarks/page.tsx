@@ -55,9 +55,9 @@ export default function TrademarksPage(): React.ReactElement {
             tuning or engineering decisions.
           </p>
           <p>
-            How close PISTON&apos;s results come to published figures is in the{' '}
-            <Link href={`${ROUTES.FAQ}#accuracy`} className={linkClass}>
-              FAQ
+            How close PISTON&apos;s results come to published figures is on the{' '}
+            <Link href={ROUTES.ACCURACY} className={linkClass}>
+              accuracy page
             </Link>
             . What it does not simulate is listed on the{' '}
             <Link href={ROUTES.HELP} className={linkClass}>
