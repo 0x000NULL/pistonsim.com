@@ -21,16 +21,26 @@ const facts = {
   version,
   generated: one(/Generated \(UTC\):\s*(\S+)/, 'generation date'),
   engines: Number(one(/Engines:\s*(\d+)/, 'engine count')),
+  method: {
+    correction: one(/\*\*(SAE J\d+) corrected\*\*/, 'correction standard'),
+    correctionFactor: Number(one(/corrected\*\* \(factor ([\d.]+)\)/, 'correction factor')),
+    pressureKpa: Number(one(/Conditions:\s*([\d.]+) kPa/, 'ambient pressure')),
+    temperatureC: Number(one(/Conditions:[^\n]*?, ([\d.]+) C,/, 'ambient temperature')),
+    humidityPct: Number(one(/Conditions:[^\n]*?, ([\d.]+)% RH/, 'humidity')),
+    sweepFromRpm: Number(one(/Sweep:\s*(\d+) RPM to/, 'sweep start')),
+    sweepStepRpm: Number(one(/Sweep:[^\n]*?, (\d+) RPM steps/, 'sweep step')),
+  },
   fleet: [...md.matchAll(/^\|\s*(MAPE|RMSE) \(([^)]+)\)\s*\|\s*([\d.]+%)\s*\|\s*([\d.]+%|-)\s*\|$/gm)].map(
     (m) => ({ metric: m[1], population: m[2], power: pct(m[3]), torque: pct(m[4]) })
   ),
+  // A '*' after the swept-to RPM marks a peak that landed on the redline (the report's footnote)
   perEngine: [
     ...md.matchAll(
-      /^\| ([^|]+?) \| (NA|SC|turbo) \| (\w+) \| (\d+)\*? \| (\d+) \| (\d+) \| ([+-]?[\d.]+)% \| (\d+) \| (\d+) \| ([+-]?[\d.]+)% \|$/gm
+      /^\| ([^|]+?) \| (NA|SC|turbo) \| (\w+) \| (\d+)(\*?) \| (\d+) \| (\d+) \| ([+-]?[\d.]+)% \| (\d+) \| (\d+) \| ([+-]?[\d.]+)% \|$/gm
     ),
   ].map((m) => ({
-    engine: m[1], aspiration: m[2], reference: m[3], realHp: +m[5], simHp: +m[6], hpError: +m[7],
-    realTq: +m[8], simTq: +m[9], tqError: +m[10],
+    engine: m[1], aspiration: m[2], reference: m[3], realHp: +m[6], simHp: +m[7], hpError: +m[8],
+    realTq: +m[9], simTq: +m[10], tqError: +m[11], peakAtRedline: m[5] === '*',
   })),
 }
 // A report this script cannot read must fail loudly, not publish an empty table.

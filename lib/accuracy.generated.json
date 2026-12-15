@@ -2,6 +2,15 @@
   "version": "0.1.0-alpha",
   "generated": "2026-09-23",
   "engines": 22,
+  "method": {
+    "correction": "SAE J1349",
+    "correctionFactor": 0.9735,
+    "pressureKpa": 101.3,
+    "temperatureC": 25,
+    "humidityPct": 0,
+    "sweepFromRpm": 1500,
+    "sweepStepRpm": 100
+  },
   "fleet": [
     {
       "metric": "MAPE",
@@ -50,7 +59,8 @@
       "hpError": -13.2,
       "realTq": 425,
       "simTq": 432,
-      "tqError": 1.7
+      "tqError": 1.7,
+      "peakAtRedline": false
     },
     {
       "engine": "Ford Coyote 5.0L V8",
@@ -61,7 +71,8 @@
       "hpError": -1.9,
       "realTq": 420,
       "simTq": 379,
-      "tqError": -9.7
+      "tqError": -9.7,
+      "peakAtRedline": false
     },
     {
       "engine": "GM LS1 5.7L V8",
@@ -72,7 +83,8 @@
       "hpError": -9.7,
       "realTq": 345,
       "simTq": 382,
-      "tqError": 10.6
+      "tqError": 10.6,
+      "peakAtRedline": false
     },
     {
       "engine": "Chevy LT4 6.2L SC V8",
@@ -83,7 +95,8 @@
       "hpError": 0.8,
       "realTq": 650,
       "simTq": 693,
-      "tqError": 6.6
+      "tqError": 6.6,
+      "peakAtRedline": false
     },
     {
       "engine": "Mopar 5.7L Hemi Eagle",
@@ -94,7 +107,8 @@
       "hpError": -9.2,
       "realTq": 375,
       "simTq": 366,
-      "tqError": -2.3
+      "tqError": -2.3,
+      "peakAtRedline": false
     },
     {
       "engine": "Toyota 1UZ-FE VVT-i 4.0L V8",
@@ -105,7 +119,8 @@
       "hpError": 1.9,
       "realTq": 310,
       "simTq": 294,
-      "tqError": -5.3
+      "tqError": -5.3,
+      "peakAtRedline": true
     },
     {
       "engine": "Ford Flathead V8 239",
@@ -116,7 +131,8 @@
       "hpError": -16.2,
       "realTq": 180,
       "simTq": 155,
-      "tqError": -13.8
+      "tqError": -13.8,
+      "peakAtRedline": false
     },
     {
       "engine": "BMW S54 3.2L I6",
@@ -127,7 +143,8 @@
       "hpError": 22.3,
       "realTq": 262,
       "simTq": 298,
-      "tqError": 13.8
+      "tqError": 13.8,
+      "peakAtRedline": false
     },
     {
       "engine": "Toyota 2JZ-GE 3.0L I6",
@@ -138,7 +155,8 @@
       "hpError": 8.2,
       "realTq": 210,
       "simTq": 217,
-      "tqError": 3.4
+      "tqError": 3.4,
+      "peakAtRedline": false
     },
     {
       "engine": "Toyota 2JZ-GTE 3.0L I6",
@@ -149,7 +167,8 @@
       "hpError": 5,
       "realTq": 315,
       "simTq": 340,
-      "tqError": 7.9
+      "tqError": 7.9,
+      "peakAtRedline": false
     },
     {
       "engine": "Nissan RB26DETT 2.6L I6",
@@ -160,7 +179,8 @@
       "hpError": 8.8,
       "realTq": 289,
       "simTq": 288,
-      "tqError": -0.3
+      "tqError": -0.3,
+      "peakAtRedline": true
     },
     {
       "engine": "Nissan RB26 NA 2.6L I6",
@@ -171,7 +191,8 @@
       "hpError": 8.6,
       "realTq": 180,
       "simTq": 176,
-      "tqError": -2.2
+      "tqError": -2.2,
+      "peakAtRedline": false
     },
     {
       "engine": "Nissan L28E 2.8L I6",
@@ -182,7 +203,8 @@
       "hpError": -2,
       "realTq": 152,
       "simTq": 177,
-      "tqError": 16.5
+      "tqError": 16.5,
+      "peakAtRedline": false
     },
     {
       "engine": "Honda K24A2 2.4L I4",
@@ -193,7 +215,8 @@
       "hpError": 4.6,
       "realTq": 171,
       "simTq": 176,
-      "tqError": 3.2
+      "tqError": 3.2,
+      "peakAtRedline": false
     },
     {
       "engine": "Honda K20A Type R 2.0L I4",
@@ -204,7 +227,8 @@
       "hpError": 8.3,
       "realTq": 152,
       "simTq": 155,
-      "tqError": 2.1
+      "tqError": 2.1,
+      "peakAtRedline": true
     },
     {
       "engine": "Honda F20C 2.0L VTEC",
@@ -215,7 +239,8 @@
       "hpError": 31.1,
       "realTq": 153,
       "simTq": 188,
-      "tqError": 22.6
+      "tqError": 22.6,
+      "peakAtRedline": true
     },
     {
       "engine": "Honda B18C 1.8L VTEC",
@@ -226,7 +251,8 @@
       "hpError": 35.5,
       "realTq": 130,
       "simTq": 166,
-      "tqError": 27.9
+      "tqError": 27.9,
+      "peakAtRedline": true
     },
     {
       "engine": "Honda D16Y8 1.6L I4",
@@ -237,7 +263,8 @@
       "hpError": -1.7,
       "realTq": 107,
       "simTq": 115,
-      "tqError": 7.5
+      "tqError": 7.5,
+      "peakAtRedline": false
     },
     {
       "engine": "Honda J35A3 3.5L V6",
@@ -248,7 +275,8 @@
       "hpError": -4.6,
       "realTq": 212,
       "simTq": 235,
-      "tqError": 11.1
+      "tqError": 11.1,
+      "peakAtRedline": false
     },
     {
       "engine": "Toyota 4A-GE 1.6L I4",
@@ -259,7 +287,8 @@
       "hpError": 4.2,
       "realTq": 115,
       "simTq": 120,
-      "tqError": 4.3
+      "tqError": 4.3,
+      "peakAtRedline": true
     },
     {
       "engine": "Nissan KA24DE 2.4L I4",
@@ -270,7 +299,8 @@
       "hpError": 9.7,
       "realTq": 160,
       "simTq": 170,
-      "tqError": 6.2
+      "tqError": 6.2,
+      "peakAtRedline": false
     },
     {
       "engine": "Mazda BP 1.8L I4",
@@ -281,7 +311,8 @@
       "hpError": 7.6,
       "realTq": 114,
       "simTq": 129,
-      "tqError": 13.3
+      "tqError": 13.3,
+      "peakAtRedline": false
     }
   ]
 }
