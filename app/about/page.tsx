@@ -70,7 +70,7 @@ export default function About(): React.ReactElement {
                     {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}%
                     average peak-torque error across {accuracy.engines} engines, at wide-open
                     throttle only.{' '}
-                    <Link href="/faq/#accuracy" className={linkClass}>
+                    <Link href="/docs/accuracy/" className={linkClass}>
                       How accurate is PISTON?
                     </Link>
                   </dd>
@@ -154,7 +154,7 @@ export default function About(): React.ReactElement {
               <Button href="/docs/" variant="secondary">
                 Read the docs
               </Button>
-              <Button href="/faq/#accuracy" variant="secondary">
+              <Button href="/docs/accuracy/" variant="secondary">
                 How accurate is it?
               </Button>
               <Button href="/contact/" variant="secondary">
