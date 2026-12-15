@@ -37,6 +37,24 @@ const crumbLabels = {
   '/docs/': 'Docs',
   '/docs/accuracy/': 'Accuracy',
   '/docs/examples/ford-coyote-50/': 'Example report',
+  '/docs/quick-start/': 'Quick start',
+  '/docs/engine-configuration/': 'Engine configuration',
+  '/docs/dyno-simulation/': 'Dyno simulation',
+  '/docs/interpreting-results/': 'Interpreting results',
+  '/docs/parts/': 'Parts',
+  '/docs/workflow/': 'Workflow',
+  '/docs/cli/': 'Command line',
+  '/docs/troubleshooting/': 'Troubleshooting',
+  '/docs/limitations/': 'Limitations',
+  '/docs/physics/': 'Physics',
+  '/docs/physics/thermodynamics/': 'Thermodynamics',
+  '/docs/physics/otto-cycle-assumptions/': 'Otto cycle baseline',
+  '/docs/physics/volumetric-efficiency/': 'Volumetric efficiency',
+  '/docs/physics/crank-slider-kinematics/': 'Crank-slider kinematics',
+  '/docs/physics/force-analysis/': 'Force analysis',
+  '/docs/physics/mechanical/': 'Mechanical models',
+  '/docs/physics/chen-flynn-friction-model/': 'Chen-Flynn friction',
+  '/docs/physics/references/': 'References',
   '/faq/': 'FAQ',
   '/about/': 'About',
   '/pricing/': 'Is it free?',
@@ -44,7 +62,6 @@ const crumbLabels = {
   '/vs/engine-simulator-angethegreat/': 'Engine Simulator',
   '/changelog/': 'Release notes',
   '/changelog/0-1-0-alpha/': '0.1.0-alpha',
-  '/help/': 'Troubleshooting',
   '/contact/': 'Contact',
   '/terms/': 'Terms of Service',
   '/privacy/': 'Privacy Policy',
@@ -220,6 +237,31 @@ export function getAccuracyDatasetSchema(): Node {
       '@type': 'DataDownload',
       encodingFormat: 'text/csv',
       contentUrl: `${SITE}${accuracyCsvUrl}`,
+    },
+  }
+}
+
+/**
+ * The page node fields of a docs page: its main entity is a TechArticle about the software, for
+ * the release whose shipped docs it renders.
+ */
+export function techArticle(
+  path: InnerPath,
+  article: { headline: string; description: string; level: string; dateModified: string }
+): Node {
+  return {
+    mainEntity: {
+      '@type': 'TechArticle',
+      '@id': `${SITE}${path}#article`,
+      headline: article.headline,
+      description: article.description,
+      proficiencyLevel: article.level,
+      dependencies: `PISTON ${release.version} on 64-bit Windows`,
+      dateModified: article.dateModified,
+      inLanguage: 'en',
+      about: ref(SOFTWARE),
+      author: ref(ORGANIZATION),
+      publisher: ref(ORGANIZATION),
     },
   }
 }

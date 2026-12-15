@@ -3,6 +3,9 @@
 # The case-studies page was removed; its old URL leads to the published accuracy results
 /case-studies /docs/accuracy/ 301
 /case-studies/ /docs/accuracy/ 301
+# The help centre was merged into the docs' troubleshooting page
+/help /docs/troubleshooting/ 301
+/help/ /docs/troubleshooting/ 301
 
 # Stable links to the current release's files. 302, not 301, so "latest" can move at the next
 # release. Change these lines with lib/release.ts (__tests__/redirects.test.ts checks them) and

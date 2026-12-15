@@ -32,6 +32,7 @@ Pages read product facts from one place each, so a release changes them in one c
 
 - `lib/release.ts`: the current release (version, date, files, sizes, SHA-256), what it bundles, its accuracy figures, the publisher, and the fixed texts the pages share (the definition, the free answer, the accuracy paragraph, the platform line).
 - `content/legal/EULA-<version>.md`: the end-user licence from the release package, byte for byte. /license/ renders it.
+- `content/docs/<version>/`: the user guide and physics reference from the release package, and the output of `bin\piston.exe --help-all` and `parts --help-all`. `lib/docs.ts` lists the /docs/ pages built from them; the Markdown is rendered at build time (`lib/markdown.ts`). Where the site's copy differs from the package, the pull request that changed it lists each edit.
 - `lib/faq.ts`: the FAQ answers, used by /faq/ and its FAQPage markup.
 - `lib/accuracy.generated.json`: the accuracy report shipped in the release, parsed by `scripts/release-facts.mjs`. /docs/accuracy/ renders it, and `node scripts/accuracy-csv.mjs` writes its CSV to `public/data/`.
 - `lib/engines.generated.json`: for each engine in that report, its configuration file, geometry, cam timing and reference source, written by `node scripts/engine-facts.mjs <unzipped release folder>` from `data/validation/fleet_reference.csv` and `data/engines/` in the release.

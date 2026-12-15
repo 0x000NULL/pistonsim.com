@@ -11,6 +11,8 @@ const customJestConfig = {
   testEnvironment: 'jest-environment-jsdom',
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
+    // marked ships ESM as its main entry; Jest's CommonJS runtime loads its UMD build instead
+    '^marked$': '<rootDir>/node_modules/marked/lib/marked.umd.js',
   },
   collectCoverageFrom: [
     'app/**/*.{js,jsx,ts,tsx}',
