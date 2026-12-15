@@ -86,7 +86,7 @@ const ROWS: [label: string, engineSimulator: React.ReactNode, piston: React.Reac
     <>
       {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}% peak-torque error
       across {accuracy.engines} engines.{' '}
-      <Link href="/faq/#accuracy" className={link}>
+      <Link href="/docs/accuracy/" className={link}>
         How it is measured
       </Link>
     </>,

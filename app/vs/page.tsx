@@ -71,7 +71,7 @@ const ROWS: Row[] = [
       <>
         {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}% peak-torque error
         across {accuracy.engines} engines.{' '}
-        <Link href="/faq/#accuracy" className={link}>
+        <Link href="/docs/accuracy/" className={link}>
           How it is measured
         </Link>
       </>
@@ -598,7 +598,7 @@ export default function ComparisonPage(): React.ReactElement {
                 <strong className="text-text-primary">Peak figures only.</strong> Its published
                 error covers peak power and torque at wide-open throttle; curve shape and part
                 throttle are not validated.{' '}
-                <Link href="/faq/#accuracy" className={link}>
+                <Link href="/docs/accuracy/" className={link}>
                   How accurate is PISTON?
                 </Link>
               </li>
