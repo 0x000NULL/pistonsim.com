@@ -64,3 +64,8 @@
 # to index. Pages redirects coyote.html to .../coyote, so the rule covers both paths.
 /docs/examples/ford-coyote-50/coyote*
   X-Robots-Tag: noindex
+
+# llms.txt (app/llms.txt/route.ts) is for agents that fetch it; the pages carry the same text, so
+# keep it out of search results
+/llms.txt
+  X-Robots-Tag: noindex
