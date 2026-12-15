@@ -19,6 +19,9 @@ export default function PhysicsPage(): React.ReactElement {
           documents shipped in <code className="text-accent-tertiary">docs\physics</code> in the
           download.
         </p>
+        <h2 className="font-mono text-2xl md:text-3xl font-bold text-text-primary pt-4">
+          Physics topics
+        </h2>
         <ul className="space-y-4">
           {topics.map((p) => (
             <li key={p.path}>
