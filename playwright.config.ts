@@ -10,6 +10,10 @@ export default defineConfig({
   // Maximum time one test can run for
   timeout: 30 * 1000,
 
+  // The dev server compiles each page on its first request; during the full parallel run a
+  // navigation can take longer than the 5-second default
+  expect: { timeout: 10 * 1000 },
+
   // Test execution configuration
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

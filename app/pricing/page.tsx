@@ -37,6 +37,11 @@ export default function PricingPage(): React.ReactElement {
               Release notes
             </Link>
           </p>
+          <p className="text-lg mb-16">
+            <Link href="/shops/" className="text-accent-primary hover:underline">
+              Run a shop with an engine dyno? Help validate PISTON
+            </Link>
+          </p>
 
           <Button href="/download/" size="lg">
             Download for Windows (free)

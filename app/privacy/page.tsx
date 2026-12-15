@@ -1,10 +1,11 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
 import LegalLayout from '@/components/LegalLayout'
 
 export const metadata: Metadata = pageMetadata(
   'Privacy Policy',
-  'What pistonsim.com collects (newsletter email via Resend, Cloudflare Web Analytics), why, how long it is kept, and how to exercise your privacy rights.'
+  'What pistonsim.com collects (newsletter email and shop applications via Resend, Cloudflare Web Analytics), why, how long it is kept, and your rights.'
 )
 
 export default function PrivacyPage(): React.ReactElement {
@@ -52,8 +53,50 @@ export default function PrivacyPage(): React.ReactElement {
             any time.
           </p>
 
+          <h3
+            id="shop-applications"
+            className="font-display font-semibold text-xl text-text-primary mb-3 mt-6"
+          >
+            1.2 Validation Partner Applications
+          </h3>
+          <p className="mb-4">
+            If you apply on our{' '}
+            <Link
+              href="/shops/"
+              className="text-accent-primary hover:text-accent-tertiary underline"
+            >
+              shops page
+            </Link>{' '}
+            to be a validation partner, the form sends us:
+          </p>
+          <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
+            <li>
+              <strong>Your name and your shop&apos;s name:</strong> so we know who is applying
+            </li>
+            <li>
+              <strong>Your email address:</strong> so we can reply to you
+            </li>
+            <li>
+              <strong>Your dyno type</strong> (engine, chassis or none){' '}
+              <strong>and the build you describe:</strong> so we can tell whether the build suits a
+              validation run
+            </li>
+            <li>
+              <strong>Your agreement to publication:</strong> a record that you agreed a validation
+              result is published in full, because every validation result is
+            </li>
+          </ul>
+          <p className="mb-4">
+            The answers are emailed through Resend to support@pistonsim.com. We use them only to run
+            the validation program and the shop pilot waiting list. They are not added to the
+            newsletter, and nothing from an application is published. We keep an application until
+            you ask us to delete it, or until the validation program and its waiting list end,
+            whichever comes first. Resend keeps its own record of the email under its privacy policy
+            (Section 5.2).
+          </p>
+
           <h3 className="font-display font-semibold text-xl text-text-primary mb-3 mt-6">
-            1.2 Technical Information Collected Automatically
+            1.3 Technical Information Collected Automatically
           </h3>
           <p className="mb-4">
             When you visit our Website, we automatically collect certain technical information
@@ -80,7 +123,7 @@ export default function PrivacyPage(): React.ReactElement {
           </ul>
 
           <h3 className="font-display font-semibold text-xl text-text-primary mb-3 mt-6">
-            1.3 Information We Do Not Collect
+            1.4 Information We Do Not Collect
           </h3>
           <p className="mb-4">
             <strong className="text-text-primary">PISTON Software is designed for privacy:</strong>
@@ -88,12 +131,13 @@ export default function PrivacyPage(): React.ReactElement {
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>
               <strong>No Tracking of Engine Configurations:</strong> All engine designs and
-              simulation data remain on your local computer. We do not collect, transmit, or store
-              your engine configurations.
+              simulation data remain on your local computer. The Software does not collect or
+              transmit your engine configurations, and we store one only if you send it to us.
             </li>
             <li>
-              <strong>No Account Information:</strong> PISTON has no accounts. We do not collect
-              names, phone numbers, addresses, or other personal identifiers.
+              <strong>No Account Information:</strong> PISTON has no accounts. Apart from the
+              application in Section 1.2, we do not collect names, phone numbers, addresses, or
+              other personal identifiers.
             </li>
             <li>
               <strong>No Behavioral Tracking:</strong> We do not track your behavior across other
@@ -127,7 +171,9 @@ export default function PrivacyPage(): React.ReactElement {
           </h3>
           <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
             <li>Provide and maintain the Website</li>
-            <li>Implement rate limiting to prevent abuse of our newsletter signup</li>
+            <li>
+              Implement rate limiting to prevent abuse of our newsletter signup and application form
+            </li>
             <li>Detect and prevent security threats or fraudulent activity</li>
             <li>Ensure the Website functions properly on different browsers and devices</li>
           </ul>
@@ -265,7 +311,8 @@ export default function PrivacyPage(): React.ReactElement {
             <li>
               <strong>Data Shared:</strong> The email address you submit and the date it was added
               to the mailing list. When a newsletter is sent, Resend also records whether each email
-              was delivered, bounced or marked as spam, and any unsubscribe.
+              was delivered, bounced or marked as spam, and any unsubscribe. If you apply to be a
+              validation partner, Resend delivers your application to our support inbox as an email.
             </li>
             <li>
               <strong>Privacy Policy:</strong>{' '}
@@ -300,8 +347,9 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Website Data:</strong> Email addresses for
-            newsletter subscriptions are stored securely by Resend in their data centers. Technical
-            data (IP addresses, analytics) is processed by Cloudflare.
+            newsletter subscriptions are stored securely by Resend in their data centers. Validation
+            partner applications are kept in our support mailbox. Technical data (IP addresses,
+            analytics) is processed by Cloudflare.
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Security Measures:</strong> We implement
@@ -327,6 +375,11 @@ export default function PrivacyPage(): React.ReactElement {
             <strong className="text-text-primary">Email Addresses:</strong> We retain newsletter
             subscriber email addresses until you unsubscribe or request deletion. After
             unsubscribing, your email is removed from our active list within 48 hours.
+          </p>
+          <p className="mb-4">
+            <strong className="text-text-primary">Validation Partner Applications:</strong> Kept
+            until you ask us to delete them, or until the validation program and its waiting list
+            end, whichever comes first (Section 1.2).
           </p>
           <p className="mb-4">
             <strong className="text-text-primary">Technical Data:</strong> Log data and analytics
@@ -503,8 +556,9 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>
-              We only collect your email if you choose to subscribe to our newsletter. You can
-              unsubscribe anytime.
+              We only collect your email if you choose to subscribe to our newsletter (you can
+              unsubscribe anytime), and your answers if you apply on the shops page to be a
+              validation partner.
             </li>
             <li>
               Your engine designs and simulation data stay on your computer. We never see them.

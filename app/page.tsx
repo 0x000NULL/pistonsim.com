@@ -243,6 +243,11 @@ export default function Home(): React.ReactElement {
                   Every engine&apos;s result, the misses and the method
                 </Link>
               </p>
+              <p className="text-center mt-4">
+                <Link href="/shops/" className="text-accent-primary hover:underline">
+                  Run a shop with an engine dyno? Help validate PISTON
+                </Link>
+              </p>
             </div>
 
             <SectionDivider />
