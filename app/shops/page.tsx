@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ShopApplicationForm from '@/components/ShopApplicationForm'
+import StructuredData from '@/components/StructuredData'
 import { pageMetadata } from '@/lib/seo'
-import { PUBLISHER, definition } from '@/lib/release'
+import { definition } from '@/lib/release'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 import accuracyReport from '@/lib/accuracy.generated.json'
 
 const title = 'Virtual Dyno for Engine Shops: Validate PISTON on Your Dyno'
@@ -21,15 +24,6 @@ const signed = (v: number): string => `${v > 0 ? '+' : ''}${v}%`
 const range = (errors: number[]): string =>
   `${signed(Math.min(...errors))} to ${signed(Math.max(...errors))}`
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description,
-  url: 'https://pistonsim.com/shops/',
-  publisher: { '@type': 'Organization', name: PUBLISHER },
-}
-
 const h2 = 'font-mono text-2xl md:text-3xl font-bold mb-4 mt-16'
 const p = 'text-lg text-text-secondary leading-relaxed mb-6'
 const list = 'list-disc pl-6 space-y-3 text-lg text-text-secondary leading-relaxed mb-6'
@@ -38,10 +32,7 @@ const link = 'text-accent-primary hover:underline'
 export default function ShopsPage(): React.ReactElement {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <StructuredData data={pageGraph('/shops/', { name: title, description })} />
       <Header />
       <main
         id="main-content"
@@ -49,6 +40,7 @@ export default function ShopsPage(): React.ReactElement {
         className="focus:outline-none min-h-screen bg-black text-white"
       >
         <section className="container-custom py-20 md:py-32 max-w-3xl">
+          <Breadcrumb items={breadcrumbs('/shops/')} className="mb-8" />
           <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-10 uppercase">
             Help validate PISTON on your dyno
           </h1>
