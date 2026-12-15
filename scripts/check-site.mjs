@@ -203,8 +203,13 @@ for (const f of pages) {
   }
   const desc = meta(html, 'description')
   if (desc.length !== 1 || !desc[0].trim()) add('DESCRIPTION', w, 'missing or repeated meta description')
-  else if (descs.has(desc[0])) add('DESCRIPTION', w, `duplicate of ${descs.get(desc[0])}`)
-  else descs.set(desc[0], w)
+  else {
+    // search results cut a description at about 155 characters
+    const n = decode(desc[0]).length
+    if (n > 155) add('DESCRIPTION', w, `${n} characters, over 155`)
+    if (descs.has(desc[0])) add('DESCRIPTION', w, `duplicate of ${descs.get(desc[0])}`)
+    else descs.set(desc[0], w)
+  }
 
   const og = meta(html, 'og:image')
   if (og.length !== 1 || !og[0].startsWith(SITE + '/')) add('OG_IMAGE', w, `og:image ${JSON.stringify(og)}`)
@@ -227,6 +232,13 @@ for (const f of pages) {
     else if (!m[1] && !m[4] && !VOID.test(m[2])) open.push({ name: m[2].toLowerCase(), attrs: m[3] })
   }
   if (open.some((t) => /opacity:\s*0(?![.\d])/.test(t.attrs))) add('H1_HIDDEN', w, 'the <h1> ships inside an opacity:0 wrapper')
+  // The outline, footer included, never skips a level going down (h1 then h3)
+  let prevLevel = 0
+  for (const m of body.matchAll(/<h([1-6])[\s>]/g)) {
+    const level = Number(m[1])
+    if (level > prevLevel + 1) add('HEADING_ORDER', w, `${prevLevel ? `an h${prevLevel}` : 'the page start'} is followed by an h${level}`)
+    prevLevel = level
+  }
 
   // JSON-LD must be in the served HTML as one block holding one @graph, parse, and carry no answer
   // the page does not show
@@ -253,16 +265,28 @@ for (const f of pages) {
     const label = visibleText(main.slice(main.indexOf(tag)).split(/<\/button>/)[0] + '>').trim().slice(0, 60)
     if (!id || !html.includes(`id="${id}"`)) add('HIDDEN_CONTENT', w, `"${label}" opens a panel that is not in the HTML`)
   }
-  // Internal links must hit a built file directly: no 308 to the slash form, no 404
-  for (const href of new Set(all(html, /\bhref="([^"]+)"/g))) {
+}
+
+// Internal links, from every HTML file in out/, must be served directly: no 404 and none of Pages'
+// redirects (x.html and x/index.html to x and x/, the slash added or dropped to match the built
+// file, and every source in _redirects)
+const redirectSources = read('_redirects').split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)[0]).filter(Boolean)
+  .map((src) => new RegExp('^' + src.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/:\w+/g, '[^/]+') + '$'))
+const built = (p) => existsSync(join(OUT, p))
+for (const f of outFiles.filter((f) => f.endsWith('.html'))) {
+  for (const href of new Set(all(read(f), /\bhref="([^"]+)"/g))) {
     if (!href.startsWith('/') && !href.startsWith(SITE + '/')) continue
     if (href.startsWith('//')) continue
     const path = decodeURI(href.replace(SITE, '').split(/[?#]/)[0])
     if (path.startsWith('/_next/')) continue
-    const isFile = /\.[a-z0-9]+$/i.test(path)
-    if (!isFile && !path.endsWith('/')) add('LINK', w, `${href} 308-redirects to ${path}/`)
-    const target = isFile ? path : path.replace(/\/?$/, '/') + 'index.html'
-    if (!existsSync(join(OUT, target))) add('LINK', w, `${href} has no built file (404)`)
+    const w = `out/${f}`
+    if (redirectSources.some((re) => re.test(path))) add('LINK', w, `${href} is redirected by _redirects`)
+    else if (path.endsWith('.html')) add('LINK', w, `${href} 308-redirects to ${path.replace(/(index)?\.html$/, '')}`)
+    else if (/\.[a-z0-9]+$/i.test(path)) { if (!built(path)) add('LINK', w, `${href} has no built file (404)`) }
+    else if (path.endsWith('/') ? built(path + 'index.html') : built(path + '.html')) continue
+    else if (path.endsWith('/') ? built(path.slice(0, -1) + '.html') : built(path + '/index.html'))
+      add('LINK', w, `${href} 308-redirects to ${path.endsWith('/') ? path.slice(0, -1) : path + '/'}`)
+    else add('LINK', w, `${href} has no built file (404)`)
   }
 }
 
