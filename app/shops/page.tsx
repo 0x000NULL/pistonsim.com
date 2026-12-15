@@ -95,7 +95,7 @@ export default function ShopsPage(): React.ReactElement {
             real dynos are what the table needs most.
           </p>
           <p className={p}>
-            <Link href="/faq/#accuracy" className={link}>
+            <Link href="/docs/accuracy/" className={link}>
               How accurate is PISTON?
             </Link>
           </p>
