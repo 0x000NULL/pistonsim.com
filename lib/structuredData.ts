@@ -112,6 +112,12 @@ const software: Node = {
   creator: ref(MAKER),
 }
 
+/** The page node fields of /about/: it names who builds and who publishes PISTON */
+export const aboutPage: Node = {
+  '@type': 'AboutPage',
+  mentions: [ref(MAKER), ref(ORGANIZATION)],
+}
+
 /** The FAQPage fields of /faq/, built from the same array the page renders */
 export function faqPage(faqs: FAQItem[]): Node {
   return {
@@ -138,8 +144,7 @@ function breadcrumbList(path: InnerPath): Node {
 }
 
 /**
- * The graph of one page. `page` adds to or overrides the page node, e.g. its @type
- * (AboutPage, or FAQPage through faqPage()).
+ * The graph of one page. `page` adds to or overrides the page node: aboutPage, or faqPage().
  */
 export function pageGraph(path: PagePath, page: Node = {}): Node {
   const url = `${SITE}${path}`
