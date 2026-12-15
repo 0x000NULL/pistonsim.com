@@ -33,3 +33,6 @@ Thumbs.db
 
 # Licence texts copied byte for byte from the release package
 content/legal
+
+# Docs copied from the release package; edited only where the pull request that changed them lists
+content/docs

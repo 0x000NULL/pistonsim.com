@@ -1,0 +1,171 @@
+PISTON - Physics Integrated Simulation for Tuning and Optimizing 
+Naturally-aspirated/boosted 
+
+
+piston [OPTIONS] [SUBCOMMAND]
+
+
+OPTIONS:
+  -h,     --help              Print this help message and exit 
+  -v,     --version           Display program version information and exit 
+          --help-all          Display help for all subcommands 
+
+SUBCOMMANDS:
+run
+  Run complete simulation workflow (config → simulate → export) 
+  
+  
+OPTIONS:
+  -c,     --config TEXT:FILE REQUIRED 
+                              Engine configuration file (JSON) 
+  -o,     --output TEXT REQUIRED 
+                              Output file path 
+  -f,     --format TEXT:{csv,json,both} 
+                              Output format (csv|json|both) 
+  -g,     --graph             Display ASCII power curve 
+          --rpm-start INT:INT in [500 - 15000] 
+                              Starting RPM 
+          --rpm-end INT:INT in [1000 - 15000] 
+                              Ending RPM (default: the engine's redline_rpm) 
+          --drum-mass FLOAT:FLOAT in [1 - 2000] 
+                              Inertia-dyno drum mass [kg] (default 150) 
+          --drum-radius FLOAT:FLOAT in [0.05 - 2] 
+                              Inertia-dyno drum radius [m] (default 0.3) 
+
+simulate
+  Run dyno simulation (no export) 
+  
+  
+OPTIONS:
+  -c,     --config TEXT:FILE REQUIRED 
+                              Engine configuration file (JSON) 
+  -o,     --output TEXT       Write the swept RPM/torque/power curve to a CSV file 
+          --rpm-start INT:INT in [500 - 15000] 
+                              Starting RPM 
+          --rpm-end INT:INT in [1000 - 15000] 
+                              Ending RPM (default: the engine's redline_rpm) 
+  -m,     --mode TEXT:{time,static} 
+                              static: steady-state torque per RPM (default); time: an 
+                              inertia-dyno pull sampled at the same RPMs 
+  -g,     --graph, --no-graph{false} 
+                              Display ASCII power curve 
+          --altitude FLOAT    Altitude in meters (derives pressure) 
+          --ambient-pressure FLOAT 
+                              Ambient pressure in Pa 
+          --ambient-temp FLOAT 
+                              Ambient temperature in K 
+          --humidity FLOAT    Relative humidity (0-1) 
+          --correction TEXT   Correction standard 
+                              (SAE_J1349|DIN_70020|JIS|ECE|ISO_1585|NONE|STD) 
+
+report
+  Export a self-contained HTML report (spec, curve, peaks) for a config 
+  
+  
+OPTIONS:
+  -c,     --config TEXT REQUIRED 
+                              Engine configuration file (JSON) 
+  -o,     --output TEXT       Output HTML file path (default report.html) 
+          --rpm-start INT:POSITIVE 
+                              Sweep start RPM 
+          --rpm-end INT:POSITIVE 
+                              Sweep end RPM (default: the engine's redline_rpm) 
+          --correction TEXT   Correction standard 
+                              (SAE_J1349|DIN_70020|JIS|ECE|ISO_1585|NONE|STD) 
+
+optimize
+  Batch combo optimization: sweep config keys, rank by objective 
+  
+  
+OPTIONS:
+  -c,     --config TEXT REQUIRED 
+                              Base engine configuration file (JSON) 
+          --vary TEXT ... REQUIRED 
+                              Axis to sweep, 'key=v1,v2,...' (repeatable). E.g. --vary 
+                              geometry.compression_ratio=10,11,12 
+          --objective TEXT    Ranking objective (peak-hp|peak-tq|avg-hp|hp-at-rpm) 
+          --target-rpm FLOAT  Target RPM for the hp-at-rpm objective 
+          --rpm-start INT:POSITIVE 
+                              Sweep start RPM 
+          --rpm-end INT:POSITIVE 
+                              Sweep end RPM (default: the engine's redline_rpm) 
+          --top INT           Print only the best N combinations (<=0 = all) 
+  -o,     --output TEXT       Write the full ranked grid to a CSV file 
+
+validate
+  Validate engine configuration file 
+  
+  
+OPTIONS:
+  -c,     --config TEXT:FILE REQUIRED 
+                              Engine configuration file (JSON) 
+  -v,     --verbose           Show detailed validation information 
+
+validate-dyno
+  Validate simulation against real dyno data 
+  
+  
+OPTIONS:
+          --validation TEXT:FILE 
+                              Validation data file (JSON) 
+          --engine TEXT:FILE  Engine configuration file (JSON) 
+  -o,     --output TEXT       Output file prefix (.csv/.json appended); no files without it 
+  -f,     --format TEXT:{console,csv,json,all} 
+                              Output format (console|csv|json|all; default all with -o or 
+                              --output-dir, else console) 
+  -v,     --verbose           Enable verbose output 
+          --batch             Run batch validation on directory 
+          --validation-dir TEXT:DIR 
+                              Validation directory (for batch mode) 
+          --output-dir TEXT   Output directory (for batch mode); no files without it 
+          --list              List available validation datasets 
+          --list-dir TEXT:DIR Directory to list (for list mode) 
+          --history           List the JSON reports in --history-dir, newest first 
+          --history-dir TEXT:DIR 
+                              Directory of validate-dyno JSON reports (for history mode) 
+          --history-limit INT:INT in [1 - 100] 
+                              Number of recent reports to show 
+          --regression        Compare --current reports against --baseline; exit 1 on a 
+                              regression 
+          --current TEXT:DIR  Current reports directory 
+          --baseline TEXT:DIR Baseline reports directory 
+          --threshold FLOAT:FLOAT in [0.1 - 100] 
+                              Allowed worsening of RMSE or |peak power error|, in percentage 
+                              points 
+
+parts
+  Query the parts database 
+  
+  
+SUBCOMMANDS:
+  list                        List parts from database 
+  search                      Search for parts 
+  show                        Show detailed part information 
+  apply                       Apply catalogued parts to an engine config and write the result 
+  compatible                  Find compatible parts 
+
+export
+  Convert a run's results between CSV and JSON (format from the -o extension) 
+  
+  
+OPTIONS:
+  -i,     --input TEXT:FILE REQUIRED 
+                              Results file written by `piston run` (CSV or JSON, detected from 
+                              content) 
+  -o,     --output TEXT REQUIRED 
+                              Output file (.csv or .json) 
+  -f,     --format TEXT:{csv,json} 
+                              Output format (csv|json); only needed when -o has neither 
+                              extension 
+
+wizard
+  Build an engine config interactively from a bundled engine of the same class 
+  
+  
+version
+  Display version information 
+  
+  
+OPTIONS:
+  -v,     --verbose           Show detailed version information 
+

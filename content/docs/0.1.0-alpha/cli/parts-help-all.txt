@@ -1,0 +1,78 @@
+Query the parts database 
+
+
+piston parts [OPTIONS] SUBCOMMAND
+
+
+OPTIONS:
+  -h,     --help              Print this help message and exit 
+          --help-all          Display help for all subcommands 
+
+SUBCOMMANDS:
+list
+  List parts from database 
+  
+  
+OPTIONS:
+  -t,     --type TEXT:{blocks,heads,pistons,rods,cranks,cams,turbos,intakes,superchargers} REQUIRED 
+                              Part type 
+                              (blocks|heads|pistons|rods|cranks|cams|turbos|intakes|superchargers) 
+  -m,     --manufacturer TEXT Filter by manufacturer 
+          --model TEXT        Filter by model 
+
+search
+  Search for parts 
+  
+  
+OPTIONS:
+  -q,     --query TEXT REQUIRED 
+                              Search query 
+  -t,     --type TEXT:{blocks,heads,pistons,rods,cranks,cams,turbos,intakes,superchargers} 
+                              Limit to part type 
+                              (blocks|heads|pistons|rods|cranks|cams|turbos|intakes|superchargers) 
+
+show
+  Show detailed part information 
+  
+  
+OPTIONS:
+  -i,     --id INT REQUIRED   Part ID (within its type's table) 
+  -t,     --type TEXT:{blocks,heads,pistons,rods,cranks,cams,turbos,intakes,superchargers} REQUIRED 
+                              Part type 
+                              (blocks|heads|pistons|rods|cranks|cams|turbos|intakes|superchargers) 
+  -f,     --format TEXT:{table,json} 
+                              Output format (table|json) 
+
+apply
+  Apply catalogued parts to an engine config and write the result 
+  
+  
+OPTIONS:
+  -c,     --config TEXT:FILE REQUIRED 
+                              Base engine configuration (JSON) 
+  -o,     --output TEXT       Where to write the applied config 
+          --block INT         Engine block id (parts list -t blocks) 
+          --head INT          Cylinder head id 
+          --piston INT        Piston id 
+          --rod INT           Connecting rod id 
+          --crank INT         Crankshaft id 
+          --cam INT           Camshaft id 
+          --turbo INT         Turbocharger id 
+          --supercharger INT  Supercharger id 
+          --intake INT        Intake manifold id 
+          --gasket-mm FLOAT   Head gasket compressed thickness [mm] for the derived compression 
+                              ratio 
+          --sc-drive-ratio FLOAT 
+                              Supercharger pulley ratio (default: midpoint of the part's range) 
+          --allow-cylinder-change 
+                              Permit a block or crank with a different cylinder count 
+          --dry-run           Print the key changes and write nothing 
+
+compatible
+  Find compatible parts 
+  
+  
+OPTIONS:
+  -b,     --block-id INT REQUIRED 
+                              Engine block ID 
+
