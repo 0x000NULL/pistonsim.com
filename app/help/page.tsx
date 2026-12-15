@@ -862,34 +862,36 @@ export default function HelpPage(): React.ReactElement {
                                 className="border-2 border-dashed border-border"
                               >
                                 {/* Article Header */}
-                                <button
-                                  onClick={() => toggleArticle(article.id)}
-                                  className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors text-left"
-                                  aria-expanded={isExpanded}
-                                  aria-controls={panelId}
-                                >
-                                  <div className="flex items-start gap-4 flex-1">
-                                    <Icon className="w-5 h-5 text-accent-primary mt-1 flex-shrink-0" />
-                                    <div className="flex-1">
-                                      <h3 className="font-mono text-lg font-bold mb-1">
-                                        {article.title}
-                                      </h3>
-                                      <p className="text-text-secondary text-sm">
-                                        {article.problem}
-                                      </p>
-                                      <p className="text-text-tertiary text-xs mt-2">
-                                        Category: {article.category}
-                                      </p>
-                                    </div>
-                                  </div>
-                                  <div className="text-accent-primary ml-4">
-                                    {isExpanded ? (
-                                      <FaChevronDown className="w-5 h-5" />
-                                    ) : (
-                                      <FaChevronRight className="w-5 h-5" />
-                                    )}
-                                  </div>
-                                </button>
+                                <h3>
+                                  <button
+                                    onClick={() => toggleArticle(article.id)}
+                                    className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors text-left"
+                                    aria-expanded={isExpanded}
+                                    aria-controls={panelId}
+                                  >
+                                    <span className="flex items-start gap-4 flex-1">
+                                      <Icon className="w-5 h-5 text-accent-primary mt-1 flex-shrink-0" />
+                                      <span className="flex-1">
+                                        <span className="block font-mono text-lg font-bold mb-1">
+                                          {article.title}
+                                        </span>{' '}
+                                        <span className="block text-text-secondary text-sm">
+                                          {article.problem}
+                                        </span>{' '}
+                                        <span className="block text-text-tertiary text-xs mt-2">
+                                          Category: {article.category}
+                                        </span>
+                                      </span>
+                                    </span>
+                                    <span className="text-accent-primary ml-4">
+                                      {isExpanded ? (
+                                        <FaChevronDown className="w-5 h-5" />
+                                      ) : (
+                                        <FaChevronRight className="w-5 h-5" />
+                                      )}
+                                    </span>
+                                  </button>
+                                </h3>
 
                                 {/* Article Content: always in the HTML, hidden with a class when collapsed */}
                                 <div
