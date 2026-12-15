@@ -11,7 +11,7 @@ import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'PISTON Docs: User Guide, CLI and Physics Reference',
-  `The PISTON ${release.version} docs: quick start, engine configuration, the virtual dyno, reading results, the command line, troubleshooting, and the physics reference.`
+  `The PISTON ${release.version} docs: quick start, engine configuration, virtual dyno, reading results, command line, troubleshooting, and the physics reference.`
 )
 
 const h2 = 'font-mono text-2xl md:text-3xl font-bold mb-6'

@@ -73,7 +73,7 @@ export const DOC_PAGES: DocPage[] = [
     path: '/docs/cli/',
     title: 'piston.exe Command-Line Reference',
     description:
-      "Every command and option of bin\\piston.exe, PISTON's command-line tool, as the release's own --help-all prints them: simulate, run, report, optimize and more.",
+      "Every command and option of bin\\piston.exe, PISTON's command-line tool, as its own --help-all prints them: simulate, run, report, optimize and more.",
     files: [],
     level: 'Beginner',
   },
