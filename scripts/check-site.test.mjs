@@ -95,6 +95,16 @@ test('a parts apply option added through a helper is a real option', () => {
   assert.equal(r.code, 0, r.out)
 })
 
+test('links Pages serves directly, a 155-character description and a full outline pass', () => {
+  const r = run({
+    'out/report.html': '<html></html>',
+    'out/faq/index.html': page('/faq/', '<a href="/report">Report</a><a href="/download/#sha">Sums</a><h2>A</h2><h3>B</h3><h2>C</h2>')
+      .replace('content="About /faq/"', `content="${'a'.repeat(151)} &amp; b"`),
+    'out/_redirects': '/help/ /faq/ 301\n',
+  })
+  assert.equal(r.code, 0, r.out)
+})
+
 const BAD = {
   PLACEHOLDER: { 'README.md': 'Clone https://github.com/YOUR_USERNAME/site and see [your email].' },
   MACHINE_PATH: { 'README.md': 'The engine lives in /home/alice/PISTON/.' },
@@ -137,6 +147,15 @@ const BAD = {
   FAQ_PARITY: { 'out/faq/index.html': CLEAN['out/faq/index.html'].replace('<p>Yes, for personal use.</p>', '') },
   HIDDEN_CONTENT: { 'out/faq/index.html': page('/faq/', '<button aria-expanded="false">Is it free?</button>') },
   LINK: { 'out/faq/index.html': page('/faq/', '<a href="/docs">Docs</a>') },
+  'LINK no slash': { 'out/faq/index.html': page('/faq/', '<a href="/download">Download</a>') },
+  'LINK .html': { 'out/faq/index.html': page('/faq/', '<a href="/report.html">Report</a>'), 'out/report.html': '<html></html>' },
+  'LINK index.html': { 'out/faq/index.html': page('/faq/', '<a href="/download/index.html">Download</a>') },
+  'LINK slash on a file page': { 'out/faq/index.html': page('/faq/', '<a href="/report/">Report</a>'), 'out/report.html': '<html></html>' },
+  'LINK _redirects': { 'out/_redirects': '# moved\n/download/ /faq/ 301\n', 'out/faq/index.html': page('/faq/', '<a href="/download/">Download</a>') },
+  'LINK from a non-page file': { 'out/report.html': '<a href="/faq">FAQ</a>' },
+  'DESCRIPTION too long': { 'out/faq/index.html': page('/faq/', '').replace('content="About /faq/"', `content="${'a'.repeat(156)}"`) },
+  HEADING_ORDER: { 'out/faq/index.html': page('/faq/', '<h3>Skipped a level</h3>') },
+  'HEADING_ORDER footer': { 'out/faq/index.html': page('/faq/', '').replace('</main>', '</main><footer><h3>Product</h3></footer>') },
   SITEMAP: { 'out/sitemap.xml': `<url><loc>${SITE}/</loc></url>` },
   'SITEMAP build time': { 'app/sitemap.ts': `export default () => [{ url: '${SITE}/', lastModified: new Date() }]` },
   ROBOTS_TXT: { 'out/robots.txt': `User-Agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n` },

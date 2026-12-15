@@ -33,7 +33,7 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items, className = '' }: BreadcrumbProps): React.ReactElement {
   return (
     <nav aria-label="Breadcrumb" className={`text-sm ${className}`.trim()}>
-      <ol className="flex items-center space-x-2">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, index) => {
           const isLast = index === items.length - 1
 

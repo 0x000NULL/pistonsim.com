@@ -14,7 +14,7 @@ import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'Example PISTON HTML Report: Ford Coyote 5.0',
-  `A real report written by PISTON ${release.version} for the bundled Ford Coyote 5.0: peak power and torque, the spec, the curve table and the exact command that made it.`
+  `A real report from PISTON ${release.version} for the bundled Ford Coyote 5.0: peak power and torque, spec, curve table and the exact command that made it.`
 )
 
 const PATH = '/docs/examples/ford-coyote-50/'
@@ -51,7 +51,8 @@ export default function ExampleReportPage(): React.ReactElement {
               is this site&apos;s. It is a simulation, not a dyno measurement.
             </p>
             <p>
-              <a href={exampleReport.file} className={link}>
+              {/* Pages serves x.html at x and 308-redirects x.html there */}
+              <a href={exampleReport.file.replace(/\.html$/, '')} className={link}>
                 Open the original report file, coyote.html
               </a>
             </p>
