@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useMemo } from 'react'
+import Link from 'next/link'
 import { m } from 'framer-motion'
 import {
   FaSearch,
@@ -16,8 +17,31 @@ import {
   FaEnvelope,
 } from 'react-icons/fa'
 import { fadeInUp } from '@/lib/animations'
+import { release, accuracyParagraph } from '@/lib/release'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+
+const linkClass = 'text-accent-primary hover:text-accent-tertiary underline'
+const codeClass = 'text-accent-tertiary'
+const cmdClass =
+  'block bg-black text-accent-tertiary p-3 font-mono text-sm overflow-x-auto whitespace-pre'
+const BUG_REPORT_URL = 'https://github.com/pistonsim/piston/issues/new?template=bug_report.md'
+
+/** Bug-report instructions; follows "If …, " in two articles */
+const reportBug = (
+  <>
+    report it{' '}
+    <a href={BUG_REPORT_URL} className={linkClass}>
+      on GitHub
+    </a>{' '}
+    or email{' '}
+    <a href="mailto:support@pistonsim.com" className={linkClass}>
+      support@pistonsim.com
+    </a>{' '}
+    with the output of <code className={codeClass}>bin\piston.exe version</code>, what you ran and
+    what happened.
+  </>
+)
 
 interface HelpArticle {
   id: string
@@ -41,22 +65,33 @@ export default function HelpPage(): React.ReactElement {
       category: 'Installation',
       title: 'Windows SmartScreen Warning',
       icon: FaDownload,
-      problem: 'Windows shows "Windows protected your PC" warning when installing PISTON',
+      problem:
+        'Windows shows "Windows protected your PC" when you run the PISTON installer or program',
       solution: (
         <div className="space-y-3">
           <p className="text-text-secondary">
-            This is normal for unsigned applications during alpha. To proceed:
+            PISTON is not yet code-signed, so Windows warns about it; see{' '}
+            <Link href="/download/" className={linkClass}>
+              /download/
+            </Link>
+            .
           </p>
+          <p className="text-text-secondary">If you choose to proceed:</p>
           <ol className="list-decimal list-inside space-y-2 text-text-secondary ml-4">
+            <li>
+              Check the file&apos;s SHA-256 checksum against the one on the{' '}
+              <Link href="/download/#verify" className={linkClass}>
+                download page
+              </Link>
+            </li>
             <li>Click "More info" in the SmartScreen dialog</li>
-            <li>Click "Run anyway" button that appears</li>
-            <li>Installation will proceed normally</li>
+            <li>Click the "Run anyway" button that appears</li>
           </ol>
           <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
             <p className="text-sm text-text-tertiary">
-              <strong>Why this happens:</strong> Code signing certificates cost $300-500/year.
-              During alpha, we haven&apos;t purchased one yet. Beta releases will be properly signed
-              to eliminate this warning.
+              <strong>Other prompts:</strong> the installer&apos;s permission prompt shows "Unknown
+              publisher". On PCs with Smart App Control turned on, Windows blocks unsigned apps with
+              no override, so PISTON can&apos;t run there while it is unsigned.
             </p>
           </div>
         </div>
@@ -66,89 +101,59 @@ export default function HelpPage(): React.ReactElement {
         'smartscreen',
         'protected',
         'unsigned',
+        'signed',
         'security',
         'install',
         'warning',
+        'unknown publisher',
+        'smart app control',
       ],
     },
     {
-      id: 'install-macos-gatekeeper',
+      id: 'install-download-flagged',
       category: 'Installation',
-      title: 'macOS Gatekeeper "Unidentified Developer"',
+      title: 'Browser or Antivirus Says the File Is Dangerous',
       icon: FaDownload,
-      problem:
-        'macOS won\'t open PISTON saying "cannot be opened because it is from an unidentified developer"',
+      problem: 'Your browser or antivirus blocks the PISTON download or says it is dangerous',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Bypass Gatekeeper for PISTON:</p>
-          <ol className="list-decimal list-inside space-y-2 text-text-secondary ml-4">
-            <li>Open Finder and navigate to Applications folder</li>
+          <p className="text-text-secondary">
+            Don&apos;t open the file. Email{' '}
+            <a href="mailto:support@pistonsim.com" className={linkClass}>
+              support@pistonsim.com
+            </a>{' '}
+            with the exact message your browser or antivirus showed.
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-text-secondary ml-4">
+            <li>Download PISTON only from pistonsim.com</li>
             <li>
-              <strong>Right-click</strong> (or Control-click) on PISTON
+              Check the SHA-256 checksum on the{' '}
+              <Link href="/download/#verify" className={linkClass}>
+                download page
+              </Link>{' '}
+              before you run anything
             </li>
-            <li>Select "Open" from the context menu</li>
-            <li>Click "Open" in the security dialog</li>
-            <li>PISTON will launch and remember this choice</li>
-          </ol>
-          <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
-            <p className="text-sm text-text-tertiary">
-              <strong>Alternative:</strong> Go to System Preferences → Security & Privacy → General
-              tab. Click "Open Anyway" next to the message about PISTON being blocked.
-            </p>
-          </div>
+          </ul>
+          <p className="text-sm text-text-tertiary mt-4">
+            PISTON makes no network connections and sends no data. See also{' '}
+            <Link href="/faq/#safe-download" className={linkClass}>
+              Is PISTON safe to download?
+            </Link>
+          </p>
         </div>
       ),
       keywords: [
-        'macos',
-        'gatekeeper',
-        'unidentified',
-        'developer',
-        'security',
-        'install',
-        'apple',
-        'mac',
-      ],
-    },
-    {
-      id: 'install-linux-permission',
-      category: 'Installation',
-      title: 'Linux "Permission Denied" Error',
-      icon: FaDownload,
-      problem: 'Cannot run PISTON AppImage: "Permission denied" error',
-      solution: (
-        <div className="space-y-3">
-          <p className="text-text-secondary">Make the AppImage executable:</p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            chmod +x piston-*.AppImage
-          </code>
-          <p className="text-text-secondary mt-3">Then run it:</p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            ./piston-*.AppImage
-          </code>
-          <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
-            <p className="text-sm text-text-tertiary">
-              <strong>FUSE requirement:</strong> If you get "FUSE not found" error, install FUSE
-              2.x:
-              <code className="block bg-black text-accent-tertiary p-2 font-mono text-xs mt-2">
-                sudo apt install fuse # Ubuntu/Debian
-                <br />
-                sudo dnf install fuse # Fedora
-                <br />
-                sudo pacman -S fuse2 # Arch
-              </code>
-            </p>
-          </div>
-        </div>
-      ),
-      keywords: [
-        'linux',
-        'permission',
-        'denied',
-        'executable',
-        'appimage',
-        'chmod',
-        'fuse',
-        'install',
+        'antivirus',
+        'virus',
+        'malware',
+        'dangerous',
+        'blocked',
+        'quarantine',
+        'browser',
+        'download',
+        'safe',
+        'checksum',
+        'sha-256',
       ],
     },
 
@@ -156,54 +161,65 @@ export default function HelpPage(): React.ReactElement {
     {
       id: 'usage-load-engine',
       category: 'Usage',
-      title: 'How to Load an Engine Configuration',
+      title: 'How to Open an Engine Configuration',
       icon: FaTerminal,
-      problem: 'Not sure how to load a sample engine or start a simulation',
+      problem: 'Not sure how to open a bundled engine or your own configuration file',
       solution: (
         <div className="space-y-3">
           <p className="text-text-secondary">
-            Load a pre-configured engine from the parts database:
+            <strong>In the GUI:</strong> File → Load Example opens one of five example engines. File
+            → Open Config... opens any engine configuration (JSON) file.
           </p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            piston load --engine ls3_stock
+          <p className="text-text-secondary mt-3">
+            <strong>From the command line:</strong> open PowerShell in the PISTON folder (the
+            unzipped folder, or <code className={codeClass}>C:\Program Files\PISTON</code>) and pass
+            the file with <code className={codeClass}>-c</code>. To check a configuration without
+            running it:
+          </p>
+          <code className={cmdClass}>
+            bin\piston.exe validate -c data\engines\ford_coyote_50.json
           </code>
-          <p className="text-text-secondary mt-3">Available engines:</p>
+          <p className="text-text-secondary mt-3">
+            Some of the bundled engines in <code className={codeClass}>data\engines\</code>:
+          </p>
           <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
             <li>
-              <code className="text-accent-tertiary">ls3_stock</code> - GM LS3 6.2L V8
+              <code className={codeClass}>ls3_stock.json</code> - GM LS3 6.2L V8
             </li>
             <li>
-              <code className="text-accent-tertiary">lsa_stock</code> - GM LSA 6.2L Supercharged V8
+              <code className={codeClass}>ford_coyote_50.json</code> - Ford Coyote 5.0L V8
             </li>
             <li>
-              <code className="text-accent-tertiary">k20a_type_r</code> - Honda K20A Type R
+              <code className={codeClass}>honda_k20a_type_r.json</code> - Honda K20A Type R
             </li>
             <li>
-              <code className="text-accent-tertiary">sbc_350</code> - Small Block Chevy 350
+              <code className={codeClass}>toyota_2jzgte.json</code> - Toyota 2JZ-GTE
             </li>
           </ul>
-          <p className="text-text-secondary mt-3">Or load from a custom JSON file:</p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            piston load --file /path/to/config.json
-          </code>
           <p className="text-sm text-text-tertiary mt-4">
-            See the{' '}
-            <a href="/docs" className="text-accent-primary hover:text-accent-tertiary underline">
-              Documentation
-            </a>{' '}
-            for full configuration file format.
+            The <code className={codeClass}>-c</code> path is relative to the folder you run the
+            command from. The file format is described in{' '}
+            <code className={codeClass}>docs\user_guide\engine_configuration.md</code> in the
+            download. For the bundled engines, parts and fuels, see the{' '}
+            <Link href="/faq/#engines-and-parts" className={linkClass}>
+              FAQ
+            </Link>
+            .
           </p>
         </div>
       ),
       keywords: [
         'load',
+        'open',
         'engine',
         'configuration',
+        'config',
         'start',
         'begin',
         'sample',
         'example',
         'ls3',
+        'coyote',
         'json',
       ],
     },
@@ -216,43 +232,56 @@ export default function HelpPage(): React.ReactElement {
       solution: (
         <div className="space-y-3">
           <p className="text-text-secondary">
-            After loading an engine, run simulation across RPM range:
+            <strong>In the GUI:</strong> choose Simulation → Run Simulation (Ctrl+R), check the RPM
+            band and conditions in the dialog, and confirm. The Results panel draws the curves when
+            the run finishes.
           </p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            piston simulate --rpm-range 1000:7000 --step 250
+          <p className="text-text-secondary mt-3">
+            <strong>From the command line</strong>, in PowerShell in the PISTON folder:
+          </p>
+          <code className={cmdClass}>
+            bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o $HOME\coyote.csv
           </code>
           <p className="text-text-secondary mt-3">
-            This simulates from 1000 to 7000 RPM in 250 RPM increments.
+            This sweeps from 1000 RPM to the engine&apos;s redline, prints a line for each RPM step,
+            and writes the curve to <code className={codeClass}>coyote.csv</code> in your home
+            folder. The step size is fixed by the program. To choose a different band, add{' '}
+            <code className={codeClass}>--rpm-start</code> and{' '}
+            <code className={codeClass}>--rpm-end</code>:
           </p>
-          <p className="text-text-secondary mt-3">Common RPM ranges:</p>
-          <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
-            <li>
-              <strong>Street engines:</strong> 1000:6500
-            </li>
-            <li>
-              <strong>Performance engines:</strong> 1500:7500
-            </li>
-            <li>
-              <strong>Racing engines:</strong> 2000:9000
-            </li>
-          </ul>
+          <code className={cmdClass}>
+            bin\piston.exe simulate -c data\engines\ford_coyote_50.json --rpm-start 2000 --rpm-end
+            6500
+          </code>
           <p className="text-text-secondary mt-3">
-            Adjust <code className="text-accent-tertiary">--step</code> for resolution:
+            An <code className={codeClass}>--rpm-end</code> above the redline gives rows past the
+            rev limit that look plausible and are not. By default{' '}
+            <code className={codeClass}>simulate</code> reports steady-state torque at each RPM;{' '}
+            <code className={codeClass}>--mode time</code> runs an inertia-dyno pull instead.
           </p>
-          <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
-            <li>
-              <code className="text-accent-tertiary">--step 500</code> - Fast, coarse data
-            </li>
-            <li>
-              <code className="text-accent-tertiary">--step 250</code> - Good balance (default)
-            </li>
-            <li>
-              <code className="text-accent-tertiary">--step 100</code> - Detailed, slower
-            </li>
-          </ul>
+          <p className="text-sm text-text-tertiary mt-4">
+            <code className={codeClass}>bin\piston.exe --help</code> lists every command, and{' '}
+            <code className={codeClass}>bin\piston.exe --help-all</code> shows every option. See
+            also{' '}
+            <Link href="/faq/#first-simulation" className={linkClass}>
+              How do I run a first simulation?
+            </Link>
+          </p>
         </div>
       ),
-      keywords: ['simulate', 'run', 'start', 'rpm', 'range', 'step', 'execute', 'begin'],
+      keywords: [
+        'simulate',
+        'run',
+        'start',
+        'rpm',
+        'range',
+        'redline',
+        'dyno',
+        'pull',
+        'sweep',
+        'execute',
+        'begin',
+      ],
     },
     {
       id: 'usage-view-results',
@@ -262,37 +291,50 @@ export default function HelpPage(): React.ReactElement {
       problem: 'Simulation completed, how do I see the results?',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Display results in the terminal:</p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            piston results --show
+          <p className="text-text-secondary">
+            <code className={codeClass}>simulate</code> prints the results in the terminal:
+          </p>
+          <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
+            <li>Torque (N·m and lb-ft) and power (HP) at each RPM</li>
+            <li>Peak power and peak torque, with the RPM of each</li>
+            <li>A text chart of the power and torque curves</li>
+          </ul>
+          <p className="text-text-secondary mt-3">
+            For a one-page HTML report with the engine specification, the simulation conditions, the
+            peaks, a power and torque chart and the full curve table:
+          </p>
+          <code className={cmdClass}>
+            bin\piston.exe report -c data\engines\ford_coyote_50.json -o $HOME\coyote.html
           </code>
           <p className="text-text-secondary mt-3">
-            For more detailed output including thermodynamic data:
+            The report is a standalone file: open it in any web browser, or print it to PDF. In the
+            GUI, the Results panel shows the torque and power curves, with peak power and peak
+            torque beside the plots.
           </p>
-          <code className="block bg-black text-accent-tertiary p-3 font-mono text-sm">
-            piston results --show --verbose
-          </code>
-          <p className="text-text-secondary mt-3">Results include:</p>
-          <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
-            <li>Power (HP) at each RPM point</li>
-            <li>Torque (lb-ft) at each RPM point</li>
-            <li>BSFC (brake specific fuel consumption)</li>
-            <li>VE (volumetric efficiency)</li>
-            <li>Peak power and torque with RPM</li>
-            <li>Validation metrics (if applicable)</li>
-          </ul>
         </div>
       ),
-      keywords: ['results', 'output', 'display', 'show', 'view', 'power', 'torque', 'data'],
+      keywords: [
+        'results',
+        'output',
+        'display',
+        'show',
+        'view',
+        'power',
+        'torque',
+        'peak',
+        'report',
+        'html',
+        'data',
+      ],
     },
 
     // Troubleshooting
     {
       id: 'trouble-crash-startup',
       category: 'Troubleshooting',
-      title: 'PISTON Crashes on Startup',
+      title: "PISTON Won't Start",
       icon: FaExclamationTriangle,
-      problem: "PISTON won't launch or crashes immediately after opening",
+      problem: "PISTON won't launch or closes immediately after opening",
       solution: (
         <div className="space-y-3">
           <p className="text-text-secondary">Try these solutions in order:</p>
@@ -300,105 +342,124 @@ export default function HelpPage(): React.ReactElement {
             <li>
               <strong>Check system requirements:</strong>
               <ul className="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
-                <li>Dual-core CPU 2.0 GHz+ (quad-core recommended)</li>
-                <li>4 GB RAM minimum (8 GB recommended)</li>
-                <li>OpenGL 3.3+ compatible graphics</li>
+                <li>64-bit Windows. There are no macOS or Linux builds.</li>
+                <li>
+                  An x86-64 CPU with SSE4.2 and POPCNT (the x86-64-v2 baseline; most CPUs from about
+                  2009 on)
+                </li>
+                <li>OpenGL 3.3 for the GUI. The command-line tool needs no GPU.</li>
               </ul>
             </li>
             <li>
-              <strong>Update graphics drivers:</strong> Visit manufacturer website (NVIDIA, AMD,
-              Intel) for latest drivers
+              <strong>Update your graphics driver:</strong> the GUI needs OpenGL 3.3. Remote-desktop
+              sessions and some virtual machines don&apos;t provide it.
             </li>
             <li>
-              <strong>Windows: Run as administrator:</strong> Right-click PISTON → "Run as
-              administrator"
+              <strong>Try the command-line tool:</strong> from the PISTON folder, run{' '}
+              <code className={codeClass}>bin\piston.exe version</code>. It works without a GPU.
             </li>
             <li>
-              <strong>Check antivirus/firewall:</strong> Add PISTON to exclusions list
+              <strong>Keep the folder as it was unzipped:</strong> the programs in{' '}
+              <code className={codeClass}>bin\</code> need the runtime DLLs beside them and the{' '}
+              <code className={codeClass}>data\</code> folder next to{' '}
+              <code className={codeClass}>bin\</code>.
             </li>
             <li>
-              <strong>Look for error logs:</strong>
-              <ul className="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
-                <li>
-                  Windows:{' '}
-                  <code className="text-accent-tertiary">
-                    C:\Users\[You]\AppData\Local\PISTON\logs\
-                  </code>
-                </li>
-                <li>
-                  macOS: <code className="text-accent-tertiary">~/Library/Logs/PISTON/</code>
-                </li>
-                <li>
-                  Linux: <code className="text-accent-tertiary">~/.local/share/PISTON/logs/</code>
-                </li>
-              </ul>
+              <strong>Smart App Control:</strong> if Windows says Smart App Control blocked PISTON,
+              it can&apos;t run on that PC while it is unsigned. See{' '}
+              <Link href="/faq/#safe-download" className={linkClass}>
+                Is PISTON safe to download?
+              </Link>
             </li>
           </ol>
           <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
-            <p className="text-sm text-text-tertiary">
-              If none of these work, email crash logs to{' '}
-              <a
-                href="mailto:support@pistonsim.com"
-                className="text-accent-primary hover:text-accent-tertiary underline"
-              >
-                support@pistonsim.com
-              </a>{' '}
-              or report on GitHub.
-            </p>
+            <p className="text-sm text-text-tertiary">If none of these work, {reportBug}</p>
           </div>
         </div>
       ),
-      keywords: ['crash', 'startup', 'launch', "won't open", 'freeze', 'hang', 'error', 'fail'],
+      keywords: [
+        'crash',
+        'startup',
+        'launch',
+        "won't open",
+        'freeze',
+        'error',
+        'fail',
+        'gui',
+        'opengl',
+        'graphics',
+        'requirements',
+      ],
     },
     {
       id: 'trouble-simulation-error',
       category: 'Troubleshooting',
       title: 'Simulation Fails or Returns Errors',
       icon: FaExclamationTriangle,
-      problem: 'Simulation command runs but fails with error messages',
+      problem: 'A PISTON command stops with an error message',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Common simulation errors and fixes:</p>
+          <p className="text-text-secondary">Common errors and fixes:</p>
           <div className="space-y-4">
             <div className="border-l-4 border-accent-primary bg-background-secondary p-3">
-              <p className="font-bold mb-1">Error: "No engine configuration loaded"</p>
+              <p className="font-bold mb-1">The configuration file can&apos;t be found or opened</p>
               <p className="text-sm text-text-secondary">
-                Solution: Run <code className="text-accent-tertiary">piston load</code> before{' '}
-                <code className="text-accent-tertiary">piston simulate</code>
+                The <code className={codeClass}>-c</code> path is relative to the folder you ran the
+                command from. Open PowerShell in the PISTON folder, or pass the full path to the
+                file.
               </p>
             </div>
             <div className="border-l-4 border-accent-primary bg-background-secondary p-3">
-              <p className="font-bold mb-1">Error: "Invalid RPM range"</p>
+              <p className="font-bold mb-1">A JSON parse error</p>
               <p className="text-sm text-text-secondary">
-                Solution: Ensure min RPM &lt; max RPM and both are positive integers (e.g.,{' '}
-                <code className="text-accent-tertiary">--rpm-range 1000:7000</code>)
+                The file is not valid JSON. Look for a trailing comma after the last item, a missing
+                or extra quotation mark, or a comment (JSON allows none). Compare it with a bundled
+                config in <code className={codeClass}>data\engines\</code>.
               </p>
             </div>
             <div className="border-l-4 border-accent-primary bg-background-secondary p-3">
-              <p className="font-bold mb-1">Error: "Parts compatibility issue"</p>
+              <p className="font-bold mb-1">An error naming a key or a missing section</p>
               <p className="text-sm text-text-secondary">
-                Solution: Run <code className="text-accent-tertiary">piston validate</code> to see
-                specific compatibility warnings
+                A misspelt key, or a real key in the wrong section, stops the load; the message
+                names the key and, where one is close, the key you probably meant. If a section is
+                missing, compare your file with the bundled config you started from.
               </p>
             </div>
             <div className="border-l-4 border-accent-primary bg-background-secondary p-3">
-              <p className="font-bold mb-1">Error: "Convergence failed at XXX RPM"</p>
+              <p className="font-bold mb-1">Simulation failed: …</p>
               <p className="text-sm text-text-secondary">
-                Solution: Configuration may have unrealistic values. Check compression ratio, cam
-                timing, and valve sizes are reasonable.
+                The text after the colon says what went wrong. Run{' '}
+                <code className={codeClass}>simulate</code> again on a narrower band (
+                <code className={codeClass}>--rpm-start</code>,{' '}
+                <code className={codeClass}>--rpm-end</code>) to find the RPM where it stops, and
+                include that RPM and the exact line in your bug report.
               </p>
             </div>
           </div>
+          <p className="text-text-secondary mt-3">
+            Check a configuration before running it with{' '}
+            <code className={codeClass}>bin\piston.exe validate -c &lt;file&gt; -v</code>. To see
+            more detail, set <code className={codeClass}>PISTON_LOG_LEVEL</code> to{' '}
+            <code className={codeClass}>debug</code> and run the command again:
+          </p>
+          <code className={cmdClass}>
+            $env:PISTON_LOG_LEVEL = "debug"; bin\piston.exe simulate -c
+            data\engines\ford_coyote_50.json
+          </code>
+          <p className="text-sm text-text-tertiary mt-4">If it still fails, {reportBug}</p>
         </div>
       ),
       keywords: [
         'error',
         'simulation',
         'fail',
-        'convergence',
+        'failed',
+        'json',
         'invalid',
         'configuration',
-        'compatibility',
+        'config',
+        'key',
+        'debug',
       ],
     },
 
@@ -411,46 +472,65 @@ export default function HelpPage(): React.ReactElement {
       problem: 'Simulation results are significantly different from real dyno testing',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Checklist to improve accuracy:</p>
+          <p className="text-text-secondary">Some gap is expected. Check these first:</p>
           <ol className="list-decimal list-inside space-y-3 text-text-secondary ml-4">
             <li>
-              <strong>Verify all configuration parameters match reality:</strong>
+              <strong>Check it is the engine you meant:</strong> the command-line tool prints the
+              engine&apos;s name when it reads the file.
+            </li>
+            <li>
+              <strong>Check the configuration against the real engine:</strong>
               <ul className="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
-                <li>Exact displacement (bore × stroke)</li>
-                <li>Actual compression ratio (not advertised)</li>
-                <li>Measured camshaft specs (@ 0.050" lift)</li>
-                <li>Correct valve sizes and combustion chamber cc</li>
+                <li>Bore and stroke in mm, intake pressure in kPa, heating value in J/kg</li>
+                <li>
+                  Compression ratio, cam timing and valve sizes as built (cam durations are total
+                  valve-open duration)
+                </li>
+                <li>No key lost from a copied file: compare it with the config you started from</li>
               </ul>
             </li>
             <li>
-              <strong>Match environmental conditions:</strong>
-              <ul className="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
-                <li>Same temperature, pressure, humidity as dyno test</li>
-                <li>Or use SAE J1349 correction factor (PISTON does this automatically)</li>
-              </ul>
+              <strong>Compare at the crank:</strong> PISTON predicts power at the crank. A chassis
+              dyno measures at the wheels, so its figures aren&apos;t directly comparable without an
+              allowance for drivetrain loss.
             </li>
             <li>
-              <strong>Dyno type matters:</strong>
-              <ul className="list-disc list-inside ml-6 mt-1 space-y-1 text-sm">
-                <li>Engine dyno: Compare directly to PISTON output</li>
-                <li>Chassis dyno: Expect 10-15% drivetrain loss</li>
-              </ul>
+              <strong>Use the dyno&apos;s correction standard and conditions:</strong>{' '}
+              <code className={codeClass}>simulate</code> takes{' '}
+              <code className={codeClass}>--correction</code> (for example{' '}
+              <code className={codeClass}>SAE_J1349</code> or{' '}
+              <code className={codeClass}>DIN_70020</code>) and the test conditions:{' '}
+              <code className={codeClass}>--altitude</code> in metres,{' '}
+              <code className={codeClass}>--ambient-pressure</code> in Pa,{' '}
+              <code className={codeClass}>--ambient-temp</code> in kelvin and{' '}
+              <code className={codeClass}>--humidity</code> from 0 to 1.{' '}
+              <code className={codeClass}>report</code> takes{' '}
+              <code className={codeClass}>--correction</code>.
             </li>
             <li>
-              <strong>Check for tune differences:</strong> PISTON assumes optimal tune. Poor
-              timing/AFR on dyno will show less power.
+              <strong>Compare wide-open-throttle pulls:</strong> part-throttle output is not
+              validated.
             </li>
             <li>
-              <strong>Run validation command:</strong>{' '}
-              <code className="text-accent-tertiary">piston validate</code> flags compatibility
-              issues
+              <strong>Compare with your dyno data directly:</strong>{' '}
+              <code className={codeClass}>validate-dyno</code> runs a configuration against a dyno
+              data file. The file format is in{' '}
+              <code className={codeClass}>docs\validation\validation_data_guide.md</code> in the
+              download.
+              <code className={`${cmdClass} mt-2`}>
+                bin\piston.exe validate-dyno --engine data\engines\ls3_stock.json --validation
+                $HOME\my_dyno.json
+              </code>
             </li>
           </ol>
           <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
             <p className="text-sm text-text-tertiary">
-              <strong>Expected accuracy:</strong> PISTON achieves &lt;7% error on validated engines
-              (LS3, LSA). Custom configurations may vary. If error is &gt;15%, double-check all
-              inputs.
+              <strong>Measured accuracy:</strong> {accuracyParagraph} Per-engine results are in{' '}
+              <code className={codeClass}>docs\validation\accuracy.generated.md</code> in the
+              download. See also{' '}
+              <Link href="/faq/#trust-numbers" className={linkClass}>
+                Can I trust PISTON&apos;s numbers for a real build?
+              </Link>
             </p>
           </div>
         </div>
@@ -464,54 +544,74 @@ export default function HelpPage(): React.ReactElement {
         'difference',
         'validation',
         'error',
+        'chassis',
+        'correction',
+        'sae',
       ],
     },
     {
       id: 'accuracy-limitations',
       category: 'Accuracy',
-      title: 'What PISTON Cannot Simulate (Yet)',
+      title: 'What PISTON Can and Cannot Simulate',
       icon: FaChartLine,
-      problem: 'What are the current limitations of PISTON simulation?',
+      problem: 'What are the limits of the simulation?',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Current limitations (alpha release):</p>
+          <p className="text-text-secondary">Not simulated, or only in part:</p>
           <ul className="list-disc list-inside space-y-2 text-text-secondary ml-4">
             <li>
-              <strong>Forced induction:</strong> Turbochargers and superchargers not yet supported
-              (coming Phase 3)
+              <strong>Gas exchange:</strong> not simulated. There is no valve flow, blowdown or ram
+              effect, so PISTON can&apos;t tune runners or headers.
             </li>
             <li>
-              <strong>Variable valve timing:</strong> Cannot model VVT/VTEC systems dynamically
-              (planned future)
+              <strong>Breathing:</strong> volumetric efficiency comes from a calibrated correlation,
+              not gas dynamics, and it drives every reported number.
             </li>
             <li>
-              <strong>Knock prediction:</strong> Cannot predict detonation/knock events (coming
-              Phase 4+)
+              <strong>Forced induction:</strong> turbocharger and supercharger models with
+              compressor maps are included but not yet validated, and neither is turbo lag.
             </li>
             <li>
-              <strong>Emissions:</strong> No NOx, CO, HC modeling (not currently planned)
+              <strong>Part throttle:</strong> modelled but not validated; treat part-load output as
+              untested.
             </li>
             <li>
-              <strong>Port flow CFD:</strong> Uses simplified flow models, not full 3D CFD
+              <strong>Diesel:</strong> basic compression-ignition engines run, but no diesel result
+              is validated; treat them as indicative only.
             </li>
             <li>
-              <strong>Transmission/drivetrain:</strong> Only simulates engine, not complete vehicle
+              <strong>Rotary (Wankel) engines:</strong> not supported.
             </li>
             <li>
-              <strong>Custom parts:</strong> Must use parts database; cannot define completely
-              custom parts (yet)
+              <strong>Emissions:</strong> no NOx, CO, HC or particulate output.
+            </li>
+            <li>
+              <strong>Valve springs:</strong> no spring, float or surge model.
             </li>
           </ul>
-          <p className="text-text-secondary mt-3">
-            What PISTON <strong>does</strong> simulate accurately:
-          </p>
+          <p className="text-text-secondary mt-3">What release {release.version} includes:</p>
           <ul className="list-disc list-inside space-y-1 text-text-secondary ml-4">
-            <li>Naturally aspirated 4-stroke gasoline engines</li>
-            <li>Power and torque curves across full RPM range</li>
-            <li>Thermodynamic efficiency (BSFC, VE)</li>
-            <li>SAE J1349 environmental corrections</li>
-            <li>Parts compatibility and fitment</li>
+            <li>
+              Four-stroke spark-ignition engines, naturally aspirated or boosted, on a crank-angle
+              thermodynamic cycle with Wiebe combustion and Woschni heat transfer
+            </li>
+            <li>
+              Knock-limited spark advance from a Livengood–Wu knock integral (results don&apos;t
+              flag points that would knock)
+            </li>
+            <li>Cam phasing (VVT, set in the configuration) and VTEC</li>
+            <li>SAE J1349 and DIN 70020 corrections</li>
+            <li>A Windows GUI (alpha: unvalidated and incomplete) and a command-line tool</li>
+            <li>CSV, JSON and HTML report output</li>
           </ul>
+          <p className="text-sm text-text-tertiary mt-4">
+            The full list is in <code className={codeClass}>docs\physics\limitations.md</code> in
+            the download. For the bundled engines, parts and fuels, see the{' '}
+            <Link href="/faq/#engines-and-parts" className={linkClass}>
+              FAQ
+            </Link>
+            .
+          </p>
         </div>
       ),
       keywords: [
@@ -524,6 +624,9 @@ export default function HelpPage(): React.ReactElement {
         'vtec',
         'vvt',
         'knock',
+        'diesel',
+        'rotary',
+        'emissions',
       ],
     },
 
@@ -533,39 +636,53 @@ export default function HelpPage(): React.ReactElement {
       category: 'Export',
       title: 'Cannot Export to CSV',
       icon: FaFileExport,
-      problem: 'CSV export command fails or produces empty file',
+      problem: 'Writing a CSV fails, or the file is not where you expected',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Common export issues:</p>
+          <p className="text-text-secondary">
+            The <code className={codeClass}>-o</code> option writes the results to a file:
+          </p>
+          <code className={cmdClass}>
+            bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o $HOME\coyote.csv
+          </code>
+          <p className="text-text-secondary mt-3">If the file can&apos;t be written:</p>
           <ol className="list-decimal list-inside space-y-3 text-text-secondary ml-4">
             <li>
-              <strong>Ensure simulation has run:</strong> Export requires completed simulation. Run{' '}
-              <code className="text-accent-tertiary">piston simulate</code> first.
+              <strong>Write to your home folder:</strong> Windows protects{' '}
+              <code className={codeClass}>C:\Program Files</code>, so PISTON can&apos;t save into
+              its installed folder. Use a path under <code className={codeClass}>$HOME</code>, as
+              above.
             </li>
             <li>
-              <strong>Check file path permissions:</strong> Make sure you have write access to the
-              output directory. Try exporting to your home directory first:
-              <code className="block bg-black text-accent-tertiary p-2 font-mono text-sm mt-1">
-                piston export --format csv --output ~/piston-results.csv
-              </code>
+              <strong>Make sure the folder exists:</strong> PISTON creates the file, not the folder
+              it goes in.
             </li>
             <li>
               <strong>Close file if open:</strong> If file already exists and is open in Excel/etc.,
               close it first.
             </li>
             <li>
-              <strong>Check disk space:</strong> Ensure you have free disk space (results are
-              typically &lt;1 MB).
-            </li>
-            <li>
-              <strong>Avoid special characters:</strong> Use simple filenames:{' '}
-              <code className="text-accent-tertiary">results.csv</code> not{' '}
-              <code className="text-accent-tertiary">results (test #1).csv</code>
+              <strong>Check where it went:</strong> a relative path is relative to the folder you
+              ran the command from, and PISTON prints the path it wrote (
+              <code className={codeClass}>Curve written to: …</code>).
             </li>
           </ol>
+          <p className="text-text-secondary mt-3">
+            For JSON, run the full workflow with <code className={codeClass}>-f json</code>;{' '}
+            <code className={codeClass}>export</code> converts a run&apos;s results between JSON and
+            CSV:
+          </p>
+          <code className={cmdClass}>
+            bin\piston.exe run -c data\engines\ford_coyote_50.json -o $HOME\run.json -f json
+          </code>
+          <code className={cmdClass}>bin\piston.exe export -i $HOME\run.json -o $HOME\run.csv</code>
+          <p className="text-sm text-text-tertiary mt-4">
+            In the GUI, File → Export Results (Ctrl+E) saves a CSV, and the Results panel&apos;s
+            File menu also offers JSON. Both work once a run has produced results.
+          </p>
         </div>
       ),
-      keywords: ['export', 'csv', 'fail', 'empty', 'file', 'save', 'output', 'write'],
+      keywords: ['export', 'csv', 'json', 'fail', 'empty', 'file', 'save', 'output', 'write'],
     },
     {
       id: 'export-excel-import',
@@ -575,7 +692,10 @@ export default function HelpPage(): React.ReactElement {
       problem: 'How do I properly import PISTON CSV data into Excel?',
       solution: (
         <div className="space-y-3">
-          <p className="text-text-secondary">Import into Excel for analysis and graphing:</p>
+          <p className="text-text-secondary">
+            The CSV that <code className={codeClass}>simulate -o</code> writes has four columns:
+            RPM, Torque_Nm, Torque_lbft and Power_HP. To import it into Excel:
+          </p>
           <ol className="list-decimal list-inside space-y-2 text-text-secondary ml-4">
             <li>Open Excel (blank workbook)</li>
             <li>Go to Data → Get Data → From File → From Text/CSV</li>
@@ -586,14 +706,17 @@ export default function HelpPage(): React.ReactElement {
           <p className="text-text-secondary mt-3">Create power curve graph:</p>
           <ol className="list-decimal list-inside space-y-2 text-text-secondary ml-4">
             <li>Select the RPM, Power_HP, and Torque_lbft columns</li>
-            <li>Insert → Charts → Line Chart</li>
+            <li>
+              Insert → Charts → Scatter with Smooth Lines (a scatter chart puts the first column,
+              RPM, on the x-axis)
+            </li>
             <li>Customize axis labels, title, colors</li>
             <li>Right-click chart → Select Data to add/remove series</li>
           </ol>
           <div className="bg-background-secondary border-l-4 border-accent-tertiary p-4 mt-4">
             <p className="text-sm text-text-tertiary">
-              <strong>Pro tip:</strong> Use "Scatter with Smooth Lines" chart type for smoother
-              curves. Add secondary Y-axis for torque if scales differ significantly.
+              <strong>Pro tip:</strong> Add a secondary Y-axis for torque if the scales differ
+              significantly.
             </p>
           </div>
         </div>
@@ -721,71 +844,95 @@ export default function HelpPage(): React.ReactElement {
                 className="text-center py-12"
               >
                 <FaQuestionCircle className="w-16 h-16 text-text-tertiary mx-auto mb-4" />
-                <h3 className="font-mono text-2xl font-bold mb-3">No articles found</h3>
+                <h2 className="font-mono text-2xl font-bold mb-3">No articles found</h2>
                 <p className="text-text-secondary mb-6">
                   Try a different search term or category, or{' '}
-                  <a
-                    href="/contact"
-                    className="text-accent-primary hover:text-accent-tertiary underline"
-                  >
+                  <Link href="/contact/" className={linkClass}>
                     contact support
-                  </a>
+                  </Link>
                   .
                 </p>
               </m.div>
             ) : (
-              <div className="space-y-4">
-                {filteredArticles.map((article, index) => {
-                  const Icon = article.icon
-                  const isExpanded = expandedArticle === article.id
+              <div className="space-y-12">
+                {categories
+                  .filter((category) => category.id !== 'all')
+                  .map((category) => {
+                    const articles = filteredArticles.filter(
+                      (article) => article.category === category.id
+                    )
+                    if (articles.length === 0) return null
 
-                  return (
-                    <m.div
-                      key={article.id}
-                      initial="initial"
-                      whileInView="animate"
-                      viewport={{ once: true }}
-                      variants={fadeInUp}
-                      transition={{ delay: index * 0.03 }}
-                      className="border-2 border-dashed border-border"
-                    >
-                      {/* Article Header */}
-                      <button
-                        onClick={() => toggleArticle(article.id)}
-                        className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors text-left"
-                        aria-expanded={isExpanded}
-                      >
-                        <div className="flex items-start gap-4 flex-1">
-                          <Icon className="w-5 h-5 text-accent-primary mt-1 flex-shrink-0" />
-                          <div className="flex-1">
-                            <h3 className="font-mono text-lg font-bold mb-1">{article.title}</h3>
-                            <p className="text-text-secondary text-sm">{article.problem}</p>
-                            <p className="text-text-tertiary text-xs mt-2">
-                              Category: {article.category}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-accent-primary ml-4">
-                          {isExpanded ? (
-                            <FaChevronDown className="w-5 h-5" />
-                          ) : (
-                            <FaChevronRight className="w-5 h-5" />
-                          )}
-                        </div>
-                      </button>
+                    return (
+                      <div key={category.id}>
+                        <h2 className="font-mono text-2xl font-bold mb-6">{category.label}</h2>
+                        <div className="space-y-4">
+                          {articles.map((article, index) => {
+                            const Icon = article.icon
+                            const isExpanded = expandedArticle === article.id
+                            const panelId = `${article.id}-solution`
 
-                      {/* Article Content */}
-                      {isExpanded && (
-                        <div className="p-6 pt-0 border-t-2 border-dashed border-border">
-                          <h4 className="font-mono font-bold mb-3 text-accent-primary">
-                            Solution:
-                          </h4>
-                          {article.solution}
+                            return (
+                              <m.div
+                                key={article.id}
+                                initial="initial"
+                                whileInView="animate"
+                                viewport={{ once: true }}
+                                variants={fadeInUp}
+                                transition={{ delay: index * 0.03 }}
+                                className="border-2 border-dashed border-border"
+                              >
+                                {/* Article Header */}
+                                <button
+                                  onClick={() => toggleArticle(article.id)}
+                                  className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors text-left"
+                                  aria-expanded={isExpanded}
+                                  aria-controls={panelId}
+                                >
+                                  <div className="flex items-start gap-4 flex-1">
+                                    <Icon className="w-5 h-5 text-accent-primary mt-1 flex-shrink-0" />
+                                    <div className="flex-1">
+                                      <h3 className="font-mono text-lg font-bold mb-1">
+                                        {article.title}
+                                      </h3>
+                                      <p className="text-text-secondary text-sm">
+                                        {article.problem}
+                                      </p>
+                                      <p className="text-text-tertiary text-xs mt-2">
+                                        Category: {article.category}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <div className="text-accent-primary ml-4">
+                                    {isExpanded ? (
+                                      <FaChevronDown className="w-5 h-5" />
+                                    ) : (
+                                      <FaChevronRight className="w-5 h-5" />
+                                    )}
+                                  </div>
+                                </button>
+
+                                {/* Article Content: always in the HTML, hidden with a class when collapsed */}
+                                <div
+                                  id={panelId}
+                                  className={
+                                    isExpanded
+                                      ? 'p-6 pt-0 border-t-2 border-dashed border-border'
+                                      : 'hidden'
+                                  }
+                                >
+                                  <h4 className="font-mono font-bold mb-3 text-accent-primary">
+                                    Solution:
+                                  </h4>
+                                  {article.solution}
+                                </div>
+                              </m.div>
+                            )
+                          })}
                         </div>
-                      )}
-                    </m.div>
-                  )
-                })}
+                      </div>
+                    )
+                  })}
               </div>
             )}
           </div>
@@ -815,14 +962,14 @@ export default function HelpPage(): React.ReactElement {
                 <FaBook className="w-8 h-8 text-accent-primary mx-auto mb-4" />
                 <h3 className="font-mono font-bold mb-2">Documentation</h3>
                 <p className="text-text-secondary text-sm mb-4">
-                  Complete user manual and API reference
+                  Installing, configuring and running PISTON
                 </p>
-                <a
-                  href="/docs"
+                <Link
+                  href="/docs/"
                   className="inline-block px-6 py-2 border-2 border-dashed border-border hover:border-accent-primary font-mono font-bold text-sm transition-colors"
                 >
                   Read Docs
-                </a>
+                </Link>
               </m.div>
 
               <m.div
@@ -838,12 +985,12 @@ export default function HelpPage(): React.ReactElement {
                 <p className="text-text-secondary text-sm mb-4">
                   Frequently asked questions about PISTON
                 </p>
-                <a
-                  href="/faq"
+                <Link
+                  href="/faq/"
                   className="inline-block px-6 py-2 border-2 border-dashed border-border hover:border-accent-primary font-mono font-bold text-sm transition-colors"
                 >
                   View FAQ
-                </a>
+                </Link>
               </m.div>
 
               <m.div
@@ -857,14 +1004,17 @@ export default function HelpPage(): React.ReactElement {
                 <FaEnvelope className="w-8 h-8 text-accent-primary mx-auto mb-4" />
                 <h3 className="font-mono font-bold mb-2">Contact Support</h3>
                 <p className="text-text-secondary text-sm mb-4">
-                  Email or Discord for personalized help
+                  Email us for help, or{' '}
+                  <a href={BUG_REPORT_URL} className={linkClass}>
+                    report a bug on GitHub
+                  </a>
                 </p>
-                <a
-                  href="/contact"
+                <Link
+                  href="/contact/"
                   className="inline-block px-6 py-2 border-2 border-dashed border-border hover:border-accent-primary font-mono font-bold text-sm transition-colors"
                 >
                   Get Support
-                </a>
+                </Link>
               </m.div>
             </div>
           </div>

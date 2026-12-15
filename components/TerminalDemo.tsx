@@ -1,44 +1,25 @@
 'use client'
 
 import { useEffect, useState, useRef, useCallback } from 'react'
+import { TERMINAL_OUTPUT } from './terminalDemoOutput'
 
-const DEMO_LINES = [
-  { text: '$ piston load --engine ls3_stock', type: 'command' as const, delay: 800 },
-  { text: '✓ Loaded: GM LS3 6.2L V8 (Stock)', type: 'success' as const, delay: 400 },
-  { text: '  Bore: 103.25mm | Stroke: 92.0mm | CR: 10.7:1', type: 'info' as const, delay: 200 },
-  { text: '', type: 'blank' as const, delay: 300 },
-  {
-    text: '$ piston simulate --rpm-range 2000:6500 --step 500',
-    type: 'command' as const,
-    delay: 800,
-  },
-  { text: '⠋ Running thermodynamic simulation...', type: 'info' as const, delay: 600 },
-  { text: '', type: 'blank' as const, delay: 200 },
-  { text: ' RPM   │ Power (HP) │ Torque (lb-ft) │  VE %', type: 'header' as const, delay: 100 },
-  { text: '───────┼────────────┼────────────────┼───────', type: 'header' as const, delay: 100 },
-  { text: ' 2000  │    125.3   │     328.4      │  72.1', type: 'data' as const, delay: 150 },
-  { text: ' 2500  │    172.8   │     362.8      │  76.8', type: 'data' as const, delay: 150 },
-  { text: ' 3000  │    215.7   │     377.2      │  80.4', type: 'data' as const, delay: 150 },
-  { text: ' 3500  │    264.1   │     395.5      │  84.2', type: 'data' as const, delay: 150 },
-  { text: ' 4000  │    305.1   │     399.8      │  87.1', type: 'data' as const, delay: 150 },
-  { text: ' 4500  │    352.9   │     411.4      │  89.3', type: 'data' as const, delay: 150 },
-  { text: ' 5000  │    385.2   │     403.9      │  88.7', type: 'data' as const, delay: 150 },
-  { text: ' 5500  │    418.6   │     399.2      │  87.2', type: 'data' as const, delay: 150 },
-  { text: ' 6000  │    436.8   │     382.1      │  84.8', type: 'data' as const, delay: 150 },
-  { text: ' 6500  │    430.2   │     346.8      │  80.1', type: 'data' as const, delay: 150 },
-  { text: '', type: 'blank' as const, delay: 300 },
-  { text: '✓ Simulation complete (0.42s)', type: 'success' as const, delay: 200 },
-  { text: '  Peak Power:  436.8 HP @ 6000 RPM', type: 'result' as const, delay: 150 },
-  { text: '  Peak Torque: 411.4 lb-ft @ 4500 RPM', type: 'result' as const, delay: 150 },
-  { text: '  Error vs GM Dyno: 4.2% (R² = 0.987)', type: 'result' as const, delay: 150 },
-  { text: '', type: 'blank' as const, delay: 500 },
-  {
-    text: '$ piston export --format csv --output results.csv',
-    type: 'command' as const,
-    delay: 600,
-  },
-  { text: '✓ Exported to results.csv (10 data points)', type: 'success' as const, delay: 400 },
-]
+type LineType = 'command' | 'success' | 'info' | 'header' | 'data' | 'result' | 'blank'
+
+function lineType(text: string, index: number): LineType {
+  if (index === 0) return 'command'
+  if (text.trim() === '') return 'blank'
+  if (text.startsWith('[OK] Peak')) return 'result'
+  if (text.startsWith('[OK]')) return 'success'
+  if (text.startsWith('[INFO]')) return 'info'
+  if (/^[=-]+$/.test(text.trim()) || /PISTON - |RPM {2}/.test(text)) return 'header'
+  return 'data'
+}
+
+const DEMO_LINES = TERMINAL_OUTPUT.split('\n').map((text, i) => ({
+  text,
+  type: lineType(text, i),
+  delay: i === 0 ? 800 : 60,
+}))
 
 const colorMap: Record<string, string> = {
   command: 'text-accent-tertiary',

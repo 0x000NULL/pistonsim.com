@@ -4,6 +4,8 @@ import ErrorBoundary from '@/components/ErrorBoundary'
 import SkipLink from '@/components/SkipLink'
 import MotionProvider from '@/components/MotionProvider'
 import WebVitals from '@/components/WebVitals'
+import { PUBLISHER } from '@/lib/release'
+import { SITE_NAME, ogImages } from '@/lib/seo'
 import '@/lib/polyfills'
 import './globals.css'
 
@@ -23,52 +25,26 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://pistonsim.com'),
   title: {
-    default: 'PISTON - Professional Engine Simulation',
+    default: 'PISTON Engine Simulator: Free Physics-Based Virtual Dyno',
     template: '%s | PISTON',
   },
   description:
-    'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
-  keywords: [
-    'engine simulation',
-    'dyno simulation',
-    'engine tuning',
-    'thermodynamics',
-    'automotive performance',
-    'engine building',
-    'virtual dyno',
-    'GT-POWER alternative',
-    'Ricardo WAVE alternative',
-    'LS engine simulation',
-    'engine modeling software',
-    'performance tuning',
-  ],
-  authors: [{ name: 'PISTON Development Team' }],
-  creator: 'PISTON',
-  publisher: 'PISTON',
+    'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
+  authors: [{ name: 'Ethan Aldrich', url: 'https://ethanaldrich.org' }],
+  creator: 'Ethan Aldrich',
+  publisher: PUBLISHER,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://pistonsim.com',
-    siteName: 'PISTON',
-    title: 'PISTON - Professional Engine Simulation',
+    url: './',
+    siteName: SITE_NAME,
+    title: 'PISTON Engine Simulator: Free Physics-Based Virtual Dyno',
     description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling validated against real dyno data.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'PISTON Engine Simulation Software',
-      },
-    ],
+      'Free piston engine simulator and virtual dyno for 64-bit Windows. Build an engine from real specs, run a dyno pull, get power and torque curves. Alpha.',
+    images: ogImages,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'PISTON - Professional Engine Simulation',
-    description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. <7% error rate validated against certified dyno data.',
-    images: ['/og-image.png'],
-  },
+  // Next fills the Twitter title, description and image from each page's openGraph.
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,
@@ -86,7 +62,7 @@ export const metadata: Metadata = {
     // yandex: 'your-yandex-verification-code',
   },
   alternates: {
-    canonical: 'https://pistonsim.com',
+    canonical: './',
   },
 }
 
@@ -97,10 +73,6 @@ export default function RootLayout({
 }>): React.ReactElement {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
       <body className="antialiased">
         <WebVitals />
         <SkipLink />

@@ -28,7 +28,6 @@ export const ROUTES = {
   DOWNLOAD: '/download/',
   DOCS: '/docs/',
   CONTACT: '/contact/',
-  CASE_STUDIES: '/case-studies/',
   COMPARISON: '/vs/',
   PRICING: '/pricing/',
   HELP: '/help/',
@@ -67,17 +66,12 @@ export interface RateLimitState {
 
 // FAQ
 export interface FAQItem {
+  /** Anchor on /faq/, e.g. 'is-it-free' */
+  id: string
   question: string
+  /** Plain text, shown as written (line breaks kept) and used verbatim in the FAQPage markup */
   answer: string
   category?: string
-}
-
-// Testimonials
-export interface TestimonialData {
-  quote: string
-  author: string
-  role?: string
-  company?: string
-  metric?: string
-  avatar?: string
+  /** Optional link shown after the answer */
+  link?: { href: string; label: string }
 }

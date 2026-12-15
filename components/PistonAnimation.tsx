@@ -78,8 +78,10 @@ export default function PistonAnimation(): React.ReactElement {
 
   return (
     <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors bg-background-secondary p-6">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-display font-semibold text-lg text-cyan">LIVE ENGINE CYCLE</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 className="font-display font-semibold text-lg text-cyan">
+          Four-stroke cycle (illustration)
+        </h3>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setRpm(Math.max(400, rpm - 200))}
@@ -224,7 +226,7 @@ export default function PistonAnimation(): React.ReactElement {
           </div>
           <div className="flex justify-between border-b border-border pb-1">
             <span className="text-text-tertiary">PRESSURE</span>
-            <span className="text-text-primary">{pressure.toFixed(1)} bar</span>
+            <span className="text-text-primary">{pressure.toFixed(1)}</span>
           </div>
           <div className="flex justify-between border-b border-border pb-1">
             <span className="text-text-tertiary">CYCLE</span>

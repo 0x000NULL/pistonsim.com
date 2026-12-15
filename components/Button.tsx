@@ -76,7 +76,7 @@ type ButtonProps = LinkButtonProps | ClickButtonProps
  * @example
  * ```tsx
  * // Internal link
- * <Button href="/features">View Features</Button>
+ * <Button href="/features/">View Features</Button>
  *
  * // External link
  * <Button href="https://github.com" external>GitHub</Button>

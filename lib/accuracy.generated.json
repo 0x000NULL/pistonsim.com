@@ -1,0 +1,287 @@
+{
+  "version": "0.1.0-alpha",
+  "generated": "2026-09-23",
+  "engines": 22,
+  "fleet": [
+    {
+      "metric": "MAPE",
+      "population": "all 22",
+      "power": 9.8,
+      "torque": 8.7
+    },
+    {
+      "metric": "RMSE",
+      "population": "all 22",
+      "power": 13.3,
+      "torque": 11.2
+    },
+    {
+      "metric": "MAPE",
+      "population": "NA only, 19",
+      "power": 10.6,
+      "torque": null
+    },
+    {
+      "metric": "RMSE",
+      "population": "NA only, 19",
+      "power": 14.1,
+      "torque": null
+    },
+    {
+      "metric": "MAPE",
+      "population": "measured-curve refs, 2",
+      "power": 7,
+      "torque": null
+    },
+    {
+      "metric": "MAPE",
+      "population": "published-peak refs, 20",
+      "power": 10.1,
+      "torque": null
+    }
+  ],
+  "perEngine": [
+    {
+      "engine": "GM LS3 6.2L V8",
+      "aspiration": "NA",
+      "reference": "measured",
+      "realHp": 430,
+      "simHp": 373,
+      "hpError": -13.2,
+      "realTq": 425,
+      "simTq": 432,
+      "tqError": 1.7
+    },
+    {
+      "engine": "Ford Coyote 5.0L V8",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 460,
+      "simHp": 451,
+      "hpError": -1.9,
+      "realTq": 420,
+      "simTq": 379,
+      "tqError": -9.7
+    },
+    {
+      "engine": "GM LS1 5.7L V8",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 350,
+      "simHp": 316,
+      "hpError": -9.7,
+      "realTq": 345,
+      "simTq": 382,
+      "tqError": 10.6
+    },
+    {
+      "engine": "Chevy LT4 6.2L SC V8",
+      "aspiration": "SC",
+      "reference": "measured",
+      "realHp": 650,
+      "simHp": 655,
+      "hpError": 0.8,
+      "realTq": 650,
+      "simTq": 693,
+      "tqError": 6.6
+    },
+    {
+      "engine": "Mopar 5.7L Hemi Eagle",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 345,
+      "simHp": 313,
+      "hpError": -9.2,
+      "realTq": 375,
+      "simTq": 366,
+      "tqError": -2.3
+    },
+    {
+      "engine": "Toyota 1UZ-FE VVT-i 4.0L V8",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 300,
+      "simHp": 306,
+      "hpError": 1.9,
+      "realTq": 310,
+      "simTq": 294,
+      "tqError": -5.3
+    },
+    {
+      "engine": "Ford Flathead V8 239",
+      "aspiration": "NA",
+      "reference": "historical",
+      "realHp": 100,
+      "simHp": 84,
+      "hpError": -16.2,
+      "realTq": 180,
+      "simTq": 155,
+      "tqError": -13.8
+    },
+    {
+      "engine": "BMW S54 3.2L I6",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 333,
+      "simHp": 407,
+      "hpError": 22.3,
+      "realTq": 262,
+      "simTq": 298,
+      "tqError": 13.8
+    },
+    {
+      "engine": "Toyota 2JZ-GE 3.0L I6",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 220,
+      "simHp": 238,
+      "hpError": 8.2,
+      "realTq": 210,
+      "simTq": 217,
+      "tqError": 3.4
+    },
+    {
+      "engine": "Toyota 2JZ-GTE 3.0L I6",
+      "aspiration": "turbo",
+      "reference": "published",
+      "realHp": 321,
+      "simHp": 337,
+      "hpError": 5,
+      "realTq": 315,
+      "simTq": 340,
+      "tqError": 7.9
+    },
+    {
+      "engine": "Nissan RB26DETT 2.6L I6",
+      "aspiration": "turbo",
+      "reference": "published",
+      "realHp": 330,
+      "simHp": 359,
+      "hpError": 8.8,
+      "realTq": 289,
+      "simTq": 288,
+      "tqError": -0.3
+    },
+    {
+      "engine": "Nissan RB26 NA 2.6L I6",
+      "aspiration": "NA",
+      "reference": "historical",
+      "realHp": 190,
+      "simHp": 206,
+      "hpError": 8.6,
+      "realTq": 180,
+      "simTq": 176,
+      "tqError": -2.2
+    },
+    {
+      "engine": "Nissan L28E 2.8L I6",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 145,
+      "simHp": 142,
+      "hpError": -2,
+      "realTq": 152,
+      "simTq": 177,
+      "tqError": 16.5
+    },
+    {
+      "engine": "Honda K24A2 2.4L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 200,
+      "simHp": 209,
+      "hpError": 4.6,
+      "realTq": 171,
+      "simTq": 176,
+      "tqError": 3.2
+    },
+    {
+      "engine": "Honda K20A Type R 2.0L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 220,
+      "simHp": 238,
+      "hpError": 8.3,
+      "realTq": 152,
+      "simTq": 155,
+      "tqError": 2.1
+    },
+    {
+      "engine": "Honda F20C 2.0L VTEC",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 240,
+      "simHp": 315,
+      "hpError": 31.1,
+      "realTq": 153,
+      "simTq": 188,
+      "tqError": 22.6
+    },
+    {
+      "engine": "Honda B18C 1.8L VTEC",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 195,
+      "simHp": 264,
+      "hpError": 35.5,
+      "realTq": 130,
+      "simTq": 166,
+      "tqError": 27.9
+    },
+    {
+      "engine": "Honda D16Y8 1.6L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 127,
+      "simHp": 125,
+      "hpError": -1.7,
+      "realTq": 107,
+      "simTq": 115,
+      "tqError": 7.5
+    },
+    {
+      "engine": "Honda J35A3 3.5L V6",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 240,
+      "simHp": 229,
+      "hpError": -4.6,
+      "realTq": 212,
+      "simTq": 235,
+      "tqError": 11.1
+    },
+    {
+      "engine": "Toyota 4A-GE 1.6L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 160,
+      "simHp": 167,
+      "hpError": 4.2,
+      "realTq": 115,
+      "simTq": 120,
+      "tqError": 4.3
+    },
+    {
+      "engine": "Nissan KA24DE 2.4L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 155,
+      "simHp": 170,
+      "hpError": 9.7,
+      "realTq": 160,
+      "simTq": 170,
+      "tqError": 6.2
+    },
+    {
+      "engine": "Mazda BP 1.8L I4",
+      "aspiration": "NA",
+      "reference": "published",
+      "realHp": 130,
+      "simHp": 140,
+      "hpError": 7.6,
+      "realTq": 114,
+      "simTq": 129,
+      "tqError": 13.3
+    }
+  ]
+}

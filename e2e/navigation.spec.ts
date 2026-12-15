@@ -1,4 +1,15 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+/**
+ * Focus the skip link the way a keyboard user would. WebKit, like Safari by default, moves
+ * Tab focus only between form controls, so there the link is focused directly.
+ */
+async function focusSkipLink(page: Page, browserName: string) {
+  const skipLink = page.getByRole('link', { name: /skip to main content/i })
+  if (browserName === 'webkit') await skipLink.focus()
+  else await page.keyboard.press('Tab')
+  return skipLink
+}
 
 test.describe('Navigation', () => {
   test('should render main navigation links', async ({ page }) => {
@@ -25,7 +36,7 @@ test.describe('Navigation', () => {
       .first()
       .click()
     await expect(page).toHaveURL(/.*features/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/features/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/what piston simulates/i)
   })
 
   test('should navigate to about page', async ({ page }) => {
@@ -33,7 +44,7 @@ test.describe('Navigation', () => {
 
     await page.getByRole('link', { name: /about/i }).first().click()
     await expect(page).toHaveURL(/.*about/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/simulation accessible/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/what is piston/i)
   })
 
   test('should navigate to FAQ page', async ({ page }) => {
@@ -44,22 +55,17 @@ test.describe('Navigation', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/faq|questions/i)
   })
 
-  test('should have skip link for accessibility', async ({ page }) => {
+  test('should have skip link for accessibility', async ({ page, browserName }) => {
     await page.goto('/')
 
-    // Tab to focus skip link
-    await page.keyboard.press('Tab')
-
-    // Check skip link is visible when focused
-    const skipLink = page.getByText(/skip to main content/i)
+    const skipLink = await focusSkipLink(page, browserName)
     await expect(skipLink).toBeFocused()
   })
 
-  test('should navigate using skip link', async ({ page }) => {
+  test('should navigate using skip link', async ({ page, browserName }) => {
     await page.goto('/')
 
-    // Tab to skip link and activate
-    await page.keyboard.press('Tab')
+    await focusSkipLink(page, browserName)
     await page.keyboard.press('Enter')
 
     // Main content should be focused

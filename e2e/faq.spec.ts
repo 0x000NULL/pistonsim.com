@@ -21,7 +21,7 @@ test.describe('FAQ Page', () => {
     await firstQuestion.click()
 
     // Answer should be visible
-    await expect(page.getByText(/physics-based thermodynamic modeling/i)).toBeVisible()
+    await expect(page.getByText(/run a simulated dyno pull/i)).toBeVisible()
   })
 
   test('should collapse FAQ item on second click', async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe('FAQ Page', () => {
 
     // Click to expand
     await firstQuestion.click()
-    const answer = page.getByText(/physics-based thermodynamic modeling/i)
+    const answer = page.getByText(/run a simulated dyno pull/i)
     await expect(answer).toBeVisible()
 
     // Click to collapse

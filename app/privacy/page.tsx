@@ -1,32 +1,25 @@
 import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import LegalLayout from '@/components/LegalLayout'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for PISTON engine simulation software',
-  openGraph: {
-    title: 'Privacy Policy - PISTON',
-    description: 'How PISTON protects your data and privacy',
-    url: 'https://pistonsim.com/privacy/',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://pistonsim.com/privacy/',
-  },
-}
+export const metadata: Metadata = pageMetadata(
+  'Privacy Policy',
+  'What pistonsim.com collects (newsletter email via Resend, Cloudflare Web Analytics), why, how long it is kept, and how to exercise your privacy rights.'
+)
 
 export default function PrivacyPage(): React.ReactElement {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="November 4, 2025">
+    <LegalLayout title="Privacy Policy" lastUpdated="2026-12-14">
       <div className="space-y-12 text-text-secondary">
         {/* Introduction */}
         <div>
           <p className="mb-6 text-lg">
-            At Piston LLC (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), we are committed to
+            At Fimil, Inc. (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), we are committed to
             protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and
             safeguard your information when you visit our website pistonsim.com
             (&quot;Website&quot;) and use our PISTON engine simulation software
-            (&quot;Software&quot;).
+            (&quot;Software&quot;). Fimil, Inc. is the controller of the personal data described in
+            this policy.
           </p>
           <p className="mb-6">
             We believe in transparency and minimal data collection. This policy describes our
@@ -99,9 +92,8 @@ export default function PrivacyPage(): React.ReactElement {
               your engine configurations.
             </li>
             <li>
-              <strong>No Account Information:</strong> During alpha, no account creation is
-              required. We do not collect names, phone numbers, addresses, or other personal
-              identifiers.
+              <strong>No Account Information:</strong> PISTON has no accounts. We do not collect
+              names, phone numbers, addresses, or other personal identifiers.
             </li>
             <li>
               <strong>No Behavioral Tracking:</strong> We do not track your behavior across other
@@ -271,7 +263,9 @@ export default function PrivacyPage(): React.ReactElement {
               <strong>Purpose:</strong> Newsletter delivery and email communications
             </li>
             <li>
-              <strong>Data Shared:</strong> Email addresses of newsletter subscribers only
+              <strong>Data Shared:</strong> The email address you submit and the date it was added
+              to the mailing list. When a newsletter is sent, Resend also records whether each email
+              was delivered, bounced or marked as spam, and any unsubscribe.
             </li>
             <li>
               <strong>Privacy Policy:</strong>{' '}
@@ -400,7 +394,7 @@ export default function PrivacyPage(): React.ReactElement {
             8.3 How to Exercise Your Rights
           </h3>
           <p className="mb-4">
-            To exercise any of these rights, contact us at the email address in Section 12. We will
+            To exercise any of these rights, contact us at the email address in Section 13. We will
             respond to your request within 30 days.
           </p>
           <p>
@@ -421,7 +415,7 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <p>
             If you are a parent or guardian and believe your child has provided us with personal
-            information, please contact us at the email address in Section 12.
+            information, please contact us at the email address in Section 13.
           </p>
         </div>
 
@@ -447,7 +441,7 @@ export default function PrivacyPage(): React.ReactElement {
             11. International Data Transfers
           </h2>
           <p className="mb-4">
-            Piston LLC operates in the United States. If you access our Website from outside the
+            Fimil, Inc. operates in the United States. If you access our Website from outside the
             U.S., your information may be transferred to, stored in, and processed in the United
             States or other countries where our service providers operate.
           </p>
@@ -487,7 +481,7 @@ export default function PrivacyPage(): React.ReactElement {
           </p>
           <div className="p-4 border border-dashed border-border bg-background-secondary rounded">
             <p className="font-mono">
-              <strong className="text-text-primary">Piston LLC</strong>
+              <strong className="text-text-primary">Fimil, Inc.</strong>
               <br />
               Email: support@pistonsim.com
               <br />

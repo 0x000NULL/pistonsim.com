@@ -1,4 +1,5 @@
 import { FAQItem } from './types'
+import { PUBLISHER, definition } from './release'
 
 /**
  * Generates JSON-LD structured data for SoftwareApplication schema
@@ -11,36 +12,33 @@ export function getSoftwareApplicationSchema(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'PISTON',
-    applicationCategory: 'EngineeringApplication',
-    applicationSubCategory: 'Engine Simulation Software',
-    operatingSystem: 'Windows, macOS, Linux',
-    description:
-      'Professional-grade engine simulation at enthusiast-accessible pricing. Physics-based thermodynamic modeling for engine builders, tuners, and automotive enthusiasts.',
+    applicationCategory: 'DesignApplication',
+    applicationSubCategory: 'Engine simulation and virtual dynamometer',
+    operatingSystem: 'Windows (64-bit)',
+    description: definition,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      description: 'Free during alpha development phase',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '50',
     },
     featureList: [
-      'Virtual dyno with <7% error rate',
-      'Real parts database with 50+ components',
-      'Thermodynamic engine modeling',
-      'Validated against certified GM dyno data',
+      'Thermodynamic engine cycle with Wiebe combustion and Woschni heat transfer',
+      'Virtual inertia and brake dyno with SAE J1349 correction',
+      'Slider-crank kinematics and Chen-Flynn friction',
+      'Desktop GUI and command-line tool',
+      'CSV and JSON export; self-contained HTML reports',
+      'Seeded parts database (alpha)',
+      'Turbocharger and supercharger models (unvalidated)',
     ],
     url: 'https://pistonsim.com',
+    publisher: { '@type': 'Organization', name: PUBLISHER },
   }
 }
 
 /**
  * Generates JSON-LD structured data for Organization schema
- * Used on the about page to describe PISTON as an organization
+ * Used on the about page to describe PISTON's publisher
  *
  * @returns Organization schema object
  */
@@ -48,14 +46,9 @@ export function getOrganizationSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'PISTON',
+    name: PUBLISHER,
     url: 'https://pistonsim.com',
-    logo: 'https://pistonsim.com/og-image.png',
-    description: 'Making professional-grade engine simulation accessible to everyone',
-    foundingDate: '2024',
-    sameAs: [
-      // Add social media URLs when available
-    ],
+    logo: 'https://pistonsim.com/logo.png',
   }
 }
 
@@ -82,40 +75,7 @@ export function getFAQSchema(faqs: FAQItem[]): Record<string, unknown> {
 }
 
 /**
- * Generates JSON-LD structured data for Product schema
- * Used on the features page to describe PISTON as a product
- *
- * @returns Product schema object
- */
-export function getProductSchema(): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'PISTON Engine Simulation Software',
-    description:
-      'Professional-grade thermodynamic engine modeling with virtual dyno, parts database, and validated accuracy.',
-    brand: {
-      '@type': 'Brand',
-      name: 'PISTON',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: '2025-12-31',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '50',
-    },
-  }
-}
-
-/**
  * Generates JSON-LD structured data for WebSite schema
- * Used for site-wide search functionality
  *
  * @returns WebSite schema object
  */
@@ -125,24 +85,6 @@ export function getWebSiteSchema(): Record<string, unknown> {
     '@type': 'WebSite',
     name: 'PISTON',
     url: 'https://pistonsim.com',
-    description: 'Professional engine simulation software',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://pistonsim.com/search?q={search_term_string}',
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    description: definition,
   }
-}
-
-/**
- * Utility to safely stringify JSON-LD data for script tags
- *
- * @param data - Schema object to stringify
- * @returns Safely stringified JSON
- */
-export function stringifySchema(data: Record<string, unknown>): string {
-  return JSON.stringify(data)
 }

@@ -219,7 +219,7 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
     return new Response(
       JSON.stringify({
         success: true,
-        message: 'Successfully subscribed! Check your email for confirmation.',
+        message: 'Successfully subscribed.',
       } as NewsletterResponse),
       {
         status: 200,

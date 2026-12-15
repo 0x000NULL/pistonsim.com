@@ -32,6 +32,8 @@ export const release = {
     bytes: 7593182,
     sha256: '7bfda6d91cf9d6da4fefe1ff437dac3a4518478c48d164710fafbd6f77eaa784',
   } satisfies ReleaseFile,
+  /** What the release package bundles: files in data/engines and data/fuels, rows in the parts database */
+  contents: { engines: 32, parts: 267, fuels: 15, dieselEngines: 3 },
 } as const
 
 /** Site-relative URL of a release file */
@@ -43,3 +45,35 @@ export function downloadUrl(file: ReleaseFile): string {
 export function sizeMB(file: ReleaseFile): string {
   return (file.bytes / 1_000_000).toFixed(1)
 }
+
+/**
+ * Accuracy of this release, copied from docs/validation/accuracy.generated.md inside the release
+ * package. Never take these from another build: the engine repo's newer report describes
+ * unreleased code. Update together with `release` at every release.
+ */
+export const accuracy = {
+  generated: '2026-09-23',
+  engines: 22,
+  powerMape: 9.8, // %, all 22 engines
+  torqueMape: 8.7, // %
+  measuredRefs: 2, // LS3 and LT4: GM dyno charts digitized from published images
+  worstUnder: -16.2, // Ford Flathead 239, peak power
+  worstOver: 35.5, // Honda B18C, peak power
+} as const
+
+/** Who publishes PISTON: the publisher, owner and copyright holder named on this site. */
+export const PUBLISHER = 'Fimil, Inc.'
+
+/** The one definition of PISTON. Every page that defines PISTON uses this text. */
+export const definition = `PISTON is a free, physics-based engine simulator and virtual dyno for 64-bit Windows. Describe an engine, run a simulated dyno pull, and get power and torque curves. It is an early alpha (v${release.version.replace(/-.*$/, '')}, released ${release.date}).`
+
+/** The one answer to "Is PISTON free?", taken from the EULA shipped with the release. */
+export const freeAnswer =
+  'PISTON is free. The end-user licence shipped with each release lets you install and run it on machines you control for any purpose, including commercial work, with no account and no payment. The source code is proprietary: the licence does not allow redistribution, modification or reverse engineering. Each release is governed by the licence text shipped inside it, and there is no paid tier today.'
+
+/** The one accuracy paragraph, built from `accuracy` so the figures live in one place. */
+export const accuracyParagraph = `For release ${release.version}, PISTON's simulated peak power differs from the reference figure by ${accuracy.powerMape}% on average across ${accuracy.engines} engines, and peak torque by ${accuracy.torqueMape}%. Individual engines range from ${Math.round(-accuracy.worstUnder)}% under to ${Math.round(accuracy.worstOver)}% over. The comparison covers peak values at wide-open throttle only. Two references are GM dyno charts (LS3 and LT4) digitized from published images; the other ${accuracy.engines - accuracy.measuredRefs} are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified.`
+
+/** Platform line shown under download buttons; rendered outside motion wrappers. */
+export const platformLine =
+  'For 64-bit Windows PCs. There is no Mac, Linux, ChromeOS, Android, iPhone or web version.'

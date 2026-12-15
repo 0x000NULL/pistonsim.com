@@ -2,15 +2,8 @@
 
 import React from 'react'
 import { m } from 'framer-motion'
-import {
-  FaEnvelope,
-  FaGithub,
-  FaDiscord,
-  FaBug,
-  FaLightbulb,
-  FaUsers,
-  FaClock,
-} from 'react-icons/fa'
+import Link from 'next/link'
+import { FaEnvelope, FaGithub, FaBug, FaLightbulb } from 'react-icons/fa'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
@@ -46,6 +39,7 @@ export default function ContactPage(): React.ReactElement {
         {/* Contact Methods */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
+            <h2 className="sr-only">Ways to contact us</h2>
             <div className="grid md:grid-cols-2 gap-8">
               {/* Email Support */}
               <m.div
@@ -69,10 +63,6 @@ export default function ContactPage(): React.ReactElement {
                     >
                       support@pistonsim.com
                     </a>
-                    <div className="flex items-start gap-2 text-sm text-text-tertiary mt-4">
-                      <FaClock className="w-4 h-4 mt-1 flex-shrink-0" />
-                      <span>Expected response time: 24-48 hours during alpha</span>
-                    </div>
                   </div>
                 </Card>
               </m.div>
@@ -91,9 +81,7 @@ export default function ContactPage(): React.ReactElement {
                   description="Found a bug? Help us improve PISTON"
                 >
                   <div className="mt-4 space-y-3">
-                    <p className="text-sm text-text-secondary">
-                      Report bugs on our GitHub Issues page for faster resolution:
-                    </p>
+                    <p className="text-sm text-text-secondary">Report bugs on GitHub Issues:</p>
                     <a
                       href="https://github.com/pistonsim/piston/issues/new?template=bug_report.md"
                       target="_blank"
@@ -103,9 +91,20 @@ export default function ContactPage(): React.ReactElement {
                       <FaGithub className="w-4 h-4" />
                       Report on GitHub
                     </a>
+                    <p className="text-sm text-text-secondary">
+                      Or email{' '}
+                      <a
+                        href="mailto:support@pistonsim.com?subject=Bug%20report"
+                        className="text-accent-primary hover:text-accent-tertiary underline"
+                      >
+                        support@pistonsim.com
+                      </a>
+                      .
+                    </p>
                     <p className="text-xs text-text-tertiary mt-3">
-                      Please include: Steps to reproduce, expected vs. actual behavior, system info,
-                      and configuration file if applicable.
+                      Please include: the PISTON version (<code>bin\piston.exe version</code>),
+                      steps to reproduce, expected vs. actual behavior, system info, and
+                      configuration file if applicable.
                     </p>
                   </div>
                 </Card>
@@ -138,42 +137,7 @@ export default function ContactPage(): React.ReactElement {
                       Request Feature
                     </a>
                     <p className="text-xs text-text-tertiary mt-3">
-                      Describe the feature, use case, and expected benefits. We prioritize based on
-                      community demand.
-                    </p>
-                  </div>
-                </Card>
-              </m.div>
-
-              {/* Community */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.3 }}
-              >
-                <Card
-                  icon={FaUsers}
-                  title="Join the Community"
-                  description="Connect with other PISTON users"
-                >
-                  <div className="mt-4 space-y-3">
-                    <p className="text-sm text-text-secondary">
-                      Join our Discord server for real-time discussions, tips, and support:
-                    </p>
-                    <a
-                      href="https://discord.gg/pistonsim"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#5865F2] hover:bg-[#4752C4] border-2 border-dashed border-[#5865F2] hover:border-[#4752C4] font-mono font-bold text-sm transition-all duration-200"
-                    >
-                      <FaDiscord className="w-4 h-4" />
-                      Join Discord
-                    </a>
-                    <p className="text-xs text-text-tertiary mt-3">
-                      Share your builds, get help from the community, and stay updated on
-                      development progress.
+                      Describe the feature, use case, and expected benefits.
                     </p>
                   </div>
                 </Card>
@@ -219,15 +183,17 @@ export default function ContactPage(): React.ReactElement {
                     <p className="font-bold text-white mb-1">2. Steps to Reproduce</p>
                     <p className="text-sm">Provide exact commands or actions to trigger the bug</p>
                     <code className="block bg-black text-accent-tertiary p-2 font-mono text-xs mt-1">
-                      $ piston load --engine ls3_stock
-                      <br />
-                      $ piston simulate --rpm-range 1000:7000 --step 250
-                      <br />$ [bug occurs here]
+                      &gt; bin\piston.exe validate -c data\engines\ls3_stock.json <br />
+                      &gt; bin\piston.exe simulate -c data\engines\ls3_stock.json -o ls3.csv <br />
+                      &gt; [bug occurs here]
                     </code>
                   </div>
                   <div>
                     <p className="font-bold text-white mb-1">3. System Information</p>
-                    <p className="text-sm">OS version, PISTON version, hardware specs</p>
+                    <p className="text-sm">
+                      Windows version, PISTON version (<code>bin\piston.exe version</code>),
+                      hardware specs
+                    </p>
                   </div>
                   <div>
                     <p className="font-bold text-white mb-1">4. Configuration File</p>
@@ -288,42 +254,38 @@ export default function ContactPage(): React.ReactElement {
                     <li className="flex items-start gap-2">
                       <span className="text-accent-primary mt-1">•</span>
                       <span>
-                        <a
-                          href="/docs"
+                        <Link
+                          href="/docs/"
                           className="text-accent-primary hover:text-accent-tertiary underline"
                         >
                           Documentation
-                        </a>{' '}
-                        - Complete user manual and guides
+                        </Link>{' '}
+                        - Quick start and user guides
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent-primary mt-1">•</span>
                       <span>
-                        <a
-                          href="/faq"
+                        <Link
+                          href="/faq/"
                           className="text-accent-primary hover:text-accent-tertiary underline"
                         >
                           FAQ
-                        </a>{' '}
-                        - Common questions about accuracy, pricing, features
+                        </Link>{' '}
+                        - Common questions about accuracy, features and the licence
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent-primary mt-1">•</span>
                       <span>
-                        <a
-                          href="/help"
+                        <Link
+                          href="/help/"
                           className="text-accent-primary hover:text-accent-tertiary underline"
                         >
                           Help Center
-                        </a>{' '}
+                        </Link>{' '}
                         - Troubleshooting and how-to guides
                       </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>Discord Community - Real-time help from other users</span>
                     </li>
                   </ul>
                   <p className="text-sm mt-4">
@@ -375,83 +337,13 @@ export default function ContactPage(): React.ReactElement {
               </div>
               <p className="text-sm text-text-tertiary mt-4">
                 We respect your privacy. Unsubscribe anytime. See our{' '}
-                <a
-                  href="/privacy"
+                <Link
+                  href="/privacy/"
                   className="text-accent-primary hover:text-accent-tertiary underline"
                 >
                   Privacy Policy
-                </a>
+                </Link>
                 .
-              </p>
-            </m.div>
-          </div>
-        </section>
-
-        {/* Response Times */}
-        <section className="py-20">
-          <div className="container-custom max-w-4xl">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="bg-background-secondary border-2 border-dashed border-border p-8"
-            >
-              <h2 className="font-mono text-2xl font-bold mb-6 flex items-center gap-3">
-                <FaClock className="text-accent-primary" />
-                Expected Response Times
-              </h2>
-              <div className="grid md:grid-cols-2 gap-6 text-text-secondary">
-                <div>
-                  <h3 className="font-mono font-bold text-white mb-2">During Alpha Phase</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>Email:</strong> 24-48 hours (weekdays)
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>GitHub Issues:</strong> 48-72 hours
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>Discord:</strong> Community-driven (usually faster)
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-mono font-bold text-white mb-2">Priority Handling</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>Critical bugs:</strong> Same day when possible
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>Data accuracy issues:</strong> High priority
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-accent-primary mt-1">•</span>
-                      <span>
-                        <strong>Feature requests:</strong> Evaluated monthly
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <p className="text-sm text-text-tertiary mt-6 pt-6 border-t border-border">
-                Note: PISTON is currently in alpha with a small team. We appreciate your patience
-                and understanding as we work to improve the software.
               </p>
             </m.div>
           </div>

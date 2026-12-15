@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { NavLink, ROUTES } from '@/lib/types'
 import NewsletterForm from '@/components/NewsletterForm'
+import { PUBLISHER } from '@/lib/release'
 
 /**
  * Site footer with navigation, newsletter signup, and legal links
@@ -37,11 +38,15 @@ export default function Footer(): React.ReactElement {
     product: [
       { href: ROUTES.HOME, label: 'Home' },
       { href: ROUTES.FEATURES, label: 'Features' },
-      { href: ROUTES.DOWNLOAD, label: 'Download' },
+      { href: ROUTES.DOWNLOAD, label: 'Download for Windows' },
+      { href: ROUTES.DOCS, label: 'Docs' },
+      { href: ROUTES.PRICING, label: 'Is it free?' },
       { href: ROUTES.FAQ, label: 'FAQ' },
+      { href: ROUTES.CHANGELOG, label: 'Release notes' },
     ],
     company: [
       { href: ROUTES.ABOUT, label: 'About' },
+      { href: ROUTES.HELP, label: 'Troubleshooting' },
       { href: ROUTES.CONTACT, label: 'Contact' },
     ],
     legal: [
@@ -63,14 +68,14 @@ export default function Footer(): React.ReactElement {
               </span>
             </div>
             <p className="text-text-secondary text-sm mb-6">
-              Professional-grade engine simulation at enthusiast-accessible pricing.
+              Free physics-based engine simulator and virtual dyno for 64-bit Windows.
             </p>
 
             {/* Newsletter Signup */}
             <div>
-              <h3 className="font-display font-semibold text-text-primary mb-3 text-sm">
+              <p className="font-display font-semibold text-text-primary mb-3 text-sm">
                 Stay Updated
-              </h3>
+              </p>
               <p className="text-text-tertiary text-xs mb-4">
                 Get notified about new features and updates.
               </p>
@@ -134,7 +139,7 @@ export default function Footer(): React.ReactElement {
         <div className="pt-8 border-t-2 border-dashed border-border">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-text-tertiary text-sm">
-              © {currentYear} PISTON. All rights reserved.
+              © {currentYear} {PUBLISHER} All rights reserved.
             </p>
           </div>
         </div>

@@ -184,3 +184,8 @@ select:focus-visible {
     contain: layout style;
   }
 }
+
+/* Long paths and hashes in inline code must wrap on phones rather than widen the page */
+code {
+  overflow-wrap: anywhere;
+}

@@ -1,52 +1,53 @@
 'use client'
 
-import { useState, memo } from 'react'
-import { m, AnimatePresence } from 'framer-motion'
+import { useEffect, useId, useState, memo } from 'react'
+import Link from 'next/link'
+import { m } from 'framer-motion'
 import { FiChevronDown } from '@/lib/icons'
 
 interface FAQItemProps {
+  /** Anchor id; the item opens when the URL hash points at it */
+  id: string
   question: string
   answer: string
+  link?: { href: string; label: string }
   defaultOpen?: boolean
 }
 
 /**
- * Accessible FAQ accordion item
+ * Accessible FAQ accordion item.
  *
- * Features:
- * - Smooth expand/collapse animation
- * - Keyboard navigation (Enter/Space to toggle)
- * - ARIA attributes for accessibility
- * - Rotating chevron indicator
- *
- * @param question - The question text
- * @param answer - The answer text
- * @param defaultOpen - Whether the item starts expanded
+ * The answer is always in the HTML (hidden with a CSS class while closed), so
+ * crawlers that never click still read it.
  */
 const FAQItem = memo(function FAQItem({
+  id,
   question,
   answer,
+  link,
   defaultOpen = false,
 }: FAQItemProps): React.ReactElement {
   const [isOpen, setIsOpen] = useState(defaultOpen)
+  const panelId = useId()
 
-  const toggleOpen = () => {
-    setIsOpen((prev) => !prev)
-  }
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      toggleOpen()
+  useEffect(() => {
+    const openIfTargeted = () => {
+      if (window.location.hash === `#${id}`) setIsOpen(true)
     }
-  }
+    openIfTargeted()
+    window.addEventListener('hashchange', openIfTargeted)
+    return () => window.removeEventListener('hashchange', openIfTargeted)
+  }, [id])
 
   return (
-    <div className="border-2 border-dashed border-border hover:border-border-hover transition-colors duration-200">
+    <div
+      id={id}
+      className="scroll-mt-24 border-2 border-dashed border-border hover:border-border-hover transition-colors duration-200"
+    >
       <button
-        onClick={toggleOpen}
-        onKeyDown={handleKeyDown}
+        onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
+        aria-controls={panelId}
         className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         type="button"
       >
@@ -60,19 +61,30 @@ const FAQItem = memo(function FAQItem({
         </m.div>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <m.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeInOut' }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-4 pt-2 text-text-secondary leading-relaxed">{answer}</div>
-          </m.div>
+      <div
+        id={panelId}
+        className={
+          isOpen
+            ? 'px-6 pb-4 pt-2 text-text-secondary leading-relaxed whitespace-pre-line'
+            : 'hidden'
+        }
+      >
+        {answer}
+        {link && (
+          <>
+            {' '}
+            {link.href.startsWith('/') ? (
+              <Link href={link.href} className="text-accent-primary hover:underline">
+                {link.label}
+              </Link>
+            ) : (
+              <a href={link.href} className="text-accent-primary hover:underline">
+                {link.label}
+              </a>
+            )}
+          </>
         )}
-      </AnimatePresence>
+      </div>
     </div>
   )
 })

@@ -8,7 +8,7 @@ import Footer from '@/components/Footer'
 import DownloadButton from '@/components/DownloadButton'
 import Card from '@/components/Card'
 import { fadeInUp } from '@/lib/animations'
-import { release, downloadUrl } from '@/lib/release'
+import { definition, downloadUrl, platformLine, release } from '@/lib/release'
 
 const codeClass = 'text-accent-tertiary bg-background-secondary px-2 py-1'
 const blockClass =
@@ -28,19 +28,13 @@ export default function DownloadPage(): React.ReactElement {
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
-              DOWNLOAD PISTON
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6 uppercase">
+              Download the PISTON engine simulator for Windows
             </h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12 max-w-2xl mx-auto">
-              Free for personal and commercial use under the end-user licence included in the
-              download (<code className="text-accent-tertiary">EULA.md</code>). PISTON is an alpha:
-              expect rough edges.
+              {definition} Free for any use, including commercial, under the end-user licence in the
+              download (<code className="text-accent-tertiary">EULA.md</code>).
             </p>
 
             {/* Download Buttons */}
@@ -55,8 +49,8 @@ export default function DownloadPage(): React.ReactElement {
                 Verify your download
               </a>
             </p>
-            <p className="text-sm text-text-tertiary mt-2">There are no macOS or Linux builds.</p>
-          </m.div>
+            <p className="text-sm text-text-tertiary mt-2">{platformLine}</p>
+          </div>
         </section>
 
         {/* Quick Navigation */}
@@ -242,23 +236,76 @@ export default function DownloadPage(): React.ReactElement {
               variants={fadeInUp}
               className="space-y-6"
             >
-              <div className="p-4 bg-black border-l-4 border-accent-primary">
-                <p className="text-sm flex items-start gap-2 text-text-secondary">
-                  <FaExclamationTriangle className="text-accent-primary mt-1 flex-shrink-0" />
-                  <span>
-                    PISTON has no code-signing certificate yet, so Windows SmartScreen may warn when
-                    you first run the installer or an executable. If you choose to proceed, click
-                    &quot;More info&quot; → &quot;Run anyway&quot;. Check the SHA-256 checksum below
-                    first: it is the substitute for a signature.
-                  </span>
+              <div className="p-4 bg-black border-l-4 border-accent-primary text-text-secondary space-y-4">
+                <h3 className="font-mono text-xl font-bold text-white flex items-center gap-2">
+                  <FaExclamationTriangle className="text-accent-primary flex-shrink-0" />
+                  What Windows and your browser may show
+                </h3>
+                <p>
+                  These prompts appear because PISTON is new and not yet code-signed. If your
+                  browser says the file is dangerous or contains a virus, or Windows Security
+                  reports a threat, don&apos;t open it: email support@pistonsim.com with the exact
+                  message.
                 </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>
+                    <strong>Browser:</strong> Chrome may say the file isn&apos;t commonly
+                    downloaded; choose Keep. Edge: Keep, Show more, Keep anyway.
+                  </li>
+                  <li>
+                    <strong>SmartScreen</strong> (&quot;Windows protected your PC&quot;): More info,
+                    then Run anyway.
+                  </li>
+                  <li>
+                    <strong>User Account Control:</strong> the installer asks to install into
+                    Program Files and shows &quot;Unknown publisher&quot;. The portable ZIP needs no
+                    admin rights.
+                  </li>
+                  <li>
+                    <strong>Smart App Control:</strong> if it is on, Windows blocks unsigned apps
+                    with no override, so PISTON can&apos;t run on that PC while it is unsigned.
+                  </li>
+                  <li>
+                    <strong>Windows in S mode</strong> runs only Microsoft Store apps.
+                  </li>
+                </ul>
+                <h3 className="font-mono text-xl font-bold text-white">Is it safe?</h3>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>
+                    PISTON makes no network connections: no telemetry, no account, no online update
+                    check.
+                  </li>
+                  <li>
+                    The installer shows the licence, installs to{' '}
+                    <code className={codeClass}>C:\Program Files\PISTON</code>, creates a PISTON
+                    Start-menu folder (PISTON and Uninstall shortcuts), records its install folder
+                    in the registry and registers an uninstaller in Installed apps. The portable ZIP
+                    installs nothing.
+                  </li>
+                  <li>
+                    PISTON writes only to your own folders: settings in{' '}
+                    <code className={codeClass}>%APPDATA%\PISTON</code> and, after a crash, a dump
+                    in <code className={codeClass}>%LOCALAPPDATA%\PISTON\crashes</code> that is
+                    never sent anywhere.
+                  </li>
+                  <li>The only official download is pistonsim.com/download/.</li>
+                </ul>
               </div>
 
-              <p className="text-text-secondary">In PowerShell, in the folder you downloaded to:</p>
+              <p className="text-text-secondary">
+                Check the SHA-256 checksum before you run anything: it is the substitute for a
+                signature. In PowerShell, in the folder you downloaded to:
+              </p>
               <code className={blockClass}>
-                {files.map((f) => `Get-FileHash .\\${f.name} -Algorithm SHA256`).join('\n')}
+                {files
+                  .map(
+                    (f) => `(Get-FileHash .\\${f.name} -Algorithm SHA256).Hash -eq '${f.sha256}'`
+                  )
+                  .join('\n')}
               </code>
-              <p className="text-text-secondary">The printed hash must equal the one here:</p>
+              <p className="text-text-secondary">
+                Each line must print True. The checksums, for comparison:
+              </p>
               <ul className="space-y-3">
                 {files.map((f) => (
                   <li key={f.name} className="border-2 border-dashed border-border p-4">
@@ -298,9 +345,12 @@ export default function DownloadPage(): React.ReactElement {
             >
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-3 flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full">
+                  <span
+                    className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full"
+                    aria-hidden="true"
+                  >
                     1
-                  </span>
+                  </span>{' '}
                   In the GUI
                 </h3>
                 <p className="text-text-secondary">
@@ -312,9 +362,12 @@ export default function DownloadPage(): React.ReactElement {
 
               <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-xl font-bold mb-3 flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full">
+                  <span
+                    className="flex items-center justify-center w-8 h-8 bg-accent-primary text-black font-bold rounded-full"
+                    aria-hidden="true"
+                  >
                     2
-                  </span>
+                  </span>{' '}
                   From the command line
                 </h3>
                 <p className="text-text-secondary mb-3">
