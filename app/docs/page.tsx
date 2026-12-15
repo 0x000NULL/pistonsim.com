@@ -997,29 +997,33 @@ plt.show()`}
                 return (
                   <div key={section.id} className="border-2 border-dashed border-border">
                     {/* Section Header */}
-                    <button
-                      onClick={() => toggleSection(section.id)}
-                      className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors"
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                    >
-                      <div className="flex items-center gap-4">
-                        <Icon className="w-6 h-6 text-accent-primary flex-shrink-0" />
-                        <div className="text-left">
-                          <h2 className="font-mono text-xl md:text-2xl font-bold">
-                            {section.title}
-                          </h2>
-                          <p className="text-text-secondary text-sm mt-1">{section.description}</p>
-                        </div>
-                      </div>
-                      <div className="text-accent-primary">
-                        {isExpanded ? (
-                          <FaChevronDown className="w-5 h-5" />
-                        ) : (
-                          <FaChevronRight className="w-5 h-5" />
-                        )}
-                      </div>
-                    </button>
+                    <h2>
+                      <button
+                        onClick={() => toggleSection(section.id)}
+                        className="w-full p-6 flex items-center justify-between hover:bg-background-secondary transition-colors"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                      >
+                        <span className="flex items-center gap-4">
+                          <Icon className="w-6 h-6 text-accent-primary flex-shrink-0" />
+                          <span className="text-left">
+                            <span className="block font-mono text-xl md:text-2xl font-bold">
+                              {section.title}
+                            </span>{' '}
+                            <span className="block text-text-secondary text-sm mt-1">
+                              {section.description}
+                            </span>
+                          </span>
+                        </span>
+                        <span className="text-accent-primary">
+                          {isExpanded ? (
+                            <FaChevronDown className="w-5 h-5" />
+                          ) : (
+                            <FaChevronRight className="w-5 h-5" />
+                          )}
+                        </span>
+                      </button>
+                    </h2>
 
                     {/* Section Content: always in the HTML, hidden with a class when collapsed */}
                     <div
