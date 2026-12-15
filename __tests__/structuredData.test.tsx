@@ -7,7 +7,16 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import sitemap from '@/app/sitemap'
 import StructuredData from '@/components/StructuredData'
 import { faqData } from '@/lib/faq'
-import { PUBLISHER, definition, downloadUrl, release, sizeMB } from '@/lib/release'
+import {
+  PUBLISHER,
+  accuracy,
+  definition,
+  downloadUrl,
+  freeAnswer,
+  platformLine,
+  release,
+  sizeMB,
+} from '@/lib/release'
 
 type Node = Record<string, unknown>
 
@@ -228,6 +237,27 @@ describe('the shared nodes', () => {
     const shared = (path: string): Node[] =>
       graphs[path].filter((n) => !/#(webpage|breadcrumb)$/.test(String(n['@id'])))
     for (const path of paths) expect(shared(path)).toEqual(shared('/'))
+  })
+})
+
+describe('/about/', () => {
+  it('is an AboutPage that mentions the maker and the publisher', () => {
+    expect(node('/about/', 'AboutPage').mentions).toEqual([
+      { '@id': `${SITE}/#maker` },
+      { '@id': `${SITE}/#organization` },
+    ])
+  })
+
+  it('shows the facts list with the fixed texts and the release figures', () => {
+    const facts = html['/about/'].match(/<div id="facts"[\s\S]*?<\/dl>/)?.[0] ?? ''
+    for (const text of [
+      `v${release.version}, released ${release.date}`,
+      platformLine,
+      freeAnswer,
+      `${release.contents.engines} engine configurations`,
+      `${accuracy.powerMape}% average peak-power error`,
+    ])
+      expect(facts).toContain(escapeHtml(text))
   })
 })
 
