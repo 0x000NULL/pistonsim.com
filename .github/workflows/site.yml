@@ -50,6 +50,9 @@ jobs:
           unzip -p "$pkg" "${zip%.zip}/EULA.md" | cmp - "content/legal/EULA-$version.md" ||
             { echo "::error::content/legal/EULA-$version.md is not byte for byte the EULA.md in $pkg"; exit 1; }
           echo "content/legal/EULA-$version.md is byte for byte the EULA.md in $pkg"
+          unzip -q "$pkg" -d "$RUNNER_TEMP/release"
+          node scripts/engine-facts.mjs "$RUNNER_TEMP/release/${zip%.zip}" --check lib/engines.generated.json ||
+            { echo "::error::lib/engines.generated.json does not match the engine files in $pkg"; exit 1; }
       - run: npm run test:gate
       - run: npm test -- --ci
       - run: npm run lint

@@ -1,0 +1,442 @@
+[
+  {
+    "engine": "GM LS3 6.2L V8",
+    "config": "data/engines/ls3_stock.json",
+    "slug": "ls3-stock",
+    "cylinders": 8,
+    "boreMm": 103.25,
+    "strokeMm": 92,
+    "compressionRatio": 10.7,
+    "cam": {
+      "intakeDurationDeg": 204,
+      "exhaustDurationDeg": 211,
+      "lobeSeparationDeg": 116,
+      "intakeCenterlineDeg": 115
+    },
+    "referenceHpRpm": 5900,
+    "referenceTqRpm": 4600,
+    "referenceSource": "published_measured_curve",
+    "referenceNotes": "GM dyno chart digitized (entry ls3_stock_measured_published)",
+    "validation": "data/validation/naturally_aspirated/ls3_stock_measured_published.json"
+  },
+  {
+    "engine": "Ford Coyote 5.0L V8",
+    "config": "data/engines/ford_coyote_50.json",
+    "slug": "ford-coyote-50",
+    "cylinders": 8,
+    "boreMm": 92.2,
+    "strokeMm": 92.7,
+    "compressionRatio": 12,
+    "cam": {
+      "intakeDurationDeg": 260,
+      "exhaustDurationDeg": 255,
+      "lobeSeparationDeg": 113,
+      "intakeCenterlineDeg": 110
+    },
+    "referenceHpRpm": 7000,
+    "referenceTqRpm": 4600,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "Gen-dependent; Coyote rating",
+    "validation": null
+  },
+  {
+    "engine": "GM LS1 5.7L V8",
+    "config": "data/engines/gm_ls1.json",
+    "slug": "gm-ls1",
+    "cylinders": 8,
+    "boreMm": 99.01,
+    "strokeMm": 92,
+    "compressionRatio": 10.1,
+    "cam": {
+      "intakeDurationDeg": 196,
+      "exhaustDurationDeg": 207,
+      "lobeSeparationDeg": 116,
+      "intakeCenterlineDeg": 114
+    },
+    "referenceHpRpm": 5600,
+    "referenceTqRpm": 4400,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "LS1 published rating",
+    "validation": null
+  },
+  {
+    "engine": "Chevy LT4 6.2L SC V8",
+    "config": "data/engines/chevy_lt4.json",
+    "slug": "chevy-lt4",
+    "cylinders": 8,
+    "boreMm": 103.25,
+    "strokeMm": 92,
+    "compressionRatio": 10,
+    "cam": {
+      "intakeDurationDeg": 250,
+      "exhaustDurationDeg": 250,
+      "lobeSeparationDeg": 113,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 6400,
+    "referenceTqRpm": 3600,
+    "referenceSource": "published_measured_curve",
+    "referenceNotes": "Supercharged; GM dyno chart digitized (entry lt4_stock_measured_published)",
+    "validation": "data/validation/supercharged/lt4_stock_measured_published.json"
+  },
+  {
+    "engine": "Mopar 5.7L Hemi Eagle",
+    "config": "data/engines/mopar_57_hemi_eagle.json",
+    "slug": "mopar-57-hemi-eagle",
+    "cylinders": 8,
+    "boreMm": 99.49,
+    "strokeMm": 90.88,
+    "compressionRatio": 10.5,
+    "cam": {
+      "intakeDurationDeg": 216,
+      "exhaustDurationDeg": 228,
+      "lobeSeparationDeg": 114,
+      "intakeCenterlineDeg": 110
+    },
+    "referenceHpRpm": 5400,
+    "referenceTqRpm": 4175,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "Eagle 5.7 Hemi rating",
+    "validation": null
+  },
+  {
+    "engine": "Toyota 1UZ-FE VVT-i 4.0L V8",
+    "config": "data/engines/toyota_1uzfe_vvti.json",
+    "slug": "toyota-1uzfe-vvti",
+    "cylinders": 8,
+    "boreMm": 87.5,
+    "strokeMm": 82.5,
+    "compressionRatio": 10.5,
+    "cam": {
+      "intakeDurationDeg": 232,
+      "exhaustDurationDeg": 229,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 6000,
+    "referenceTqRpm": 4000,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "VVT-i 1UZ rating",
+    "validation": null
+  },
+  {
+    "engine": "Ford Flathead V8 239",
+    "config": "data/engines/ford_flathead_239.json",
+    "slug": "ford-flathead-239",
+    "cylinders": 8,
+    "boreMm": 80.96,
+    "strokeMm": 95.25,
+    "compressionRatio": 6.75,
+    "cam": {
+      "intakeDurationDeg": 248,
+      "exhaustDurationDeg": 252,
+      "lobeSeparationDeg": 108,
+      "intakeCenterlineDeg": 104
+    },
+    "referenceHpRpm": 3800,
+    "referenceTqRpm": 2000,
+    "referenceSource": "historical_published_estimate",
+    "referenceNotes": "Historical figures; approximate",
+    "validation": null
+  },
+  {
+    "engine": "BMW S54 3.2L I6",
+    "config": "data/engines/bmw_s54.json",
+    "slug": "bmw-s54",
+    "cylinders": 6,
+    "boreMm": 87,
+    "strokeMm": 91,
+    "compressionRatio": 11.5,
+    "cam": {
+      "intakeDurationDeg": 280,
+      "exhaustDurationDeg": 270,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 7900,
+    "referenceTqRpm": 4900,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "US-spec S54 rating",
+    "validation": null
+  },
+  {
+    "engine": "Toyota 2JZ-GE 3.0L I6",
+    "config": "data/engines/toyota_2jzge.json",
+    "slug": "toyota-2jzge",
+    "cylinders": 6,
+    "boreMm": 86,
+    "strokeMm": 86,
+    "compressionRatio": 10.5,
+    "cam": {
+      "intakeDurationDeg": 240,
+      "exhaustDurationDeg": 236,
+      "lobeSeparationDeg": 113,
+      "intakeCenterlineDeg": 112
+    },
+    "referenceHpRpm": 5800,
+    "referenceTqRpm": 4800,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "NA 2JZ-GE rating",
+    "validation": null
+  },
+  {
+    "engine": "Toyota 2JZ-GTE 3.0L I6",
+    "config": "data/engines/toyota_2jzgte.json",
+    "slug": "toyota-2jzgte",
+    "cylinders": 6,
+    "boreMm": 86,
+    "strokeMm": 86,
+    "compressionRatio": 8.5,
+    "cam": {
+      "intakeDurationDeg": 233,
+      "exhaustDurationDeg": 236,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 5600,
+    "referenceTqRpm": 4000,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "Twin-turbo; export rating",
+    "validation": null
+  },
+  {
+    "engine": "Nissan RB26DETT 2.6L I6",
+    "config": "data/engines/nissan_rb26dett.json",
+    "slug": "nissan-rb26dett",
+    "cylinders": 6,
+    "boreMm": 86,
+    "strokeMm": 73.7,
+    "compressionRatio": 8.5,
+    "cam": {
+      "intakeDurationDeg": 240,
+      "exhaustDurationDeg": 236,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 6800,
+    "referenceTqRpm": 4400,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "Gentlemen's-agreement era rating",
+    "validation": null
+  },
+  {
+    "engine": "Nissan RB26 NA 2.6L I6",
+    "config": "data/engines/nissan_rb26_na.json",
+    "slug": "nissan-rb26-na",
+    "cylinders": 6,
+    "boreMm": 86,
+    "strokeMm": 73.7,
+    "compressionRatio": 9.5,
+    "cam": {
+      "intakeDurationDeg": 220,
+      "exhaustDurationDeg": 216,
+      "lobeSeparationDeg": 114,
+      "intakeCenterlineDeg": 112
+    },
+    "referenceHpRpm": 6400,
+    "referenceTqRpm": 4400,
+    "referenceSource": "historical_published_estimate",
+    "referenceNotes": "NA conversion; approximate",
+    "validation": null
+  },
+  {
+    "engine": "Nissan L28E 2.8L I6",
+    "config": "data/engines/nissan_l28e.json",
+    "slug": "nissan-l28e",
+    "cylinders": 6,
+    "boreMm": 86,
+    "strokeMm": 79,
+    "compressionRatio": 8.3,
+    "cam": {
+      "intakeDurationDeg": 252,
+      "exhaustDurationDeg": 256,
+      "lobeSeparationDeg": 110,
+      "intakeCenterlineDeg": 106
+    },
+    "referenceHpRpm": 5200,
+    "referenceTqRpm": 4400,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "L28E rating",
+    "validation": null
+  },
+  {
+    "engine": "Honda K24A2 2.4L I4",
+    "config": "data/engines/honda_k24a2.json",
+    "slug": "honda-k24a2",
+    "cylinders": 4,
+    "boreMm": 87,
+    "strokeMm": 99,
+    "compressionRatio": 10.5,
+    "cam": {
+      "intakeDurationDeg": 250,
+      "exhaustDurationDeg": 240,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 110
+    },
+    "referenceHpRpm": 7000,
+    "referenceTqRpm": 4400,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "K24A2 rating",
+    "validation": null
+  },
+  {
+    "engine": "Honda K20A Type R 2.0L I4",
+    "config": "data/engines/honda_k20a_type_r.json",
+    "slug": "honda-k20a-type-r",
+    "cylinders": 4,
+    "boreMm": 86,
+    "strokeMm": 86,
+    "compressionRatio": 11.5,
+    "cam": {
+      "intakeDurationDeg": 244,
+      "exhaustDurationDeg": 240,
+      "lobeSeparationDeg": 110,
+      "intakeCenterlineDeg": 105
+    },
+    "referenceHpRpm": 8000,
+    "referenceTqRpm": 7000,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "JDM K20A rating from Honda Integra factbook 2001.07 engine chapter",
+    "validation": null
+  },
+  {
+    "engine": "Honda F20C 2.0L VTEC",
+    "config": "data/engines/honda_f20c.json",
+    "slug": "honda-f20c",
+    "cylinders": 4,
+    "boreMm": 87,
+    "strokeMm": 84,
+    "compressionRatio": 11.1,
+    "cam": {
+      "intakeDurationDeg": 300,
+      "exhaustDurationDeg": 298,
+      "lobeSeparationDeg": 110,
+      "intakeCenterlineDeg": 105
+    },
+    "referenceHpRpm": 8300,
+    "referenceTqRpm": 7500,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "S2000 F20C rating",
+    "validation": null
+  },
+  {
+    "engine": "Honda B18C 1.8L VTEC",
+    "config": "data/engines/honda_b18c_type_r.json",
+    "slug": "honda-b18c-type-r",
+    "cylinders": 4,
+    "boreMm": 81,
+    "strokeMm": 87.2,
+    "compressionRatio": 11.1,
+    "cam": {
+      "intakeDurationDeg": 240,
+      "exhaustDurationDeg": 235,
+      "lobeSeparationDeg": 110,
+      "intakeCenterlineDeg": 105
+    },
+    "referenceHpRpm": 8200,
+    "referenceTqRpm": 7500,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "JDM B18C Type R rating",
+    "validation": null
+  },
+  {
+    "engine": "Honda D16Y8 1.6L I4",
+    "config": "data/engines/honda_d16y8.json",
+    "slug": "honda-d16y8",
+    "cylinders": 4,
+    "boreMm": 75,
+    "strokeMm": 90,
+    "compressionRatio": 9.6,
+    "cam": {
+      "intakeDurationDeg": 232,
+      "exhaustDurationDeg": 228,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 6100,
+    "referenceTqRpm": 5500,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "D16Y8 rating",
+    "validation": null
+  },
+  {
+    "engine": "Honda J35A3 3.5L V6",
+    "config": "data/engines/honda_j35a3.json",
+    "slug": "honda-j35a3",
+    "cylinders": 6,
+    "boreMm": 89,
+    "strokeMm": 93,
+    "compressionRatio": 10,
+    "cam": {
+      "intakeDurationDeg": 228,
+      "exhaustDurationDeg": 224,
+      "lobeSeparationDeg": 113,
+      "intakeCenterlineDeg": 109
+    },
+    "referenceHpRpm": 5700,
+    "referenceTqRpm": 5000,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "J35A3 rating",
+    "validation": null
+  },
+  {
+    "engine": "Toyota 4A-GE 1.6L I4",
+    "config": "data/engines/toyota_4age.json",
+    "slug": "toyota-4age",
+    "cylinders": 4,
+    "boreMm": 81,
+    "strokeMm": 77,
+    "compressionRatio": 11,
+    "cam": {
+      "intakeDurationDeg": 264,
+      "exhaustDurationDeg": 252,
+      "lobeSeparationDeg": 110,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 7400,
+    "referenceTqRpm": 5200,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "20-valve 4A-GE rating",
+    "validation": null
+  },
+  {
+    "engine": "Nissan KA24DE 2.4L I4",
+    "config": "data/engines/nissan_ka24de.json",
+    "slug": "nissan-ka24de",
+    "cylinders": 4,
+    "boreMm": 89,
+    "strokeMm": 96,
+    "compressionRatio": 9.5,
+    "cam": {
+      "intakeDurationDeg": 232,
+      "exhaustDurationDeg": 232,
+      "lobeSeparationDeg": 112,
+      "intakeCenterlineDeg": 108
+    },
+    "referenceHpRpm": 5600,
+    "referenceTqRpm": 4400,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "KA24DE rating",
+    "validation": null
+  },
+  {
+    "engine": "Mazda BP 1.8L I4",
+    "config": "data/engines/mazda_bp.json",
+    "slug": "mazda-bp",
+    "cylinders": 4,
+    "boreMm": 83,
+    "strokeMm": 85,
+    "compressionRatio": 9,
+    "cam": {
+      "intakeDurationDeg": 240,
+      "exhaustDurationDeg": 236,
+      "lobeSeparationDeg": 113,
+      "intakeCenterlineDeg": 112
+    },
+    "referenceHpRpm": 6500,
+    "referenceTqRpm": 4500,
+    "referenceSource": "manufacturer_published_peak",
+    "referenceNotes": "BP-ZE rating",
+    "validation": null
+  }
+]
