@@ -36,6 +36,17 @@ export default function Features(): React.ReactElement {
                 HTML-report output. The GUI is alpha: it works, but it is unvalidated and
                 incomplete.
               </p>
+              <p className="text-text-secondary max-w-3xl mx-auto">
+                Every model&apos;s equations, assumptions and sources are in the{' '}
+                <Link href="/docs/physics/" className="text-accent-primary hover:underline">
+                  physics reference
+                </Link>
+                , and what PISTON does not model is in its{' '}
+                <Link href="/docs/limitations/" className="text-accent-primary hover:underline">
+                  limitations
+                </Link>
+                .
+              </p>
             </div>
 
             <SectionDivider />
@@ -313,7 +324,7 @@ export default function Features(): React.ReactElement {
                   <FiDownload className="mr-2" />
                   Download for Windows (free)
                 </Button>
-                <Button href="/docs/" size="lg" variant="secondary">
+                <Button href="/docs/quick-start/" size="lg" variant="secondary">
                   Read the quick start
                   <FiArrowRight className="ml-2" />
                 </Button>
