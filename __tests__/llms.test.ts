@@ -37,4 +37,13 @@ const out = join(__dirname, '..', 'out')
     ].map(String)
     for (const [, n] of text.matchAll(/(\d+(?:\.\d+)?)%/g)) expect(percents).toContain(n)
   })
+
+  it('links only to pages and files the export built', () => {
+    const text = readFileSync(file, 'utf8')
+    const paths = [...text.matchAll(/\]\(https:\/\/pistonsim\.com(\/[^)#]*)/g)].map((m) => m[1])
+    expect(paths.length).toBeGreaterThan(10)
+    const built = (p: string): boolean =>
+      existsSync(join(out, /\.[a-z0-9]+$/i.test(p) ? p : `${p}index.html`))
+    expect(paths.filter((p) => !built(p))).toEqual([])
+  })
 })

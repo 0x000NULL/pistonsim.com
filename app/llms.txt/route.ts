@@ -1,5 +1,6 @@
 import { faqData } from '@/lib/faq'
 import {
+  accuracyCsvUrl,
   accuracyParagraph,
   definition,
   downloadUrl,
@@ -18,11 +19,17 @@ const PAGES: [path: string, label: string][] = [
   ['/download/', 'Download for Windows, checksums and system requirements'],
   ['/features/', 'Features'],
   ['/docs/', 'Docs: quick start, CLI commands and engine configs'],
+  ['/docs/accuracy/', "How accurate PISTON is: every engine's result, the misses and the method"],
+  [accuracyCsvUrl, 'The per-engine accuracy table as CSV (CC BY 4.0)'],
+  ['/docs/examples/ford-coyote-50/', 'An HTML report PISTON wrote, for the Ford Coyote 5.0'],
   ['/faq/', 'FAQ'],
   ['/pricing/', 'Is PISTON free?'],
   ['/license/', `End-user licence of release ${release.version}`],
   ['/changelog/', 'Release notes'],
+  [`/changelog/${release.version.replace(/\./g, '-')}/`, `Release notes for ${release.version}`],
   ['/vs/', 'How PISTON compares with other engine simulation tools'],
+  ['/vs/engine-simulator-angethegreat/', 'PISTON vs Engine Simulator by AngeTheGreat'],
+  ['/trademarks/', 'Trademarks and no-affiliation notice'],
   ['/contact/', 'Contact and support'],
 ]
 
