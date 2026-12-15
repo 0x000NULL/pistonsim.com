@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import SkipLink from '@/components/SkipLink'
-import WebVitals from '@/components/WebVitals'
 import { PUBLISHER } from '@/lib/release'
 import { SITE_NAME, ogImages } from '@/lib/seo'
 import '@/lib/polyfills'
@@ -82,7 +81,6 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <WebVitals />
         <SkipLink />
         <ErrorBoundary>{children}</ErrorBoundary>
       </body>
