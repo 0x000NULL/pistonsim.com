@@ -19,10 +19,8 @@
   --border: #1a1a1a;
   --border-hover: #333333;
 
-  /* Font Variables */
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-display: 'JetBrains Mono', monospace;
-  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+  /* --font-inter and --font-jetbrains-mono come from next/font (app/layout.tsx), with its
+     metric-matched fallbacks; redefining them here would replace those fallbacks */
 }
 
 * {
