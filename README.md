@@ -6,7 +6,7 @@ The simulator itself is not in this repository. Report PISTON bugs and request f
 
 ## Stack
 
-- Next.js 15 (App Router) as a static export (`output: 'export'`, trailing slashes), React 18, TypeScript, Tailwind CSS, Framer Motion
+- Next.js 15 (App Router) as a static export (`output: 'export'`, trailing slashes), React 18, TypeScript, Tailwind CSS
 - Jest for unit tests, Playwright for end-to-end tests
 - Cloudflare Pages for hosting; `functions/api/newsletter.ts` is the one Pages Function (the mailing list, through Resend)
 
