@@ -1,12 +1,15 @@
 /**
- * Cloudflare Pages Function for Newsletter Signup
+ * Cloudflare Pages Function for Newsletter Signup and /shops/ applications
  *
  * This serverless function securely handles newsletter subscriptions via the Resend API.
  * It keeps the API key server-side and provides rate limiting, validation, and error handling.
+ * A body with `type: 'shop-application'` is an application from /shops/ instead: it is
+ * validated here and emailed to support@pistonsim.com through Resend, never added to the
+ * newsletter audience.
  *
  * Environment Variables Required:
  * - RESEND_API_KEY: Your Resend API key (configured in Cloudflare Pages dashboard)
- * - RESEND_AUDIENCE_ID: Your Resend audience ID
+ * - RESEND_AUDIENCE_ID: Your Resend audience ID (newsletter only)
  */
 
 interface EventContext {
@@ -21,6 +24,8 @@ interface EventContext {
 
 interface NewsletterRequest {
   email: string
+  type?: string
+  [key: string]: unknown
 }
 
 interface NewsletterResponse {
@@ -39,6 +44,118 @@ function validateEmail(email: string): boolean {
   const emailRegex =
     /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
   return emailRegex.test(email)
+}
+
+/** An application from /shops/, after validation */
+export interface ShopApplication {
+  name: string
+  shop: string
+  email: string
+  dyno: 'engine' | 'chassis' | 'none'
+  build: string
+}
+
+const DYNO_TYPES = ['engine', 'chassis', 'none']
+// A line break in a one-line answer (the shop name goes into the subject) could forge mail headers
+const CONTROL_CHARS = /[\u0000-\u001f\u007f]/
+
+/**
+ * Validates an application from /shops/: every answer is required and length-limited, and the
+ * applicant must agree that a validation result is published in full.
+ *
+ * @returns the trimmed answers, or the first problem in words the form can show
+ */
+export function validateShopApplication(
+  body: Record<string, unknown>
+): { application: ShopApplication } | { error: string } {
+  const answer = (key: string): string => {
+    const value = body[key]
+    return typeof value === 'string' ? value.trim() : ''
+  }
+  const [name, shop, email, dyno, build] = ['name', 'shop', 'email', 'dyno', 'build'].map(answer)
+
+  if (!name || name.length > 100 || CONTROL_CHARS.test(name))
+    return { error: 'Please enter your name (up to 100 characters).' }
+  if (!shop || shop.length > 100 || CONTROL_CHARS.test(shop))
+    return { error: "Please enter your shop's name (up to 100 characters)." }
+  if (email.length > 254 || !validateEmail(email))
+    return { error: 'Please enter a valid email address.' }
+  if (!DYNO_TYPES.includes(dyno)) return { error: 'Please choose your dyno type.' }
+  if (!build || build.length > 2000)
+    return { error: 'Please describe the build (up to 2,000 characters).' }
+  if (body.consent !== true)
+    return { error: 'Please agree that a validation result is published in full.' }
+
+  return { application: { name, shop, email, dyno: dyno as ShopApplication['dyno'], build } }
+}
+
+/**
+ * Emails a valid /shops/ application to the support inbox through Resend.
+ * The sender domain must be verified in Resend for this to deliver.
+ */
+async function sendShopApplication(
+  body: Record<string, unknown>,
+  env: EventContext['env'],
+  headers: Record<string, string>
+): Promise<Response> {
+  const reply = (status: number, data: NewsletterResponse): Response =>
+    new Response(JSON.stringify(data), { status, headers })
+  const sent = reply(200, { success: true, message: 'Application sent.' })
+
+  // Honeypot: people never see this field, so a filled one is a bot; tell it that it worked
+  if (body.website) return sent
+
+  const result = validateShopApplication(body)
+  if ('error' in result)
+    return reply(400, { success: false, message: 'Invalid application', error: result.error })
+
+  if (!env.RESEND_API_KEY) {
+    console.error('Missing required environment variables')
+    return reply(500, {
+      success: false,
+      message: 'Configuration error',
+      error: 'The application form is not configured. Please email support@pistonsim.com.',
+    })
+  }
+
+  const a = result.application
+  const resendResponse = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: 'pistonsim.com <noreply@pistonsim.com>',
+      to: ['support@pistonsim.com'],
+      reply_to: a.email,
+      subject: `Validation partner application: ${a.shop}`,
+      text: [
+        'Validation partner application from pistonsim.com/shops/',
+        '',
+        `Name: ${a.name}`,
+        `Shop: ${a.shop}`,
+        `Email: ${a.email}`,
+        `Dyno: ${a.dyno}`,
+        'Agreed that a validation result is published in full: yes',
+        '',
+        'Build:',
+        a.build,
+      ].join('\n'),
+    }),
+  })
+
+  if (!resendResponse.ok) {
+    console.error('Resend API error:', await resendResponse.text())
+    return reply(502, {
+      success: false,
+      message: 'Application not sent',
+      error:
+        'Your application could not be sent. Please try again later, or email support@pistonsim.com.',
+    })
+  }
+
+  return sent
 }
 
 /**
@@ -132,6 +249,8 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
 
     // Parse request body
     const body = (await request.json()) as NewsletterRequest
+
+    if (body.type === 'shop-application') return await sendShopApplication(body, env, corsHeaders)
 
     if (!body.email || typeof body.email !== 'string') {
       return new Response(
