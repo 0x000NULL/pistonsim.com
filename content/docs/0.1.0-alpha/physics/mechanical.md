@@ -6,7 +6,7 @@ This page is the developer-oriented entry point to PISTON's mechanical-simulatio
 
 PISTON ships several layers of mechanical simulation, and only a subset is on the validated baseline path:
 
-- The **validated baseline mechanical stack** is `SliderCrankKinematics` → `ForceAnalysis` → `ChenFlynnFrictionModel` (with default coefficients), implemented in `src/core/engine/mechanical/SliderCrankKinematics.h`, `ForceAnalysis.h`, and `ChenFlynnFrictionModel.h`. This is what `piston simulate` runs by default and what the published Phase 1 accuracy bands cover. The geometry and mass inputs come from `GeometryConfig` and `MassProperties`.
+- The **validated baseline mechanical stack** is `SliderCrankKinematics` → `ForceAnalysis` → `ChenFlynnFrictionModel` (with default coefficients), implemented in `src/core/engine/mechanical/SliderCrankKinematics.h`, `ForceAnalysis.h`, and `ChenFlynnFrictionModel.h`. This is what `piston simulate` runs by default and what the published accuracy figures cover. The geometry and mass inputs come from `GeometryConfig` and `MassProperties`.
 - The **available-but-not-default** mechanical layers — the enhanced `FrictionModel` (Vogel viscosity, oil thermal feedback, crank-angle-resolved ring/skirt friction, FMEP component breakdown), `CranktrainDynamics`, `OilPumpModel`, `AccessoryLoadModel`, `OilGradeLibrary`, and `OilCoolerThermostat` — are implemented in the same source tree but each is gated behind a default-OFF master switch (`FrictionConfig::useDetailedFriction`, `CranktrainDynamicsConfig::enabled`, `OilSystemConfig::enabled`, `AccessoryConfig::enabled`). Switching any of them on changes which simplifications still apply, as documented in [`limitations.md`](limitations.md).
 
 This document is a reference, not a tutorial. For derivations, error tables, and validation of the slider-crank chain, see [`crank_slider_kinematics.md`](crank_slider_kinematics.md). For the bearing-load decomposition and the full force-analysis discussion, see [`force_analysis.md`](force_analysis.md). For the Chen–Flynn coefficient catalog and component-percentage breakdowns, see [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md). For the user-facing view (which knobs are exposed in the JSON), see [`../user_guide/physics_models.md`](../user_guide/physics_models.md). For textbook citations, see [`references.md`](references.md).
@@ -200,7 +200,7 @@ This is the crank-angle-resolved contribution from the rotating mass (the `1/3` 
 | `mean_torque_error_percent`, `energy_conservation_error_J` | Validation metrics vs. cycle-averaged reference |
 | `actual_rotating_inertia_kgm2`, `used_estimated_inertia` | MOI value used; flag if auto-estimated |
 
-The class is not part of the validated Phase 1 stack and should not be assumed to be active unless `CranktrainDynamicsConfig::enabled` is explicitly set true.
+The class is not part of the validated baseline stack and should not be assumed to be active unless `CranktrainDynamicsConfig::enabled` is explicitly set true.
 
 ---
 
@@ -267,7 +267,7 @@ For the full discussion (per-component percentages, calibration ranges, coeffici
 
 `FrictionModel` (in `FrictionModel.h`) wraps `ChenFlynnFrictionModel` with four optional phases. Each is gated behind a `FrictionConfig` flag, all default-OFF for bit-exact compatibility with the baseline. When `FrictionConfig::useDetailedFriction = false` (the default), `FrictionModel::calculateFriction` delegates entirely to Chen–Flynn and produces identical numerics.
 
-### Phase 1 — Vogel viscosity + selective `κ^α` correction
+### Layer 1 — Vogel viscosity + selective `κ^α` correction
 
 `OilProperties` (default = SAE 10W-40, reference 363.15 K = 90 °C) parameterizes the Vogel viscosity equation:
 
@@ -290,7 +290,7 @@ FMEP = A + B · Pmax + κ^α · (C · Cm + D · Cm²)
 
 with `α = FrictionConfig::viscosityExponent` (default `0.5`). The `A` and `B` terms are unchanged because they capture auxiliary and load-dependent losses that are not viscosity-driven in the same sense.
 
-### Phase 2 — Oil thermal feedback
+### Layer 2 — Oil thermal feedback
 
 When `FrictionConfig::useOilThermalFeedback = true`, an `OilThermalState` tracks oil-sump temperature across cycles via the energy balance:
 
@@ -309,7 +309,7 @@ m · cp · dT/dt = Q_friction_in − Q_coolant_out − Q_cooler_out
 
 `FrictionModel::simulateWarmup(inputs, IMEP, T0, maxCycles, tol)` runs the warmup loop from a cold-start temperature to steady state, defaulting to `maxCycles = 5000` and `convergenceTol_K = 0.1` K. The two `updateOilTemperature` overloads accept either the configured `coolantTemp_K` or an explicit override (for coupled-warmup scenarios).
 
-### Phase 3 — Crank-angle-resolved ring + skirt friction
+### Layer 3 — Crank-angle-resolved ring + skirt friction
 
 When `FrictionConfig::useCrankAngleResolved = true`, `calculateCrankAngleFriction(bore, stroke, rodLength, rpm, peakP, T_oil, angleStep_deg)` returns a `std::vector<CrankAngleFriction>` over the full cycle (default 1° step). Each entry carries the Stribeck duty parameter (Hersey number `μN/P`) and a `lubricationRegime` integer:
 
@@ -333,14 +333,14 @@ The piston / ring / skirt parameters that drive this calculation are config defa
 
 `integratePistonFMEP(angleData, bore, stroke)` integrates the per-angle data into a piston FMEP scalar.
 
-### Phase 4 — Component-level FMEP breakdown
+### Layer 4 — Component-level FMEP breakdown
 
 `calculateFMEPBreakdown` produces an `FMEPBreakdown` decomposing total FMEP into:
 
 | Component | Source |
 | --- | --- |
-| `pistonRings_Pa` | Phase 3 ring-pack integration |
-| `pistonSkirt_Pa` | Phase 3 skirt integration |
+| `pistonRings_Pa` | Layer 3 ring-pack integration |
+| `pistonSkirt_Pa` | Layer 3 skirt integration |
 | `bearings_Pa` | Chen–Flynn residual |
 | `valvetrain_Pa` | Chen–Flynn residual |
 | `auxiliaries_Pa` | Chen–Flynn `A` term |

@@ -5,8 +5,7 @@
 ## Document Information
 
 - **Project**: PISTON Engine Simulation System
-- **Module**: Mechanical Simulation (Phase 1, Weeks 9-10)
-- **Target Accuracy**: <7% error (final target)
+- **Module**: Mechanical Simulation
 - **Author**: Technical Documentation
 - **Last Updated**: 2025-10-29
 
@@ -48,7 +47,7 @@ Accurate kinematics are essential for:
 - **Piston acceleration**: Determines inertia forces on connecting rod and bearings
 - **Force transmission**: Gas force → piston → connecting rod → crankshaft torque
 
-**Error Propagation**: A 1% error in piston position can cause >5% error in instantaneous cylinder pressure during compression, directly impacting simulation accuracy.
+**Error Propagation**: A small error in piston position becomes a several times larger error in instantaneous cylinder pressure during compression, directly impacting simulation accuracy.
 
 ---
 
@@ -288,7 +287,7 @@ double calculateRodAngle(double crankAngle, double rodRatio) {
 
 For high rod ratios (λ > 3.0), **small angle approximations** can simplify calculations:
 - **Advantage**: Faster computation, simpler formulas
-- **Disadvantage**: Introduces error (typically <1% for λ > 3.5)
+- **Disadvantage**: Introduces a small error, which shrinks as λ grows (see the error analysis below)
 
 **Recommendation for PISTON**: Use exact formulas. Modern CPUs compute sqrt and trig functions efficiently, and exact formulas eliminate a potential error source.
 
@@ -316,15 +315,15 @@ x(θ) ≈ r[(1 - cos θ) + (sin² θ)/(2λ) - (sin⁴ θ)/(8λ³)]
 
 For λ = 3.0 (typical automotive engine):
 
-| Position | Exact (mm) | 1st Order (mm) | 2nd Order (mm) | 1st Error (%) | 2nd Error (%) |
-|----------|------------|----------------|----------------|---------------|---------------|
-| TDC (0°) | 0.000 | 0.000 | 0.000 | 0.00% | 0.00% |
-| 45° | 19.73 | 19.78 | 19.73 | 0.25% | 0.00% |
-| 90° (BDC) | 88.40 | 88.67 | 88.41 | 0.31% | 0.01% |
-| 135° | 157.07 | 157.33 | 157.08 | 0.17% | 0.01% |
-| 180° | 176.80 | 176.80 | 176.80 | 0.00% | 0.00% |
+| Position | Exact (mm) | 1st Order (mm) | 2nd Order (mm) |
+|----------|------------|----------------|----------------|
+| TDC (0°) | 0.000 | 0.000 | 0.000 |
+| 45° | 19.73 | 19.78 | 19.73 |
+| 90° | 88.40 | 88.67 | 88.41 |
+| 135° | 157.07 | 157.33 | 157.08 |
+| 180° (BDC) | 176.80 | 176.80 | 176.80 |
 
-**Conclusion**: Second-order approximation is very accurate (<0.01% error), but exact formula is preferred for <7% target accuracy.
+**Conclusion**: Second-order approximation is very accurate (within 0.01 mm of the exact position here), but the exact formula is preferred.
 
 ---
 
@@ -414,7 +413,7 @@ the exact position.
 a(θ) ≈ rω² [cos θ + (cos 2θ) / λ]
 ```
 
-This approximation is accurate to ~1% for λ > 2.5.
+This approximation is close for λ > 2.5.
 
 ### Mean Piston Speed
 
@@ -715,7 +714,7 @@ if (rodRatio < 1.0) {
 
 **Problem**: For θ near 0° or 360°, sin θ ≈ 0 and floating point errors magnify.
 
-**Solution**: Use double precision (64-bit) for all calculations. Single precision (32-bit float) is **not sufficient** for <7% target accuracy.
+**Solution**: Use double precision (64-bit) for all calculations. Single precision (32-bit float) is **not sufficient**.
 
 ### Recommended Data Types
 
@@ -788,7 +787,7 @@ private:
 
 **Trade-off**: 11.3 KB memory (721 × 2 × 8 bytes).
 
-**Accuracy**: Linear interpolation introduces <0.001% error (negligible).
+**Accuracy**: Linear interpolation introduces a negligible error.
 
 ### 2. Inline Functions
 

@@ -21,7 +21,7 @@ The most-cited reference in PISTON. Chapters consumed:
 - **Chapter 2** — Engine design and operating parameters; §2.3 Eqs. 2.7–2.12 are the slider-crank equations implemented in `SliderCrankKinematics.h` (see [`mechanical.md`](mechanical.md) §2 and [`crank_slider_kinematics.md`](crank_slider_kinematics.md)). §2.3.3 is the inertia-force / reciprocating-mass split that `MassProperties.h` implements ([`mechanical.md`](mechanical.md) §1). §2.4 is the force-analysis chain that `ForceAnalysis.h` implements ([`mechanical.md`](mechanical.md) §3, [`force_analysis.md`](force_analysis.md)).
 - **Chapter 4** — Thermodynamic properties of working fluids; the constant-`γ` and NASA-polynomial paths in `OttoCycle.h`, `NASAPolynomials.h`, and `MixtureProperties.h` ([`thermodynamics.md`](thermodynamics.md) §1, §5).
 - **Chapter 5** — Ideal models of engine cycles; the analytical Otto-cycle baseline in `OttoCycle.h` ([`thermodynamics.md`](thermodynamics.md) §1).
-- **Chapter 9** — Combustion in spark-ignition engines; §9.2.3 is the two-zone framing implemented in `TwoZoneSolver.h` / `TwoZoneState.h` / `TwoZoneCalculator.h` / `TwoZoneThermo.h` ([`thermodynamics.md`](thermodynamics.md) §3). Chapter 9 is also the source for the Wiebe defaults discussed in [`thermodynamics.md`](thermodynamics.md) §2 and for the heuristic CR/octane knock framing of [`limitations.md`](limitations.md).
+- **Chapter 9** — Combustion in spark-ignition engines; §9.2.3 is the burned/unburned-zone framing implemented in `TwoZoneSolver.h` / `TwoZoneState.h` / `TwoZoneCalculator.h` / `TwoZoneThermo.h` ([`thermodynamics.md`](thermodynamics.md) §3). Chapter 9 is also the source for the Wiebe defaults discussed in [`thermodynamics.md`](thermodynamics.md) §2 and for the heuristic CR/octane knock framing of [`limitations.md`](limitations.md).
 - **Chapter 12** — Heat transfer in engines; framing for Woschni / Hohenberg / Annand, implemented in `HeatTransfer.h` and `EnhancedHeatTransfer.h` ([`thermodynamics.md`](thermodynamics.md) §4).
 - **Chapter 13** — Friction and lubrication; the per-component friction breakdown that informs the descriptive percentages in [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) §4.
 - **Chapter 14** — Intake and exhaust flow; volumetric-efficiency framing for `VolumetricEfficiency.h` and the gas-exchange caveats in [`limitations.md`](limitations.md).
@@ -38,7 +38,7 @@ A more accessible companion to Heywood. Chapters consumed:
 ### Ferguson, C.R. & Kirkpatrick, A.T. (2015)
 *Internal Combustion Engines: Applied Thermosciences* (3rd ed.). Wiley. ISBN 978-1118533314.
 
-- **Chapter 8** — Wiebe-function detail and two-zone modeling; primary reference for `WiebeFunction.h` / `WiebeBurnRate.h` (integrated in `DetailedCycleSimulation.h`) ([`thermodynamics.md`](thermodynamics.md) §2) and `TwoZoneSolver.h` / `TwoZoneState.h` / `TwoZoneCalculator.h` / `TwoZoneThermo.h` ([`thermodynamics.md`](thermodynamics.md) §3).
+- **Chapter 8** — Wiebe-function detail and burned/unburned-zone modeling; primary reference for `WiebeFunction.h` / `WiebeBurnRate.h` (integrated in `DetailedCycleSimulation.h`) ([`thermodynamics.md`](thermodynamics.md) §2) and `TwoZoneSolver.h` / `TwoZoneState.h` / `TwoZoneCalculator.h` / `TwoZoneThermo.h` ([`thermodynamics.md`](thermodynamics.md) §3).
 
 ### Norton, R.L. (2011)
 *Design of Machinery* (5th ed.). McGraw-Hill. ISBN 978-0077421717.
@@ -106,7 +106,7 @@ No additional SAE entries. The slider-crank chain in `SliderCrankKinematics.h` a
 
 ## 6. Friction — papers
 
-The validated friction baseline is Chen–Flynn (`ChenFlynnFrictionModel.h`); the enhanced `FrictionModel.h` adds Vogel viscosity, oil thermal feedback, and crank-angle-resolved ring/skirt friction on top. The papers below are catalogued so the four-term Chen–Flynn baseline and the Phase 3 ring/skirt and valvetrain submodels each have a citation entry.
+The validated friction baseline is Chen–Flynn (`ChenFlynnFrictionModel.h`); the enhanced `FrictionModel.h` adds Vogel viscosity, oil thermal feedback, and crank-angle-resolved ring/skirt friction on top. The papers below are catalogued so the four-term Chen–Flynn baseline and the layer-3 ring/skirt and valvetrain submodels each have a citation entry.
 
 ### Chen, S.K. & Flynn, P.F. (1965)
 "Development of a Single Cylinder Compression Ignition Research Engine." *SAE Technical Paper* 650733.
@@ -126,12 +126,12 @@ A more-accurate-than-Chen–Flynn alternative SI friction model. Referenced from
 ### Tian, T. (2002)
 "Dynamic Behaviors of Piston Rings and Their Practical Impact." *SAE Technical Paper* 2002-01-0483.
 
-Piston-ring dynamics. Informs the Phase 3 ring/skirt sub-model in `FrictionModel.h` ([`mechanical.md`](mechanical.md) §6).
+Piston-ring dynamics. Informs the layer-3 ring/skirt sub-model in `FrictionModel.h` ([`mechanical.md`](mechanical.md) §6).
 
 ### Ma, M.T. et al. (1997)
 "Analysis of Lubrication and Friction for a Complete Piston-Ring Pack with an Improved Oil Availability Model." *SAE Technical Paper* 970836.
 
-Piston-ring lubrication. Same Phase 3 ring/skirt source as Tian (2002).
+Piston-ring lubrication. Same layer-3 ring/skirt source as Tian (2002).
 
 ### Teodorescu, M. et al. (2002)
 "Experimental Investigation of Engine Valve Train Friction." *SAE Technical Paper* 2002-01-0484.
@@ -183,7 +183,7 @@ The following table is the lookup developers want when answering "which paper do
 | `SliderCrankKinematics.h` | Heywood (1988) §2.3 Eqs. 2.7–2.12; Norton (2011) | [`mechanical.md`](mechanical.md) §2, [`crank_slider_kinematics.md`](crank_slider_kinematics.md) |
 | `ForceAnalysis.h` | Heywood (1988) §2.3.3, §2.4 | [`mechanical.md`](mechanical.md) §3, [`force_analysis.md`](force_analysis.md) |
 | `ChenFlynnFrictionModel.h` | Chen & Flynn (1965) SAE 650733 | [`mechanical.md`](mechanical.md) §5, [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) |
-| `FrictionModel.h` (Phase 1–4) | Vogel viscosity (Heywood Ch. 13); Tian (2002) SAE 2002-01-0483; Ma et al. (1997) SAE 970836; Teodorescu et al. (2002) SAE 2002-01-0484 | [`mechanical.md`](mechanical.md) §6 |
+| `FrictionModel.h` (layers 1–4) | Vogel viscosity (Heywood Ch. 13); Tian (2002) SAE 2002-01-0483; Ma et al. (1997) SAE 970836; Teodorescu et al. (2002) SAE 2002-01-0484 | [`mechanical.md`](mechanical.md) §6 |
 | `OilGradeLibrary.h`, `OilProperties` | Vogel viscosity equation; SAE J300 grade definitions (industry-standard) | [`mechanical.md`](mechanical.md) §6, §7 |
 | `Turbocharger.h`, `CompressorMap.h` | Watson & Janota (1982) | [`limitations.md`](limitations.md) (forced-induction partials) |
 | `EnvironmentalCorrection.h` (`src/dyno/`) | SAE J1349; DIN 70020 | §7 above |

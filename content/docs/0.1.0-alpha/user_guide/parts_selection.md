@@ -8,16 +8,16 @@ It is a CLI-first walkthrough: `piston parts` lists and searches the catalog, an
 
 ## Honest status: what is wired up, and what is not
 
-Before anything else, what works *today* on `path2`:
+Before anything else, what works in 0.1.0-alpha:
 
-- The schema in [`data/database/schema.sql`](../../data/database/schema.sql), the bundled seed data under [`data/database/`](../../data/database/), and the initializer in [`tools/init_database.cpp`](../../tools/init_database.cpp) are real and produce a usable `piston.db`.
+- The schema in [`data/database/schema.sql`](../../data/database/schema.sql), the bundled seed data under [`data/database/`](../../data/database/), and the `init_database.bat` initializer beside them are real and produce a usable `piston.db`.
 - The C++ surface in [`src/database/PartsDatabase.h`](../../src/database/PartsDatabase.h) — `getEngineBlocks`, `getCylinderHeads`, `searchParts`, `getCompatibleCylinderHeads`, the insert/update/delete CRUD methods, and `importFromJson` / `exportToJson` (a whole-catalog JSON export that re-imports part for part) — is implemented and exercised by the unit tests.
 - The parts-taking compatibility checker in [`src/database/PartsDatabase.h`](../../src/database/PartsDatabase.h) (the `AssemblyCompatibilityChecker` class — renamed from `CompatibilityChecker` when the name collision with the config-taking checker was resolved) — `checkCompatibility(block, head)`, `checkRodRatio(rod, crank)`, `checkDeckHeightStack(...)`, `checkBearingCompatibility(...)`, `checkPinCompatibility(...)`, `checkFullAssembly(...)`, and `calculateCompressionRatio(...)` — is implemented with the constants documented below.
 
 The user-facing surfaces now work:
 
-- **The CLI subcommands are implemented**: `piston parts list -t <type>` (with `-m`/`--model` filters), `piston parts search -q <text>`, `piston parts show -i <id> -t <type>` (`--type` is required — part IDs are per-table), and `piston parts compatible -b <block-id>`. Types are `blocks`, `heads`, `pistons`, `rods`, `cranks`, `cams`, `turbos`, `intakes` and `superchargers`. They query the same database this page documents; from a source build they find the seeded `piston.db` the build writes beside `bin/`.
-- **`piston parts apply` writes a build into a config**: `piston parts apply -c data/engines/ls3_stock.json --cam 12 --supercharger 3 -o my_build.json` applies the given part ids (any of `--block --head --piston --rod --crank --cam --turbo --supercharger --intake`) through the same transaction as the GUI, prints every key it changes and every assumption it made, and writes the result only if the whole build validates. `--dry-run` prints the changes and writes nothing. Simulate the output like any config.
+- **The CLI subcommands are implemented**: `piston parts list -t <type>` (with `-m`/`--model` filters), `piston parts search -q <text>`, `piston parts show -i <id> -t <type>` (`--type` is required — part IDs are per-table), and `piston parts compatible -b <block-id>`. Types are `blocks`, `heads`, `pistons`, `rods`, `cranks`, `cams`, `turbos`, `intakes` and `superchargers`. They query the same database this page documents: the seeded `piston.db` in `data\database\`.
+- **`piston parts apply` writes a build into a config**: `bin\piston.exe parts apply -c data\engines\ls3_stock.json --cam 12 --supercharger 3 -o $HOME\my_build.json` applies the given part ids (any of `--block --head --piston --rod --crank --cam --turbo --supercharger --intake`) through the same transaction as the GUI, prints every key it changes and every assumption it made, and writes the result only if the whole build validates. `--dry-run` prints the changes and writes nothing. Simulate the output like any config.
 - **The GUI panel applies builds to the loaded config**: assemble parts (one per category), press *Apply to Config*, review the preview of every key change, and apply. A camshaft swap visibly moves the simulated curve. Favourites and saved build profiles persist between sessions, in `parts_user.json` in your per-user PISTON config folder.
 - **Superchargers reach the simulation.** Applying a roots or twin-screw unit writes its displacement and a drive ratio (`--sc-drive-ratio`, else the midpoint of the part's pulley range, and the tool says which). Boost is capped at the model's default bypass target, because the catalog carries no boost rating; set `forced_induction.supercharger.bypass_target_psi` for your build. A centrifugal unit follows the model's generic speed-squared boost curve, since the catalog has no compressor maps for them. A build with both a turbo and a supercharger is refused: compound charging is not modelled.
 
@@ -27,56 +27,37 @@ The `sqlite3` recipes below remain useful for ad-hoc queries the CLI does not wr
 
 ## Who this is for
 
-You are comfortable with SQL and SQLite, you have a built `piston` per [`docs/development/building.md`](../development/building.md), and you want to understand the data model well enough either to query it directly today or to be ready when the CLI/GUI surface ships. You have probably already read [`engine_configuration.md`](engine_configuration.md) and noticed that authoring a JSON config from scratch is a lot of fields — the parts database is the *other* route, where the geometry-side fields fall out of a parts pick rather than being typed by hand.
+You are comfortable with SQL and SQLite, you have PISTON 0.1.0-alpha installed or unzipped, and you want to understand the data model well enough to query it directly. You have probably already read [`engine_configuration.md`](engine_configuration.md) and noticed that authoring a JSON config from scratch is a lot of fields — the parts database is the *other* route, where the geometry-side fields fall out of a parts pick rather than being typed by hand.
 
 If you have never run a sweep, start with [`quickstart.md`](quickstart.md). If you want to author a config without touching the database, [`engine_configuration.md`](engine_configuration.md) is the right page. If you want to know what the simulator does *with* the configuration, [`simulation_workflow.md`](simulation_workflow.md) is next.
 
 ## Prerequisites
 
-- A built `piston` at `build/bin/piston` (Linux/macOS) or `build\bin\piston.exe` (Windows). Build instructions in [`docs/development/building.md`](../development/building.md).
-- The `sqlite3` command-line tool installed and on your `$PATH`. Ubuntu/Debian: `sudo apt-get install sqlite3`. macOS: `brew install sqlite3`. Windows: download from `sqlite.org`.
-- A `piston.db` file built from the bundled schema and seed data (instructions below).
+- `bin\piston.exe` from the release package.
+- For direct queries, the `sqlite3` command-line tool, downloaded from `sqlite.org` and on your `PATH`.
+- The seeded `piston.db` that ships in `data\database\` (or one rebuilt from the bundled schema and seed data, below).
 - Familiarity with the JSON format documented in [`engine_configuration.md`](engine_configuration.md). The bridge subsection ties parts back to JSON fields, and you will follow that bridge more easily if you have skimmed the engine-configuration page first.
 
 ## Building the database
 
 **Installed from a release package?** Skip this section: the package ships a freshly
-seeded `data/database/piston.db`, built by `init_database` at package time, and the GUI
-finds it relative to the executable however you launch it.
+seeded `data\database\piston.db`, and the GUI finds it relative to the executable however
+you launch it.
 
-**Building from source:** the repository ships the schema and seed data as plain SQL
-files, and the build seeds `<build-dir>/piston.db` from them automatically (the
-`piston_seed_db` target). The CLI and the GUI look there first, then in
-`data/database/piston.db`, and use the first one whose schema version is current; a
-database older than the build (or an empty file) is reported with the reason rather than
-used, and a missing one is never created. You only need a copy at `data/database/piston.db`
-to inspect it with `sqlite3` or use it outside the build. There are two ways to make one:
-
-**With the provided shell/batch scripts** (Linux/macOS uses bash, Windows uses cmd):
+**Rebuilding it from the SQL files.** The package also ships the schema and seed data as plain SQL files in `data\database\`, with a batch script that rebuilds the database from them (it needs `sqlite3` on your `PATH`):
 
 ```
-cd data/database
-./init_database.sh piston.db          # Linux/macOS
-init_database.bat piston.db           # Windows
+cd data\database
+.\init_database.bat piston.db
 ```
 
-The scripts run `sqlite3` against [`schema.sql`](../../data/database/schema.sql) followed by [`sample_data.sql`](../../data/database/sample_data.sql), [`manufacturers_extended.sql`](../../data/database/manufacturers_extended.sql), and the seven `*_data.sql` part files, then print row counts per table.
+The script runs `sqlite3` against [`schema.sql`](../../data/database/schema.sql) followed by [`sample_data.sql`](../../data/database/sample_data.sql), [`manufacturers_extended.sql`](../../data/database/manufacturers_extended.sql), and the `*_data.sql` part files, then prints row counts per table. The applications ignore a database whose schema version is older than they expect, with a message naming its schema version.
 
-**With the C++ initializer** (good when you want the same surface the C++ code uses):
-
-```
-./build/bin/init_database --db data/database/piston.db --schema data/database/schema.sql
-```
-
-See [`tools/init_database.cpp`](../../tools/init_database.cpp) for the supported flags.
-
-A copy at `data/database/piston.db` is not regenerated by the build, so rebuild it after the schema changes; the applications ignore it, with a message naming its schema version, once it falls behind.
-
-After the build succeeds, sanity-check the contents:
+After it finishes, sanity-check the contents:
 
 ```
-sqlite3 data/database/piston.db "SELECT COUNT(*) FROM engine_blocks;"
-sqlite3 data/database/piston.db "SELECT COUNT(*) FROM cylinder_heads;"
+sqlite3 data\database\piston.db "SELECT COUNT(*) FROM engine_blocks;"
+sqlite3 data\database\piston.db "SELECT COUNT(*) FROM cylinder_heads;"
 ```
 
 You should see double-digit row counts for each part table. If you get `no such table`, the schema step failed — re-run the script and read the error.
@@ -418,7 +399,7 @@ A handful of additional tables live in the schema that you will see in `sqlite3 
 **Open the database.**
 
 ```
-sqlite3 data/database/piston.db
+sqlite3 data\database\piston.db
 ```
 
 At the SQLite prompt, `.tables` lists every table; `.schema engine_blocks` prints the column layout; `.mode column` and `.headers on` make output readable.
@@ -676,17 +657,14 @@ Everything *thermodynamic* still has to be authored by hand. The parts catalog i
 - `operating_limits.*` — idle RPM, redline RPM, max intake/cylinder pressure, max coolant temp.
 - `forced_induction.intercooler.*` — intercooler type, effectiveness, pressure drop. The turbocharger geometry is in the parts table; the intercooler is not a part in the schema.
 
-For each of these, copy the values from a shipped config in [`configs/engines/`](../../configs/engines/) and tune them as documented in [`engine_configuration.md`](engine_configuration.md). The shipped configs are the source of truth for sensible defaults.
+For each of these, copy the values from a shipped config in `data\engines\` and tune them as documented in [`engine_configuration.md`](engine_configuration.md). The shipped configs are the source of truth for sensible defaults.
 
 ### "Two routes, one simulator"
 
 The point of this page and section 2 is that they end at the same place: a JSON file the simulator can load. [`engine_configuration.md`](engine_configuration.md) walks you through editing each section by hand. This page walks you through deriving the geometry side from a parts pick. Once you have the JSON on disk, the run path is identical:
 
 ```
-./build/bin/piston run \
-    --config my_engine.json \
-    --output sweep.csv \
-    --format csv
+bin\piston.exe run --config $HOME\my_engine.json --output $HOME\sweep.csv --format csv
 ```
 
 …and the CSV reads the same way per [`interpreting_results.md`](interpreting_results.md).

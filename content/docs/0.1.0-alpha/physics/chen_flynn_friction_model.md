@@ -8,22 +8,21 @@
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Physics Background](#physics-background)
-3. [Mathematical Formulation](#mathematical-formulation)
-4. [Friction Components](#friction-components)
-5. [FMEP Calculation](#fmep-calculation)
-6. [Temperature and Viscosity Effects](#temperature-and-viscosity-effects)
-7. [Reference Sources](#reference-sources)
-8. [Implementation Guide](#implementation-guide)
-9. [Typical Coefficient Values](#typical-coefficient-values)
-10. [Validation Approach](#validation-approach)
+1. [Overview](#1-overview)
+2. [Physics Background](#2-physics-background)
+3. [Mathematical Formulation](#3-mathematical-formulation)
+4. [Friction Components](#4-friction-components)
+5. [FMEP Calculation](#5-fmep-calculation)
+6. [Temperature and Viscosity Effects](#6-temperature-and-viscosity-effects)
+7. [Reference Sources](#7-reference-sources)
+9. [Typical Coefficient Values](#9-typical-coefficient-values)
+10. [Validation Approach](#10-validation-approach)
 
 ---
 
 ## 1. Overview
 
-The **Chen-Flynn friction model** is an empirical correlation developed by Chen and Flynn in 1965 (SAE Paper 650733) to predict Friction Mean Effective Pressure (FMEP) in internal combustion engines. The model remains widely used in engine simulation due to its simplicity and reasonable accuracy (typically within 10% when properly calibrated).
+The **Chen-Flynn friction model** is an empirical correlation developed by Chen and Flynn in 1965 (SAE Paper 650733) to predict Friction Mean Effective Pressure (FMEP) in internal combustion engines. The model remains widely used in engine simulation due to its simplicity.
 
 ### Key Characteristics
 
@@ -31,7 +30,6 @@ The **Chen-Flynn friction model** is an empirical correlation developed by Chen 
 - **Speed-dependent** through quadratic relationship with mean piston speed
 - **Load-dependent** through linear relationship with peak cylinder pressure
 - **Engine-specific coefficients** requiring calibration for different designs
-- **Suitable for enthusiast-level simulation** when targeting <10% accuracy
 
 ### Scope of Application
 
@@ -580,173 +578,6 @@ Where the exponent 0.5 represents the square-root dependency for hydrodynamic fr
 
 ---
 
-## 8. Implementation Guide
-
-### 8.1 Recommended Implementation Strategy for PISTON
-
-**Phase 1: Simple Chen-Flynn Model**
-- Use empirical Chen-Flynn correlation
-- Single set of coefficients (calibrated to typical gasoline engine)
-- Constant oil temperature assumption (100°C)
-- **Target accuracy:** 15-20%
-
-**Phase 2: Component-Based Model**
-- Separate calculations for piston, bearings, valve train
-- Temperature-dependent viscosity
-- Oil temperature from thermal model
-- **Target accuracy:** 10-15%
-
-**Phase 3: Advanced Model**
-- Instantaneous friction (per crank angle)
-- Lubrication regime transitions (Stribeck curve)
-- Thermal network for component temperatures
-- **Target accuracy:** <10%
-
-### 8.2 Phase 1 Implementation (Recommended for MVP)
-
-**Input Parameters:**
-```cpp
-struct FrictionInputs {
-    double Pmax;           // Maximum cylinder pressure [Pa]
-    double rpm;            // Engine speed [RPM]
-    double stroke;         // Piston stroke [m]
-    double displacement;   // Engine displacement [m³]
-};
-```
-
-**Chen-Flynn Coefficients:**
-```cpp
-struct ChenFlynnCoefficients {
-    double A;  // Constant term [Pa]
-    double B;  // Pressure coefficient [-]
-    double C;  // Linear speed coefficient [Pa·s/m]
-    double D;  // Quadratic speed coefficient [Pa·s²/m²]
-};
-```
-
-**Calculation Function:**
-```cpp
-double calculateFMEP(const FrictionInputs& inputs,
-                     const ChenFlynnCoefficients& coeffs) {
-    // Calculate mean piston speed [m/s]
-    double Cm = 2.0 * inputs.stroke * inputs.rpm / 60.0;
-
-    // Chen-Flynn correlation [Pa]
-    double FMEP = coeffs.A
-                + coeffs.B * inputs.Pmax
-                + coeffs.C * Cm
-                + coeffs.D * Cm * Cm;
-
-    return FMEP;
-}
-
-double calculateFrictionTorque(double FMEP, double displacement) {
-    // Convert FMEP to friction torque [Nm]
-    return FMEP * displacement / (4.0 * M_PI);
-}
-
-double calculateFrictionPower(double frictionTorque, double rpm) {
-    // Calculate friction power [W]
-    double omega = 2.0 * M_PI * rpm / 60.0;  // [rad/s]
-    return frictionTorque * omega;
-}
-```
-
-### 8.3 Coefficient Calibration Strategy
-
-**Option 1: Literature Values (Quick Start)**
-- Use typical coefficients from published studies
-- Accept 15-20% error
-- Good for initial development
-
-**Option 2: Scaling from Similar Engine**
-- Find published coefficients for similar engine
-- Scale based on displacement, stroke, bore
-- Moderate effort, 10-15% error
-
-**Option 3: Experimental Calibration (Best Accuracy)**
-- Motoring test data required (engine motored without combustion)
-- Measure torque vs. RPM at various throttle positions
-- Regression analysis to determine A, B, C, D
-- Labor-intensive but <10% error achievable
-
-### 8.4 Unit Conversions
-
-**Pressure units:**
-```cpp
-// Chen-Flynn equation expects consistent units
-// If using bar (common in literature):
-const double BAR_TO_PA = 1e5;
-
-// Example coefficient conversion
-ChenFlynnCoefficients coeffs_bar = {0.30, 0.006, 0.05, 8.5e-5};
-ChenFlynnCoefficients coeffs_Pa = {
-    coeffs_bar.A * BAR_TO_PA,              // 30000 Pa
-    coeffs_bar.B,                          // 0.006 (dimensionless)
-    coeffs_bar.C * BAR_TO_PA,              // 5000 Pa·s/m
-    coeffs_bar.D * BAR_TO_PA               // 8.5 Pa·s²/m²
-};
-```
-
-### 8.5 Validation Approach
-
-**Level 1: Sanity Checks**
-```cpp
-// FMEP should be positive and reasonable
-assert(FMEP > 0);
-assert(FMEP < 5e5);  // < 5 bar (extremely high friction)
-
-// Mechanical efficiency should be reasonable
-double mech_eff = 1.0 - (FMEP / IMEP);
-assert(mech_eff > 0.7 && mech_eff < 0.95);
-
-// Friction torque proportional to displacement
-double Tf_per_liter = frictionTorque / (displacement * 1000);
-assert(Tf_per_liter > 5.0 && Tf_per_liter < 15.0);  // [Nm/L]
-```
-
-**Level 2: Comparison to Published Data**
-- Compare FMEP vs. RPM curve to literature
-- Check FMEP vs. BMEP trends
-- Verify mechanical efficiency values
-
-**Level 3: Dyno Validation**
-- Compare predicted brake power to actual dyno results
-- Iterate coefficients to minimize error
-- Target: <10% error across RPM range
-
-### 8.6 Edge Cases and Numerical Stability
-
-**Low-speed behavior:**
-```cpp
-// At very low RPM, quadratic term can be neglected
-if (rpm < 500) {
-    // Use simplified model or limit extrapolation
-    FMEP = coeffs.A + coeffs.B * Pmax;
-}
-```
-
-**High-speed behavior:**
-```cpp
-// At high RPM, friction increases rapidly
-// Ensure coefficients don't predict negative BMEP
-if (FMEP > 0.5 * IMEP) {
-    // Warning: friction consumes >50% of indicated work
-    logWarning("Excessive friction predicted");
-}
-```
-
-**Zero or negative Pmax:**
-```cpp
-// During motoring or deceleration
-if (Pmax <= 0) {
-    // Use speed-dependent terms only
-    FMEP = coeffs.A + coeffs.C * Cm + coeffs.D * Cm * Cm;
-}
-```
-
----
-
 ## 9. Typical Coefficient Values
 
 ### 9.1 Chen-Flynn Coefficients for Gasoline Engines
@@ -923,7 +754,6 @@ This is reasonable for a modern gasoline engine. (The D term previously read 0.0
 **Primary Metric: FMEP vs. RPM**
 ```
 Compare predicted FMEP curve to measured/published data
-Acceptable error: ±10-15% across RPM range
 ```
 
 **Secondary Metric: Mechanical Efficiency**
@@ -985,40 +815,6 @@ Risk of friction limiting power
 - **C coefficient** important for part-throttle efficiency
 - **D coefficient** critical for high-RPM accuracy
 
-### 10.5 Recommended Validation Workflow for PISTON
-
-**Step 1: Implement with literature coefficients**
-```
-Use "typical gasoline" values from Section 9.1
-```
-
-**Step 2: Smoke test**
-```
-Verify FMEP is positive and reasonable (0.5-3.0 bar)
-Check mechanical efficiency (80-95%)
-```
-
-**Step 3: Compare to published curves**
-```
-Plot FMEP vs. RPM
-Overlay with Heywood Figure 13.5 or similar
-Adjust coefficients if gross mismatch (>30% error)
-```
-
-**Step 4: Dyno validation (if available)**
-```
-Run actual engine on dyno (brake power)
-Compare to simulation (IMEP - FMEP)
-Iterate coefficients to minimize RMS error
-```
-
-**Step 5: Document and lock coefficients**
-```
-Save calibrated coefficients in configuration file
-Document assumptions and limitations
-Note expected accuracy (10-15% typical)
-```
-
 ### 10.6 Known Limitations and Mitigation
 
 **Limitation 1: Empirical Model (No Physics)**
@@ -1029,12 +825,10 @@ Note expected accuracy (10-15% typical)
 **Limitation 2: Steady-State Only**
 - Does not model transient friction (acceleration)
 - **Mitigation:** Acceptable for dyno sweep simulation
-- **Future work:** Add transient correction factors
 
 **Limitation 3: Temperature Dependency Not Explicit**
 - Coefficients implicitly assume oil temperature ~100°C
 - **Mitigation:** Document assumption clearly
-- **Phase 2:** Add temperature correction factor
 
 **Limitation 4: Engine-Specific Calibration**
 - Coefficients valid only for similar engine designs
@@ -1052,7 +846,7 @@ Note expected accuracy (10-15% typical)
 
 ---
 
-## Summary for Implementation
+## Summary
 
 ### Quick Reference Card
 
@@ -1090,22 +884,3 @@ Tf [Nm] = FMEP [Pa] × Vd [m³] / (4π)
 - Piston assembly: 45-50% of total friction
 - Bearings: 30-35% of total friction
 - Valve train: 15-20% of total friction
-
-### Implementation Priority for PISTON MVP
-
-1. **Phase 1 (Now):** Implement basic Chen-Flynn with constant coefficients
-2. **Phase 2 (Later):** Add temperature-dependent viscosity correction
-3. **Phase 3 (Future):** Component-based model for detailed analysis
-
-### Success Criteria
-
-- **Functional:** FMEP calculated for all operating points
-- **Reasonable:** FMEP between 0.5-3.0 bar for typical engines
-- **Accurate:** Within ±15% of published data (if available)
-- **Validated:** Mechanical efficiency 80-95%
-
----
-
-**End of Document**
-
-*This document provides comprehensive reference material for implementing the Chen-Flynn friction model in the PISTON engine simulation system. For questions or clarifications, consult the references listed in Section 7 or review engine thermodynamics textbooks (Heywood, Ferguson, Stone).*

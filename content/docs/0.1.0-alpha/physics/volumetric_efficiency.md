@@ -23,7 +23,7 @@ reachable outside tests.
    switches, there are two of them, one per lobe, and the one for the **active** cam is used
    (see [Switching cams](#switching-cams)).
 2. **× the VVT multiplier** from `ValveTrainSystem::getVEMultiplier`, which is exactly `1.0`
-   for the 28 of 32 configs that declare no `vvt_type` — and, since PIS-0143, exactly `1.0`
+   for the 28 of 32 configs that declare no `vvt_type` — and exactly `1.0`
    for VTEC too, in both cam states. Cam phasing and continuous-lift systems still return a
    real factor here.
 3. **+ a small deviation from the 1D intake model** (see [The 1D contribution](#the-1d-contribution)).
@@ -64,7 +64,7 @@ results on the cam the valvetrain system reports as active, via `getEffectiveCam
 the same selector `computeRawVE` already used, so the base and the 1D deviation can never disagree
 about which lobe is running, and an ECU-driven engagement speed (`ecu.cam.vtec`) moves both.
 
-Before PIS-0143 there was one Gaussian, derived from the high-cam figures, used at every speed,
+Earlier builds used one Gaussian, derived from the high-cam figures, used at every speed,
 with a flat `1.20` multiplied on above the switch. That counted the high lobe's breathing twice
 above the switch — once through `camFactor` and `flowGain`, once through the multiplier — and
 described the wrong lobe entirely below it. The multiplier also compared against a hardcoded
@@ -125,8 +125,8 @@ falling, with a 74% discontinuity at the F20C's VTEC switch. That defect is fixe
 dead by `tests/core/engine/airpath/test_IntakeVEFleet.cpp`.
 
 What remains is a curve with a believable shape and a level well below physical: roughly
-0.50-0.58 across the fleet, against a real 0.7-1.05. `PIS-0074` closed by bounding this
-model's claim to the shape alone, because that is all that reaches the answer (see the
+0.50-0.58 across the fleet, against a real 0.7-1.05. The model's claim is bounded to
+the shape alone, because that is all that reaches the answer (see the
 deviation blend below) -- and because the level was measured before it was explained. The
 attribution, per engine and speed, is reproducible from
 `piston_tests "[.ve_attribution]"`:
@@ -139,11 +139,11 @@ attribution, per engine and speed, is reproducible from
 - **The rest is genuinely flow and timing**: a late IVC on long-duration cams traps a cylinder
   that has already risen well off BDC, and with no ram or inertia term the model cannot keep
   filling against it the way a real engine does at speed. That is the part a momentum term
-  would address, and it is what `PIS-0149` carries.
+  would address, and it is filed as open work.
 - Worth noticing across models: this intake model already believes in charge heating and lands
   in the 330-380 K band a warm engine really runs, while the thermodynamic cycle it feeds still
   starts compression at intake temperature. The two halves disagree about the same charge by
-  60-100 K. `PIS-0140` is that disagreement from the cycle's side.
+  60-100 K. That disagreement is also filed, from the cycle's side.
 
 **The 1D model does not choke at high RPM.** It cannot be the source of a breathing limit,
 which is why the limit below is a separate term.
@@ -207,7 +207,7 @@ unaffected — the multiplier is exactly `1.0` below onset.
 
 ## Measured valvetrain data (optional keys)
 
-Since PIS-0107 a config may carry measured valvetrain data, and the model consumes it
+A config may carry measured valvetrain data, and the model consumes it
 through one presence-gated mechanism. The keys, all optional, all under `valvetrain.`:
 
 | Key | Shape | Meaning |

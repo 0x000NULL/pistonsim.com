@@ -2,48 +2,42 @@
 
 This page is **section 2** of the [PISTON User Guide](README.md), sitting between [`quickstart.md`](quickstart.md) (the three-step "load → run → read" loop) and [`getting_started.md`](getting_started.md) (the longer end-to-end CLI tutorial). Where those two pages teach you how to *run* the simulator, this page teaches you how to *author* the JSON configuration files that drive it.
 
-It is a CLI-first walkthrough. The GUI configuration panel referenced in [`quickstart.md`](quickstart.md) is still in progress — until it ships, every parameter described below is edited as raw JSON in your text editor of choice and consumed by `piston` via `--config`. When the panel arrives, the field names below will map one-to-one onto its controls, so the work you do here is forward-compatible.
+It is a CLI-first walkthrough. The GUI's engine-configuration panel (see [`quickstart.md`](quickstart.md)) edits the most common fields; every parameter described below can be edited as raw JSON in your text editor of choice and consumed by `piston` via `--config`.
 
 ## Who this is for
 
-You are comfortable editing JSON by hand, you have a built `piston` per [`docs/development/building.md`](../development/building.md), and you already know which CLI flags drive a sweep (per [`getting_started.md`](getting_started.md)). You want to know what every top-level key in the bundled engine configurations *means*, what a sensible value looks like, and which knob to turn when you want a specific change in the curve.
+You are comfortable editing JSON by hand, you have PISTON 0.1.0-alpha installed or unzipped, and you already know which CLI flags drive a sweep (per [`getting_started.md`](getting_started.md)). You want to know what every top-level key in the bundled engine configurations *means*, what a sensible value looks like, and which knob to turn when you want a specific change in the curve.
 
 If you just need a working sweep, start with [`quickstart.md`](quickstart.md). If you have never read a PISTON CSV, start with [`getting_started.md`](getting_started.md). If you have done both and you want to start authoring your own engines, you are in the right place.
 
 ## Prerequisites
 
-- A built `piston` at `build/bin/piston` (Linux/macOS) or `build\bin\piston.exe` (Windows). Build instructions live in [`docs/development/building.md`](../development/building.md).
-- The three engine configurations that ship with the repository, located at:
-  - [`configs/engines/ls3_egr.json`](../../configs/engines/ls3_egr.json) — GM LS3 6.2 L V8, naturally aspirated.
-  - [`configs/engines/2jz_gte_egr.json`](../../configs/engines/2jz_gte_egr.json) — Toyota 2JZ-GTE 3.0 L I6, twin-turbo.
-  - [`data/engines/kr20ddet.json`](../../data/engines/kr20ddet.json) — Nissan KR20DDET 2.0 L I4, single-turbo, variable compression.
+- `bin\piston.exe` from the release package.
+- Three of the engine configurations that ship with the release, in `data\engines\`:
+  - `data\engines\ls3_stock.json` — GM LS3 6.2 L V8, naturally aspirated.
+  - `data\engines\toyota_2jzgte.json` — Toyota 2JZ-GTE 3.0 L I6, twin-turbo.
+  - `data\engines\kr20ddet.json` — Nissan KR20DDET 2.0 L I4, single-turbo, variable compression.
 - A text editor that handles JSON. Anything with brace-matching and JSON syntax highlighting will do.
-- A terminal in the repository root. Every command in this page uses repo-root–relative paths.
+- PowerShell in the PISTON folder. Every command in this page uses paths relative to it, and writes its output under your home folder (`$HOME`).
 
-`data/examples/` holds the curated example library behind the GUI's **File → Load Example** menu: five validator-clean configs (LS3, SBC 350, K20A, 2JZ-GTE, VW 1.8T), each carrying `display_name`/`description`/`engine_type` metadata for the menu. They are full, loadable configurations and good starting points to copy. Treat the three walkthrough configs listed above as canon for the config format.
+`data\examples\` holds the curated example library behind the GUI's **File → Load Example** menu: five validator-clean configs (LS3, SBC 350, K20A, 2JZ-GTE, VW 1.8T), each carrying `display_name`/`description`/`engine_type` metadata for the menu. They are full, loadable configurations and good starting points to copy. Treat the three walkthrough configs listed above as canon for the config format.
 
 ## How to use this walkthrough
 
 The most reliable way to learn the format is to copy a known-good config to a working file, change one section at a time, and re-run the sweep after each change. The LS3 is the simplest of the three (no turbo, no VCR, no compressor map), so it makes the best starting point:
 
 ```
-cp configs/engines/ls3_egr.json my_engine.json
-./build/bin/piston run \
-    --config my_engine.json \
-    --output baseline.csv \
-    --format csv
+Copy-Item data\engines\ls3_stock.json $HOME\my_engine.json
+bin\piston.exe run --config $HOME\my_engine.json --output $HOME\baseline.csv --format csv
 ```
 
 After each edit, re-run with a different output filename and compare the CSVs:
 
 ```
-./build/bin/piston run \
-    --config my_engine.json \
-    --output after_edit.csv \
-    --format csv
+bin\piston.exe run --config $HOME\my_engine.json --output $HOME\after_edit.csv --format csv
 ```
 
-The columns the sweep writes (`rpm`, `torque_nm`, `power_kw`, `bmep_bar`, `ve_percent`, `bsfc_g_per_kwh`, plus environmental-correction trailing columns) are documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv). Watching those columns move while you change one JSON field at a time is the fastest way to internalize what each setting actually does.
+The columns the sweep writes (`Time(s)`, `RPM`, `Omega(rad/s)`, `Alpha(rad/s²)`, `Torque(N·m)`, `Power(W)` and their corrected pair) are documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv). Watching those columns move while you change one JSON field at a time is the fastest way to internalize what each setting actually does.
 
 A general rule: if a column moves the way the physics says it should, your edit makes sense. If a column moves the wrong way or by an implausible amount, the edit is either wrong or pushing past one of the assumptions in [`docs/physics/limitations.md`](../physics/limitations.md).
 
@@ -153,8 +147,8 @@ ignored with a warning — it never fails the load.
 
 **What changing it does.**
 
-- **Larger valve diameters** raise peak VE and push the VE peak slightly higher in the rev range. The CSV column to watch is `ve_percent` at high RPM.
-- **Longer cam duration** trades low-RPM torque for high-RPM power. The torque hump in `torque_nm` will flatten and shift right. Past a certain point, low-RPM idle quality and BSFC suffer (this simulator does not model idle quality, so the trade looks free if you are not careful).
+- **Larger valve diameters** raise peak VE and push the VE peak slightly higher in the rev range. The CSV column to watch is `Torque(N·m)` at high RPM.
+- **Longer cam duration** trades low-RPM torque for high-RPM power. The torque hump in `Torque(N·m)` will flatten and shift right. Past a certain point, low-RPM idle quality and BSFC suffer (this simulator does not model idle quality, so the trade looks free if you are not careful).
 - **Tighter LSA** (smaller number) increases overlap, which scavenges harder at high RPM but hurts low-load running. Wider LSA is the more conservative choice.
 - **Intake centerline** moves the breathing peak earlier or later in the cycle. Subtle; tune it after duration and LSA.
 - **`head_type`** flips between flow archetypes. Changing this is a coarse adjustment — typically you pick it once based on the head you are modeling.
@@ -186,7 +180,7 @@ ignored with a warning — it never fails the load.
 
 **What changing it does.**
 
-- **`lower_heating_value_J_per_kg`** scales the energy released per cycle, which lifts both `power_kw` and `bsfc_g_per_kwh` (BSFC moves because mass flow per unit work changes).
+- **`lower_heating_value_J_per_kg`** scales the energy released per cycle, which lifts `Power(W)`. (Fuel consumption is not in the output.)
 - **`stoichiometric_ratio`** changes the mass of air needed per mass of fuel. Combined with VE, this sets fuel mass flow at WOT.
 - **`density_kg_per_L`** rarely matters at the steady-state level the simulator runs at; it shows up downstream when fuel-mass-flow is converted into volumetric flow for an injector model.
 - **`type`** does not currently swap any model — it is a tag.
@@ -218,7 +212,7 @@ ignored with a warning — it never fails the load.
 
 **Typical ranges.** Across the shipped configs: `efficiency` 0.9–0.96, `wiebe_efficiency` 4.8–5.0, `wiebe_form_factor` 2.0–2.3, `burn_duration_deg` 45–55°, `tumble_ratio` 0.9–1.8, `swirl_ratio` 0.2–0.5, `spark_energy_mJ` 40–45, `ignition_timing_btdc` 20–24°.
 
-`wiebe_efficiency` and `wiebe_form_factor` appear in `2jz_gte_egr.json` and `kr20ddet.json` but **not** in `ls3_egr.json`. When omitted, the simulator falls back to its built-in Wiebe defaults; specify them when you want explicit control over the burn shape.
+`wiebe_efficiency` and `wiebe_form_factor` appear in `toyota_2jzgte.json` and `kr20ddet.json` but **not** in `ls3_stock.json`. When omitted, the simulator falls back to its built-in Wiebe defaults; specify them when you want explicit control over the burn shape.
 
 **What changing it does.**
 
@@ -274,7 +268,7 @@ ignored with a warning — it never fails the load.
 
 **What changing it does.**
 
-- **`runner_length_mm`** sets the resonance RPM. Longer runners tune for lower RPM (low-end torque); shorter runners tune for higher RPM (top-end). Watch `ve_percent` shift left or right in the rev range as you change this.
+- **`runner_length_mm`** sets the resonance RPM. Longer runners tune for lower RPM (low-end torque); shorter runners tune for higher RPM (top-end). In 0.1.0-alpha the effect on the result is small: only the shape of the 1-D intake model's result is weighted into the VE correlation (see the worked example below).
 - **`runner_diameter_mm`** trades flow for velocity. Smaller runners increase velocity and tuning effect at low RPM but choke at high RPM; bigger runners do the opposite.
 - **`plenum_volume_L`** affects how steady the pressure feeding each runner is. Too small and you get cylinder-to-cylinder cross-talk; too large and the resonance effect weakens.
 
@@ -309,7 +303,7 @@ ignored with a warning — it never fails the load.
 
 ### `forced_induction` (optional)
 
-**What it represents.** A turbocharger or twin-turbo system, plus an intercooler. Present in `2jz_gte_egr.json`; absent on the LS3 (NA) and the KR20DDET (the KR20DDET is turbocharged in real life but does not ship with a `forced_induction` block in its example config — the canonical turbo example to copy is the 2JZ).
+**What it represents.** A turbocharger or twin-turbo system, plus an intercooler. Present in `toyota_2jzgte.json` and `kr20ddet.json`; absent on the LS3 (NA). The canonical turbo example to copy is the 2JZ.
 
 **Fields and units.**
 
@@ -343,8 +337,6 @@ ignored with a warning — it never fails the load.
 - **`turbo.compressor_map`** is the most important file in this section. It defines the compressor's flow/PR/efficiency surface. A wrong or missing map is the most common reason a turbo config produces nonsense output.
 - **`turbo.max_pressure_ratio` and `turbo.wastegate_spring_psi`** set the boost ceiling. Raising the wastegate spring lifts the steady-state boost, which lifts cylinder pressure and (within knock margin) lifts peak power. **If the config has an `ecu.boost` block, its `target_map` is the boost target instead and the spring has no effect**, as on a real engine whose boost controller holds the target. Edit the map to change boost on such an engine (the 2JZ-GTE, N54 and K20C1 ship one). Below the target, boost is limited by how much exhaust energy the turbine gets, so at low speed it can sit well under either value.
 - **Intercooler `effectiveness`** trades pressure drop for charge cooling. Higher effectiveness → cooler charge → more density → more power, up to the knock limit.
-
-Forced induction expects `ve_percent` to climb well above 100 % across the boost band — frequently 130–180 %. That is not a bug; see [`getting_started.md` § Step 5](getting_started.md) for the explanation.
 
 **Where to read more.** [`physics_models.md`](physics_models.md) for the compressor-map interpolation and the wastegate model; [`docs/physics/limitations.md`](../physics/limitations.md) for the steady-state assumptions (no transient turbo lag, no surge modeling, etc.).
 
@@ -406,7 +398,7 @@ VCR overrides `geometry.compression_ratio` for any operating point where the str
 
 ### `mechanical` (optional)
 
-**What it represents.** The reciprocating and friction inputs to the friction model. Present in `2jz_gte_egr.json` and `kr20ddet.json`; the LS3 example uses defaults.
+**What it represents.** The reciprocating and friction inputs to the friction model. Present in `toyota_2jzgte.json` and `kr20ddet.json`; the LS3 example uses defaults.
 
 **Fields and units.**
 
@@ -464,7 +456,7 @@ A particularly important consequence: do **not** treat `performance_targets.peak
 
 ## Worked example: make the LS3 breathe better
 
-Two edits, one knob each, applied to a copy of `ls3_egr.json`. The point is not the exact number on the CSV — it is the *direction* of the change.
+Two edits, one knob each, applied to a copy of `ls3_stock.json`. The point is not the exact number on the CSV — it is the *direction* of the change.
 
 ### Knob 1: lengthen the intake runners
 
@@ -483,14 +475,12 @@ The shipped LS3 manifold has `runner_length_mm: 300`. Lengthen it to 380:
 Run the sweep before and after:
 
 ```
-./build/bin/piston run --config my_engine.json --output before.csv --format csv
+bin\piston.exe run --config $HOME\my_engine.json --output $HOME\before.csv --format csv
 # … edit runner_length_mm …
-./build/bin/piston run --config my_engine.json --output after.csv --format csv
+bin\piston.exe run --config $HOME\my_engine.json --output $HOME\after.csv --format csv
 ```
 
-Expected qualitative change: the **VE peak shifts to a lower RPM**. Long runners tune for lower-RPM resonance, so `ve_percent` climbs earlier in the rev range and the torque hump in `torque_nm` shifts left. Peak power may move down slightly because top-end breathing is now slightly worse.
-
-This is the single most reliable way to tune for low-end torque vs. top-end power without changing displacement.
+Expected change in 0.1.0-alpha: small. Volumetric efficiency comes from a calibrated correlation, and the 1-D intake model that sees the runners contributes only a weighted correction to its shape (see [`limitations.md`](../physics/limitations.md)). On the shipped LS3, 380 mm runners lower torque by about 1 % through the middle of the band and raise it slightly near the redline; the RPM of peak torque does not move. On a real engine, long runners tune for lower-RPM resonance and shift the torque hump left; the simulator does not reproduce that.
 
 ### Knob 2: raise compression ratio (and check the knock margin)
 
@@ -510,7 +500,7 @@ The shipped LS3 has `compression_ratio: 10.7` and runs on 95 RON. Bump CR to 11.
 
 Make sure `knock.enabled: true` and `fuel_ron: 95.0` are set (they are, in the shipped file). Run the sweep again.
 
-Expected qualitative change: BMEP and peak power **rise** across the rev range as long as the knock model does not trip. If the knock criterion exceeds 1.0 at any operating point, the cycle effectively limits peak pressure there — you will see peak `power_kw` flatten or back off above a particular RPM/load. Lower the fuel RON to 91 and the knock margin shrinks; raise it to 100 and you can go higher on CR before knock bites.
+Expected qualitative change: BMEP and peak power **rise** across the rev range as long as the knock model does not trip. If the knock criterion exceeds 1.0 at any operating point, the cycle effectively limits peak pressure there — you will see peak `Power(W)` flatten or back off above a particular RPM/load. Lower the fuel RON to 91 and the knock margin shrinks; raise it to 100 and you can go higher on CR before knock bites.
 
 The lesson: **CR and fuel RON are coupled.** Treat the pair as a single design choice, not two independent knobs.
 
@@ -518,7 +508,7 @@ The lesson: **CR and fuel RON are coupled.** Treat the pair as a single design c
 
 ## Validation against the JSON Schema
 
-A JSON Schema lives at [`data/validation/schema.json`](../../data/validation/schema.json). One important caveat up front: that schema is the **validation-entry** contract — it covers the real-world dyno-data files under `data/validation/{naturally_aspirated,supercharged,turbocharged}/`, not the engine-configuration files under `configs/engines/`. The two file shapes are different and should not be confused.
+A JSON Schema lives at [`data/validation/schema.json`](../../data/validation/schema.json). One important caveat up front: that schema is the **validation-entry** contract — it covers the real-world dyno-data files under `data/validation/{naturally_aspirated,supercharged,turbocharged}/`, not the engine-configuration files under `data\engines\`. The two file shapes are different and should not be confused.
 
 There is no JSON Schema file for the engine-configuration format; the loader carries the list of keys it accepts (see the next section), and the three walkthrough configs are the canonical worked examples. When in doubt:
 
@@ -551,7 +541,7 @@ A short list of mistakes that have shown up most often when authoring a configur
 
 - **A forgotten field that defaults to garbage.** If you delete a required key from a copy of the example, the loader may fall back to a default that is non-physical for your engine. Symptom: the CSV looks plausible but is consistently 10–20 % off in one column. Fix: diff your file against the example you started from.
 - **Unit mismatches.** Bore and stroke are **mm**, not m. Pressures are **kPa** for intake and **bar** for cylinder. Heating value is **J/kg**, not MJ/kg. The example files are the source of truth — match their unit suffix on every field you edit.
-- **A `forced_induction.turbo.compressor_map` path that does not exist.** The path is relative to the working directory at run time, not relative to the JSON file. If you `cd`'d into a different directory before invoking `piston`, the relative path will not resolve. Fix: use an absolute path, or always run from the repo root.
+- **A `forced_induction.turbo.compressor_map` path that does not exist.** The path is relative to the working directory at run time, not relative to the JSON file. If you `cd`'d into a different directory before invoking `piston`, the relative path will not resolve. Fix: use an absolute path, or always run from the PISTON folder.
 - **An explicit `--rpm-end` past `redline_rpm`.** Sweeps default to the redline, so this only arises when you pass the flag. On `piston run` the pull still ends at the redline and you get a shorter CSV than expected. On `simulate`, `report` and `optimize` the flag is honoured verbatim — you get rows above the rev limit that look plausible and are not. Lower `--rpm-end`, or raise `operating_limits.redline_rpm` if the engine really does rev that high.
 - **Pushing past simulator assumptions.** Extreme compression ratios, very high boost, very high RPM, very low coolant temperature — all push past the assumptions the underlying models were validated against. The simulator will produce *a* number, but it may not be a number you should publish. Read [`docs/physics/limitations.md`](../physics/limitations.md) before drawing strong conclusions.
 - **Treating `performance_targets` as a target.** It is metadata, not a constraint — the simulator does not steer toward it.
@@ -566,5 +556,3 @@ A short list of mistakes that have shown up most often when authoring a configur
 - **[Physics Models](physics_models.md)** — the canonical reference for every model named on this page.
 - **[Dyno Simulation](dyno_simulation.md)** — inertia and brake dyno modes in detail; relevant if you want to compare a configuration against a real dyno trace.
 - **[Known Limitations](../physics/limitations.md)** — the cross-cutting index of simulation simplifications and unsupported configurations. Read this before publishing any number from PISTON as a quantitative claim.
-
-When the GUI configuration panel ships, every section above will map onto a control in the panel — but the JSON files and their semantics will not change, so any configuration you author here will keep loading.

@@ -2,6 +2,8 @@
 
 This guide explains the step-by-step process PISTON uses to simulate engine performance, helping you understand what happens behind the scenes and how to optimize your configurations for accurate results.
 
+> **What release 0.1.0-alpha simulates.** This guide describes the four-stroke process in general terms, including physics the release does not simulate. In 0.1.0-alpha, gas exchange is not simulated: there is no valve flow, no blowdown and no in-cycle ram, pressure-wave or exhaust-tuning effect. Volumetric efficiency comes from a calibrated correlation, the cycle runs single-zone, friction is the Chen–Flynn FMEP correlation with no per-component breakdown, and accessory loads cover only the oil and water pumps. [Known limitations](../physics/limitations.md) is the authoritative list.
+
 ## Simulation Overview
 
 PISTON uses a **physics-based approach** that models the actual thermodynamic processes occurring inside your engine. Unlike simple lookup tables or empirical formulas, PISTON calculates:
@@ -45,7 +47,7 @@ PISTON uses a **physics-based approach** that models the actual thermodynamic pr
 - **Compression Work**: Energy required to compress the charge
 
 **Physics Models Used:**
-- **Ideal Gas Law**: PV = nRT (corrected for real gas effects)
+- **Ideal Gas Law**: PV = nRT (no real-gas correction)
 - **Isentropic Relations**: P₂/P₁ = (V₁/V₂)^γ for compression
 - **Heat Transfer**: Q = hA(T_gas - T_wall) using Woschni correlation
 - **Geometry**: Exact piston motion from connecting rod kinematics
@@ -61,12 +63,11 @@ PISTON uses a **physics-based approach** that models the actual thermodynamic pr
 **What PISTON calculates:**
 - **Heat Release Rate**: Using Wiebe function for realistic burn profile
 - **Pressure Rise**: From chemical energy release
-- **Temperature Distribution**: Two-zone model (burned vs. unburned gas)
+- **Temperature**: one mean gas temperature (single zone)
 - **Flame Propagation**: Burn rate based on mixture motion and composition
 
 **Physics Models Used:**
 - **Wiebe Function**: dxb/dθ = (m+1)(θ/Δθ)^m × exp(-a(θ/Δθ)^(m+1))
-- **Two-Zone Model**: Separate burned and unburned gas zones
 - **Chemical Energy**: Heat of combustion from fuel properties
 - **Flame Speed**: Based on mixture strength and turbulence
 
@@ -243,12 +244,9 @@ Where P=pressure (kPa), T=temperature (°C), H=humidity (fraction)
 
 ## Accuracy and Validation
 
-### Expected Accuracy Levels
+### Measured accuracy
 
-**Phase 1 Target**: <20% RMSE (proof of concept)
-**Phase 2 Target**: <15% RMSE (enhanced prototype)  
-**Phase 3 Target**: <10% RMSE for 80% of configurations (MVP)
-**Long-term Goal**: <7% RMSE (professional grade)
+How close this release's peak power and torque come to published figures, engine by engine, is in [the accuracy report](../validation/accuracy.generated.md). It covers peak values at wide-open throttle only.
 
 ### Sources of Error
 

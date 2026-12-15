@@ -13,7 +13,7 @@
 3. [Core Force Analysis Chain](#core-force-analysis-chain)
 4. [Extended Analyses](#extended-analyses)
 5. [Multi-Cylinder Analysis](#multi-cylinder-analysis)
-6. [Validation and Accuracy](#validation-and-accuracy)
+6. [Validation](#validation)
 7. [References](#references)
 
 ---
@@ -447,7 +447,7 @@ Variation Percentage:
 **Implementation:** `ForceAnalysis.cpp:342-378`
 
 **Interpretation:**
-- **Low variation (<10%):** Smooth running (inline-6, V12)
+- **Low variation (below 10%):** Smooth running (inline-6, V12)
 - **Medium variation (10-30%):** Acceptable (V8, inline-4 with balance shafts)
 - **High variation (>30%):** Rough running (single-cylinder, parallel twin)
 
@@ -463,7 +463,7 @@ Variation Percentage:
 
 ---
 
-## Validation and Accuracy
+## Validation
 
 ### Validation Against Real Data
 
@@ -496,11 +496,7 @@ The ForceAnalysis formulas have been validated against:
 - ❌ Friction losses (requires Chen-Flynn model)
 - ❌ Pumping losses (requires gas exchange model)
 
-**Expected Accuracy (when integrated with full engine model):**
-- **Phase 1:** <20% error (proof of concept)
-- **Phase 2:** <15% error (enhanced prototype)
-- **Phase 3:** <10% error (MVP release)
-- **Final:** <7% error (professional-grade)
+**Measured accuracy of the full engine model:** see [the accuracy report](../validation/accuracy.generated.md), which compares peak power and torque with published figures for every engine in the reference fleet.
 
 ---
 
