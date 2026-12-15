@@ -1,20 +1,45 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 /**
  * Interactive SVG piston animation showing a simplified engine cycle.
  * Displays crank angle, piston position, and cycle phase in real-time.
+ *
+ * The frame loop runs only while the animation is on screen and the tab is visible. Under
+ * prefers-reduced-motion it starts paused; RUN still plays it.
  */
 export default function PistonAnimation(): React.ReactElement {
   const [angle, setAngle] = useState(0)
-  const [isRunning, setIsRunning] = useState(true)
+  const [runChoice, setRunChoice] = useState<boolean | null>(null)
+  const [isVisible, setIsVisible] = useState(false)
   const [rpm, setRpm] = useState(800)
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const isRunning = runChoice ?? !prefersReducedMotion
+  const rootRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number>(0)
   const lastTimeRef = useRef<number>(0)
 
   useEffect(() => {
-    if (!isRunning) return
+    const el = rootRef.current
+    if (!el) return
+    let onScreen = false
+    const update = () => setIsVisible(onScreen && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    })
+    observer.observe(el)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isRunning || !isVisible) return
 
     const animate = (time: number) => {
       if (lastTimeRef.current === 0) lastTimeRef.current = time
@@ -32,7 +57,7 @@ export default function PistonAnimation(): React.ReactElement {
       cancelAnimationFrame(rafRef.current)
       lastTimeRef.current = 0
     }
-  }, [isRunning, rpm])
+  }, [isRunning, isVisible, rpm])
 
   // Piston position from crank angle (simplified kinematics)
   const crankRadius = 30
@@ -77,7 +102,10 @@ export default function PistonAnimation(): React.ReactElement {
           : 5
 
   return (
-    <div className="border-2 border-dashed border-border hover:border-accent-primary transition-colors bg-background-secondary p-6">
+    <div
+      ref={rootRef}
+      className="border-2 border-dashed border-border hover:border-accent-primary transition-colors bg-background-secondary p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h3 className="font-display font-semibold text-lg text-cyan">
           Four-stroke cycle (illustration)
@@ -99,7 +127,7 @@ export default function PistonAnimation(): React.ReactElement {
             +
           </button>
           <button
-            onClick={() => setIsRunning(!isRunning)}
+            onClick={() => setRunChoice(!isRunning)}
             className="font-mono text-xs px-3 py-1 border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white transition-colors"
           >
             {isRunning ? 'PAUSE' : 'RUN'}
@@ -238,9 +266,9 @@ export default function PistonAnimation(): React.ReactElement {
             <div className="text-text-tertiary mb-1">CYL PRESSURE</div>
             <div className="h-2 bg-black border border-border overflow-hidden">
               <div
-                className="h-full transition-all duration-75"
+                className="h-full origin-left transition-all duration-75"
                 style={{
-                  width: `${Math.min(100, pressure)}%`,
+                  transform: `scaleX(${Math.min(100, pressure) / 100})`, // no layout per frame
                   backgroundColor: phaseColor,
                 }}
               />
