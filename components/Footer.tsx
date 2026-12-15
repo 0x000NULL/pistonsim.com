@@ -54,6 +54,7 @@ export default function Footer(): React.ReactElement {
       { href: ROUTES.TERMS, label: 'Terms of Service' },
       { href: ROUTES.PRIVACY, label: 'Privacy Policy' },
       { href: ROUTES.LICENSE, label: 'License' },
+      { href: ROUTES.TRADEMARKS, label: 'Trademarks' },
     ],
   }
 
@@ -143,6 +144,12 @@ export default function Footer(): React.ReactElement {
               © {currentYear} {PUBLISHER} All rights reserved.
             </p>
           </div>
+          {/* LegalLayout renders this footer too, so the notice reaches every page once */}
+          <p className="mt-4 text-text-secondary text-xs">
+            PISTON is an independent project. It is not affiliated with, sponsored or endorsed by
+            any vehicle, engine or software maker named on this site. Names are used only to
+            identify the engines and products described; all trademarks belong to their owners.
+          </p>
         </div>
       </div>
     </footer>

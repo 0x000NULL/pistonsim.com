@@ -49,6 +49,7 @@ const crumbLabels = {
   '/terms/': 'Terms of Service',
   '/privacy/': 'Privacy Policy',
   '/license/': 'License',
+  '/trademarks/': 'Trademarks',
 } as const
 
 export type InnerPath = keyof typeof crumbLabels
