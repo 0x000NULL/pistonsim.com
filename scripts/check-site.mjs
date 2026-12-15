@@ -227,13 +227,16 @@ for (const f of pages) {
   }
   if (open.some((t) => /opacity:\s*0(?![.\d])/.test(t.attrs))) add('H1_HIDDEN', w, 'the <h1> ships inside an opacity:0 wrapper')
 
-  // JSON-LD must be in the served HTML, parse, and carry no answer the page does not show
+  // JSON-LD must be in the served HTML as one block holding one @graph, parse, and carry no answer
+  // the page does not show
   const blocks = all(html, /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)
-  if (!blocks.length) add('JSONLD', w, 'no application/ld+json block in the static HTML')
+  if (blocks.length !== 1)
+    add('JSONLD', w, blocks.length ? `${blocks.length} application/ld+json blocks, expected one` : 'no application/ld+json block in the static HTML')
   const text = visibleText(html).toLowerCase()
   for (const b of blocks) {
     let data
     try { data = JSON.parse(b) } catch { add('JSONLD', w, 'a JSON-LD block does not parse'); continue }
+    if (!Array.isArray(data?.['@graph'])) add('JSONLD', w, 'the JSON-LD block holds no @graph')
     const nodes = jsonNodes(data)
     for (const q of nodes.filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity ?? [])) {
       const ans = decode(String(q.acceptedAnswer?.text ?? '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
