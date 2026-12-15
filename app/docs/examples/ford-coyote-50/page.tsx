@@ -196,7 +196,7 @@ export default function ExampleReportPage(): React.ReactElement {
               This report is uncorrected, the default for <code className="font-mono">report</code>.
               The accuracy table in the download compares SAE J1349-corrected figures, so it lists
               this engine at {accuracyRow.simHp} hp and {accuracyRow.simTq} lb-ft.{' '}
-              <Link href="/faq/#accuracy" className={link}>
+              <Link href="/docs/accuracy/" className={link}>
                 How accurate is PISTON?
               </Link>
             </p>
