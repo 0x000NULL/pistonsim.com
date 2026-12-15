@@ -76,7 +76,7 @@ export default function ChangelogPage(): React.ReactElement {
             <p className="text-text-secondary mb-6">
               Accuracy: {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}%
               average peak-torque error across {accuracy.engines} engines, at wide-open throttle.{' '}
-              <Link href="/faq/#accuracy" className={link}>
+              <Link href="/docs/accuracy/" className={link}>
                 How accurate is PISTON?
               </Link>
             </p>
