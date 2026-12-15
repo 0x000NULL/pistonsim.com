@@ -1,8 +1,8 @@
 # pistonsim.com
 
-Source of https://pistonsim.com/, the website of the PISTON engine simulator: a free, physics-based engine simulator and virtual dyno for 64-bit Windows.
+This is the source of https://pistonsim.com/, the website for the PISTON engine simulator. PISTON is a free, physics-based engine simulator and virtual dyno for 64-bit Windows.
 
-The simulator itself is not in this repository. Report PISTON bugs and request features at https://github.com/pistonsim/piston/issues, or email support@pistonsim.com.
+The simulator itself isn't in this repository. To report a PISTON bug or ask for a feature, use https://github.com/pistonsim/piston/issues or email support@pistonsim.com.
 
 ## Stack
 
@@ -28,7 +28,7 @@ npm run format:check
 
 ## Where the facts live
 
-Pages read product facts from one place each, so a release changes them in one commit:
+Each product fact is read from one place, so a release only has to change it in one commit:
 
 - `lib/release.ts`: the current release (version, date, files, sizes, SHA-256), what it bundles, its accuracy figures, the publisher, and the fixed texts the pages share (the definition, the free answer, the accuracy paragraph, the platform line).
 - `content/legal/EULA-<version>.md`: the end-user licence from the release package, byte for byte. /license/ renders it.
@@ -41,15 +41,15 @@ Pages read product facts from one place each, so a release changes them in one c
 
 ## Publishing a release
 
-Add the new version folder under `public/downloads/` and keep the old ones. In the commit that moves `lib/release.ts` to the new version, point the four `/downloads/latest/` lines in `public/_redirects` at the new files; `npm test` fails until they agree.
+Add the new version folder under `public/downloads/` and keep the old ones. The commit that moves `lib/release.ts` to the new version also has to point the four `/downloads/latest/` lines in `public/_redirects` at the new files. `npm test` fails until they agree.
 
 ## Deploy
 
-Cloudflare Pages builds every push: `main` is production, and other branches get preview URLs that carry `X-Robots-Tag: noindex`. The build command is `npm run build` and the output directory is `out`.
+Cloudflare Pages builds every push. `main` is production, and other branches get preview URLs that carry `X-Robots-Tag: noindex`. The build command is `npm run build` and the output directory is `out`.
 
 `public/_headers` sets the security and cache headers, and `public/robots.txt` is static. After a production deploy that changes page text, run `node scripts/indexnow.mjs`.
 
-GitHub Actions (`.github/workflows/site.yml`) runs the checks above and Playwright on every pull request and push to `main`, and fails when `lib/accuracy.generated.json` or the EULA no longer match the release ZIP. Every day it runs `bash scripts/check-live.sh`, which checks the production settings no build can see: the redirects, HSTS, robots.txt, the download headers, security.txt and the CSP.
+GitHub Actions (`.github/workflows/site.yml`) runs the checks above and Playwright on every pull request and push to `main`. It fails when `lib/accuracy.generated.json` or the EULA don't match the release ZIP anymore. Once a day it also runs `bash scripts/check-live.sh`, which checks the production settings that a build can't see: the redirects, HSTS, robots.txt, the download headers, security.txt and the CSP.
 
 ## Licence
 
