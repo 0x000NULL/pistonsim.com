@@ -102,7 +102,7 @@ export default function AccuracyPage(): React.ReactElement {
           <header>
             <Breadcrumb items={breadcrumbs('/docs/accuracy/')} className="mb-8" />
             <h1 className="font-mono text-4xl md:text-6xl font-bold mb-10">
-              How accurate is PISTON?
+              How accurate is the PISTON engine simulator?
             </h1>
             <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-4">
               {accuracyParagraph}

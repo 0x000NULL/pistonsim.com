@@ -11,7 +11,7 @@ const topics = DOC_PAGES.filter((p) => p.path.startsWith(PATH) && p.path !== PAT
 
 export default function PhysicsPage(): React.ReactElement {
   return (
-    <DocArticle path={PATH} heading="PISTON physics reference">
+    <DocArticle path={PATH} heading="PISTON engine simulator physics reference">
       <div className="space-y-4 text-text-secondary leading-relaxed">
         <p>
           How PISTON turns an engine description into power and torque: each model, its equations

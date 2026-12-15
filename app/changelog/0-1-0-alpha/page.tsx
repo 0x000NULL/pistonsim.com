@@ -50,7 +50,7 @@ export default function ReleaseNotesPage(): React.ReactElement {
           <header>
             <Breadcrumb items={breadcrumbs(PATH)} className="mb-8" />
             <h1 className="font-mono text-4xl md:text-6xl font-bold mb-6">
-              PISTON {release.version} release notes
+              PISTON engine simulator {release.version} release notes
             </h1>
             <p className={prose}>
               Released <time dateTime={release.date}>{released}</time>, for 64-bit Windows.{' '}

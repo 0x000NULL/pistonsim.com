@@ -394,7 +394,7 @@ export default function ComparisonPage(): React.ReactElement {
       {/* Here, not in app/vs/layout.tsx: that layout also wraps the pages nested under /vs/ */}
       <StructuredData
         data={pageGraph('/vs/', {
-          name: `PISTON vs other engine simulators (${CHECKED_MONTH})`,
+          name: `PISTON engine simulator vs other engine simulators (${CHECKED_MONTH})`,
           dateModified: CHECKED,
         })}
       />
@@ -404,7 +404,7 @@ export default function ComparisonPage(): React.ReactElement {
           <section className="max-w-4xl space-y-6">
             <Breadcrumb items={breadcrumbs('/vs/')} className="mb-8" />
             <h1 className="font-display font-bold text-4xl md:text-6xl text-cyan leading-[1.1] tracking-tight">
-              PISTON vs other engine simulators ({CHECKED_MONTH})
+              PISTON engine simulator vs other engine simulators ({CHECKED_MONTH})
             </h1>
             <p className="text-text-secondary text-lg">{definition}</p>
             <p className="text-text-secondary text-lg">

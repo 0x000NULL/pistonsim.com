@@ -19,7 +19,7 @@ export default function PricingPage(): React.ReactElement {
         <section className="container-custom py-20 md:py-32 max-w-3xl">
           <Breadcrumb items={breadcrumbs('/pricing/')} className="mb-8" />
           <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-10 uppercase">
-            Is PISTON free?
+            Is the PISTON engine simulator free?
           </h1>
           <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-6">
             {freeAnswer}

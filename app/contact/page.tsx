@@ -27,7 +27,8 @@ export default function ContactPage(): React.ReactElement {
               GET IN TOUCH
             </h1>
             <p className="text-lg md:text-xl text-text-secondary mb-12">
-              Questions, feedback, or need support? We&apos;re here to help.
+              Questions, feedback, or need support with the PISTON engine simulator? We&apos;re here
+              to help.
             </p>
           </div>
         </section>

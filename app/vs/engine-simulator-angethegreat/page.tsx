@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata(
 )
 
 const PATH = '/vs/engine-simulator-angethegreat/'
-const H1 = 'PISTON vs Engine Simulator by AngeTheGreat'
+const H1 = 'PISTON engine simulator vs Engine Simulator by AngeTheGreat'
 
 // Footnote order on this page
 const ORDER = [

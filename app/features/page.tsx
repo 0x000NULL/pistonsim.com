@@ -23,7 +23,7 @@ export default function Features(): React.ReactElement {
             <Breadcrumb items={breadcrumbs('/features/')} className="mb-8" />
             <div className="text-center space-y-8 mb-20">
               <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
-                What PISTON simulates
+                What the PISTON engine simulator models
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
                 What {release.version} does: a Windows GUI and a command-line tool; a crank-angle
