@@ -16,6 +16,7 @@ const pages: [path: string, lastModified: string][] = [
   ['/pricing/', TRUTH_PASS],
   ['/vs/', TRUTH_PASS],
   ['/changelog/', TRUTH_PASS],
+  ['/changelog/0-1-0-alpha/', '2026-12-14'],
   ['/help/', TRUTH_PASS],
   ['/contact/', TRUTH_PASS],
   ['/terms/', TRUTH_PASS],

@@ -221,3 +221,20 @@ export function getAccuracyDatasetSchema(): Node {
 
 /** The page node fields of /docs/accuracy/: the Dataset is its main entity */
 export const accuracyPage: Node = { mainEntity: getAccuracyDatasetSchema() }
+
+/**
+ * The software node for a release-notes page: the current release's version and date, and the
+ * anchor of its notes on that page.
+ *
+ * @param path - Site path of the release-notes page, e.g. '/changelog/0-1-0-alpha/'
+ * @returns SoftwareApplication schema object
+ */
+export function getReleaseSchema(path: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    ...software,
+    softwareVersion: release.version,
+    datePublished: release.date,
+    releaseNotes: `https://pistonsim.com${path}#v${release.version}`,
+  }
+}
