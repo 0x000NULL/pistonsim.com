@@ -27,6 +27,7 @@ export const ROUTES = {
   FAQ: '/faq/',
   DOWNLOAD: '/download/',
   DOCS: '/docs/',
+  ACCURACY: '/docs/accuracy/',
   CONTACT: '/contact/',
   COMPARISON: '/vs/',
   PRICING: '/pricing/',
