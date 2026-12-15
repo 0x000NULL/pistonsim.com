@@ -133,8 +133,8 @@ export default function DocsPage(): React.ReactElement {
                 </li>
                 <li>
                   A 1-D intake model runs beside that correlation, but only the normalised shape of
-                  its result reaches the answer, weighted 0.20 by default. Intake changes such as
-                  runner length move the shape of the curve, not its level.
+                  its result reaches the answer, weighted 0.20 by default, and it has no
+                  runner-momentum term.
                 </li>
                 <li>
                   Valve springs, float and surge have no model, and peak power and torque are the
