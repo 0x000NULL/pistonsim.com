@@ -84,6 +84,10 @@ export const faqData: FAQItem[] = [
     category: 'What it does',
     question: 'Which engines and parts are included?',
     answer: `The download bundles ${engines} engine configurations, from the GM LS3 and Ford Coyote V8s to Honda, Toyota, Nissan, BMW, Subaru and Mazda engines; ${dieselEngines} of them are diesels. It also includes a ${parts}-part catalogue (blocks, heads, pistons, rods, cranks, cams, turbochargers, superchargers, intakes) and ${fuels} fuels, from 87-octane pump gasoline to E85 and methanol. The parts data is alpha and is still being audited.`,
+    link: {
+      href: '/docs/accuracy/#engines',
+      label: `The ${accuracy.engines} engines in the accuracy table, one by one`,
+    },
   },
   {
     id: 'forced-induction',

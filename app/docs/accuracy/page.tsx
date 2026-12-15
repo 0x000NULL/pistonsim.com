@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import StructuredData from '@/components/StructuredData'
 import facts from '@/lib/accuracy.generated.json'
+import engineFacts from '@/lib/engines.generated.json'
 import {
   accuracy,
   accuracyCredit,
@@ -39,9 +41,25 @@ function population(label: string): string {
 }
 
 // Known misses: the engines whose peak power is further off than the fleet average
+const isMiss = (e: Engine): boolean => Math.abs(e.hpError) > accuracy.powerMape
 const misses = facts.perEngine
-  .filter((e) => Math.abs(e.hpError) > accuracy.powerMape)
+  .filter(isMiss)
   .sort((a, b) => Math.abs(b.hpError) - Math.abs(a.hpError))
+
+/** Each table row's config file and reference source, from the release package (by engine name) */
+const configOf = new Map(engineFacts.map((c) => [c.engine, c]))
+const windowsPath = (p: string): string => p.replace(/\//g, '\\')
+const rpm = (n: number): string => `${n.toLocaleString('en-US')} rpm`
+const litres = (c: (typeof engineFacts)[number]): string =>
+  ((c.cylinders * Math.PI * c.boreMm ** 2 * c.strokeMm) / 4e6).toFixed(2)
+// The table's sweep conditions as simulate options, so one command reruns one row
+const conditions = [
+  `--rpm-start ${method.sweepFromRpm}`,
+  `--ambient-pressure ${Math.round(method.pressureKpa * 1000)}`,
+  `--ambient-temp ${(method.temperatureC + 273.15).toFixed(2)}`,
+  `--humidity ${method.humidityPct / 100}`,
+  `--correction ${method.correction.replace(/ /g, '_')}`,
+].join(' ')
 
 /** Why an engine missed, from what the shipped report and docs record about it */
 function cause(e: Engine): string {
@@ -191,7 +209,9 @@ export default function AccuracyPage(): React.ReactElement {
                   {facts.perEngine.map((e) => (
                     <tr key={e.engine}>
                       <th scope="row" className={`${td} text-left font-normal`}>
-                        {e.engine}
+                        <a href={`#engine-${configOf.get(e.engine)?.slug}`} className={link}>
+                          {e.engine}
+                        </a>
                       </th>
                       <td className={td}>{e.aspiration}</td>
                       <td className={td}>{e.reference}</td>
@@ -224,6 +244,113 @@ export default function AccuracyPage(): React.ReactElement {
                 limit and its rpm carries no information.
               </li>
             </ul>
+          </section>
+
+          <section>
+            <h2 id="engines" className={h2}>
+              Engine by engine
+            </h2>
+            <div className={`${prose} space-y-4 mb-8`}>
+              <p>
+                Each engine as the download describes it: the geometry and cam timing of its
+                configuration file, its reference figure and where that comes from (
+                <code className={code}>data\validation\fleet_reference.csv</code>), and the peaks
+                PISTON {facts.version} simulated. The command under each one reruns it; see{' '}
+                <a href="#reproduce" className={link}>
+                  check one engine yourself
+                </a>
+                .
+              </p>
+              <p className="text-sm">
+                Engine names only identify what is modelled. PISTON is not affiliated with,
+                sponsored or endorsed by any of these engines&apos; makers, and all trademarks
+                belong to their owners (
+                <Link href="/trademarks/" className={link}>
+                  trademarks
+                </Link>
+                ).
+              </p>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {facts.perEngine.map((e) => {
+                const c = configOf.get(e.engine)
+                if (!c) throw new Error(`no config facts for ${e.engine}`)
+                return (
+                  <article
+                    key={e.engine}
+                    id={`engine-${c.slug}`}
+                    className="border-2 border-dashed border-border p-5 scroll-mt-24 min-w-0"
+                  >
+                    <h3 className="font-mono text-lg font-bold mb-3">{e.engine}</h3>
+                    {isMiss(e) && (
+                      <p className="mb-3 text-sm border-l-4 border-accent-primary pl-3">
+                        <strong className="text-white">A miss:</strong> simulated peak power is{' '}
+                        {Math.abs(e.hpError)}% {e.hpError < 0 ? 'under' : 'over'} the reference,
+                        more than the {accuracy.powerMape}% average (
+                        <a href="#known-misses" className={link}>
+                          known misses
+                        </a>
+                        ).
+                      </p>
+                    )}
+                    <dl className="text-sm space-y-2 text-text-secondary">
+                      <div>
+                        <dt className="inline text-white">Config: </dt>
+                        <dd className="inline">
+                          <code className={code}>{windowsPath(c.config)}</code>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="inline text-white">Geometry: </dt>
+                        <dd className="inline">
+                          {c.cylinders} cylinders, {c.boreMm} mm bore, {c.strokeMm} mm stroke,{' '}
+                          {litres(c)} L, {c.compressionRatio}:1 compression
+                        </dd>
+                      </div>
+                      {c.cam && (
+                        <div>
+                          <dt className="inline text-white">Cam: </dt>
+                          <dd className="inline">
+                            {c.cam.intakeDurationDeg}° intake and {c.cam.exhaustDurationDeg}°
+                            exhaust duration, {c.cam.lobeSeparationDeg}° lobe separation,{' '}
+                            {c.cam.intakeCenterlineDeg}° intake centerline
+                          </dd>
+                        </div>
+                      )}
+                      <div>
+                        <dt className="inline text-white">Reference ({e.reference}): </dt>
+                        <dd className="inline">
+                          {e.realHp} hp at {rpm(c.referenceHpRpm)}, {e.realTq} lb-ft at{' '}
+                          {rpm(c.referenceTqRpm)}. Source:{' '}
+                          <code className={code}>{c.referenceSource}</code>, &ldquo;
+                          {c.referenceNotes}&rdquo;
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="inline text-white">PISTON {facts.version}: </dt>
+                        <dd className="inline">
+                          {e.simHp} hp ({signed(e.hpError)}), {e.simTq} lb-ft ({signed(e.tqError)})
+                          {e.peakAtRedline && ', peak power at the redline'}
+                        </dd>
+                      </div>
+                    </dl>
+                    <pre className="mt-4 bg-background-secondary text-accent-tertiary p-3 font-mono text-xs overflow-x-auto">
+                      <code>{`bin\\piston.exe simulate -c ${windowsPath(c.config)} ${conditions}`}</code>
+                    </pre>
+                    {c.validation && (
+                      <>
+                        <p className="mt-3 text-sm text-text-secondary">
+                          Against the digitized chart, at that file&apos;s own conditions:
+                        </p>
+                        <pre className="mt-2 bg-background-secondary text-accent-tertiary p-3 font-mono text-xs overflow-x-auto">
+                          <code>{`bin\\piston.exe validate-dyno --engine ${windowsPath(c.config)} --validation ${windowsPath(c.validation)}`}</code>
+                        </pre>
+                      </>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
           </section>
 
           <section>
@@ -317,18 +444,22 @@ export default function AccuracyPage(): React.ReactElement {
             </h2>
             <div className={`${prose} space-y-4`}>
               <p>
-                The fleet harness that produced the table is not in the download. What you can run
-                is one engine against the reference the table uses for it. From the PISTON folder:
+                The fleet harness that produced the table is not in the download. What you can run,
+                from the PISTON folder, is the command under each engine in{' '}
+                <a href="#engines" className={link}>
+                  engine by engine
+                </a>
+                : it simulates that engine&apos;s configuration file at the table&apos;s conditions.
+                Compare the Corrected Peak Power and Corrected Peak Torque lines it prints with the
+                table. <code className={code}>simulate</code> steps more coarsely than the
+                table&apos;s {method.sweepStepRpm} rpm, so its peaks can differ by a horsepower or
+                two.
               </p>
-              <pre className="bg-background-secondary text-accent-tertiary p-4 font-mono text-sm overflow-x-auto">
-                <code>
-                  bin\piston.exe validate-dyno --engine data\engines\ls3_stock.json --validation
-                  data\validation\naturally_aspirated\ls3_stock_measured_published.json
-                </code>
-              </pre>
               <p>
-                This checks the LS3 against the digitized GM dyno chart. It is a separate run from
-                the fleet sweep, so its figures will not match the table&apos;s row exactly.
+                The {measured} measured references also have a{' '}
+                <code className={code}>validate-dyno</code> command, which checks the configuration
+                against the digitized GM dyno chart point by point. It runs at the chart&apos;s own
+                conditions, so its figures will not match the table&apos;s row.
               </p>
             </div>
           </section>

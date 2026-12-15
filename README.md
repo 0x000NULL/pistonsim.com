@@ -34,6 +34,7 @@ Pages read product facts from one place each, so a release changes them in one c
 - `content/legal/EULA-<version>.md`: the end-user licence from the release package, byte for byte. /license/ renders it.
 - `lib/faq.ts`: the FAQ answers, used by /faq/ and its FAQPage markup.
 - `lib/accuracy.generated.json`: the accuracy report shipped in the release, parsed by `scripts/release-facts.mjs`. /docs/accuracy/ renders it, and `node scripts/accuracy-csv.mjs` writes its CSV to `public/data/`.
+- `lib/engines.generated.json`: for each engine in that report, its configuration file, geometry, cam timing and reference source, written by `node scripts/engine-facts.mjs <unzipped release folder>` from `data/validation/fleet_reference.csv` and `data/engines/` in the release.
 - `public/downloads/<version>/`: the release files. Never overwrite a file in an existing version folder.
 - `public/_redirects`: `/downloads/latest/PISTON-win64.exe` and `.zip`, and their `.sha256` files, redirect (302) to the current version's files.
 
