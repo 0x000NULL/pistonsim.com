@@ -10,6 +10,7 @@ const pages: [path: string, lastModified: string][] = [
   ['/download/', TRUTH_PASS],
   ['/features/', TRUTH_PASS],
   ['/docs/', TRUTH_PASS],
+  ['/docs/accuracy/', '2026-12-14'],
   ['/faq/', TRUTH_PASS],
   ['/about/', TRUTH_PASS],
   ['/pricing/', TRUTH_PASS],

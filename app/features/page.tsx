@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -81,6 +82,11 @@ export default function Features(): React.ReactElement {
                   </span>
                 </div>
                 <p className="text-text-secondary mb-4">{accuracyParagraph}</p>
+                <p className="mb-4">
+                  <Link href="/docs/accuracy/" className="text-accent-primary hover:underline">
+                    Every engine&apos;s result, the misses and the method
+                  </Link>
+                </p>
                 <div className="flex flex-wrap gap-4 text-xs font-mono text-text-tertiary">
                   <span className="border border-border px-3 py-1">LS3 6.2L V8</span>
                   <span className="border border-border px-3 py-1">LT4 Supercharged</span>

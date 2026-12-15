@@ -1,2 +1,5 @@
 # The share image was renamed when it was redrawn; crawlers still ask for the old name
 /og-image.png /og-image-v1.png 301
+# The case-studies page was removed; its old URL leads to the published accuracy results
+/case-studies /docs/accuracy/ 301
+/case-studies/ /docs/accuracy/ 301

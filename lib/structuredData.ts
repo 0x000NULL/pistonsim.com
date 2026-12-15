@@ -1,5 +1,15 @@
 import { FAQItem } from './types'
-import { PUBLISHER, definition, downloadUrl, release, sizeMB } from './release'
+import facts from './accuracy.generated.json'
+import {
+  PUBLISHER,
+  accuracyCredit,
+  accuracyCsvUrl,
+  accuracyParagraph,
+  definition,
+  downloadUrl,
+  release,
+  sizeMB,
+} from './release'
 
 /**
  * schema.org JSON-LD: one connected @graph per page, rendered into the static HTML by
@@ -25,6 +35,7 @@ const crumbLabels = {
   '/download/': 'Download',
   '/features/': 'Features',
   '/docs/': 'Docs',
+  '/docs/accuracy/': 'Accuracy',
   '/faq/': 'FAQ',
   '/about/': 'About',
   '/pricing/': 'Is it free?',
@@ -40,9 +51,19 @@ const crumbLabels = {
 export type InnerPath = keyof typeof crumbLabels
 export type PagePath = '/' | InnerPath
 
-/** An inner page's breadcrumb trail. The visible <Breadcrumb> and the BreadcrumbList both read it. */
+/**
+ * An inner page's breadcrumb trail, through every labelled page above it (/docs/accuracy/: Home,
+ * Docs, Accuracy). The visible <Breadcrumb> and the BreadcrumbList both read it.
+ */
 export function breadcrumbs(path: InnerPath): { label: string; href?: string }[] {
-  return [{ label: 'Home', href: '/' }, { label: crumbLabels[path] }]
+  const parents = (Object.keys(crumbLabels) as InnerPath[])
+    .filter((p) => p !== path && path.startsWith(p))
+    .sort((a, b) => a.length - b.length)
+  return [
+    { label: 'Home', href: '/' },
+    ...parents.map((p) => ({ label: crumbLabels[p], href: p })),
+    { label: crumbLabels[path] },
+  ]
 }
 
 const website: Node = {
@@ -144,7 +165,8 @@ function breadcrumbList(path: InnerPath): Node {
 }
 
 /**
- * The graph of one page. `page` adds to or overrides the page node: aboutPage, or faqPage().
+ * The graph of one page. `page` adds to or overrides the page node: aboutPage, accuracyPage, or
+ * faqPage().
  */
 export function pageGraph(path: PagePath, page: Node = {}): Node {
   const url = `${SITE}${path}`
@@ -170,3 +192,32 @@ export function pageGraph(path: PagePath, page: Node = {}): Node {
     ],
   }
 }
+
+/**
+ * Dataset node for /docs/accuracy/: the accuracy table shipped in the release and its CSV. Its
+ * creator is the publisher's node, by @id.
+ *
+ * @returns Dataset schema node
+ */
+export function getAccuracyDatasetSchema(): Node {
+  return {
+    '@type': 'Dataset',
+    '@id': `${SITE}/docs/accuracy/#dataset`,
+    name: `PISTON ${facts.version} accuracy: simulated vs. reference peak power and torque, ${facts.engines} engines`,
+    description: accuracyParagraph,
+    url: `${SITE}/docs/accuracy/`,
+    version: facts.version,
+    dateModified: facts.generated,
+    creator: ref(ORGANIZATION),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creditText: accuracyCredit,
+    distribution: {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${SITE}${accuracyCsvUrl}`,
+    },
+  }
+}
+
+/** The page node fields of /docs/accuracy/: the Dataset is its main entity */
+export const accuracyPage: Node = { mainEntity: getAccuracyDatasetSchema() }

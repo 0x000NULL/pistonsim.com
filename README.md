@@ -33,6 +33,7 @@ Pages read product facts from one place each, so a release changes them in one c
 - `lib/release.ts`: the current release (version, date, files, sizes, SHA-256), what it bundles, its accuracy figures, the publisher, and the fixed texts the pages share (the definition, the free answer, the accuracy paragraph, the platform line).
 - `content/legal/EULA-<version>.md`: the end-user licence from the release package, byte for byte. /license/ renders it.
 - `lib/faq.ts`: the FAQ answers, used by /faq/ and its FAQPage markup.
+- `lib/accuracy.generated.json`: the accuracy report shipped in the release, parsed by `scripts/release-facts.mjs`. /docs/accuracy/ renders it, and `node scripts/accuracy-csv.mjs` writes its CSV to `public/data/`.
 - `public/downloads/<version>/`: the release files. Never overwrite a file in an existing version folder.
 
 ## Deploy

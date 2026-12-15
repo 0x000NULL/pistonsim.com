@@ -40,6 +40,7 @@ export default function Footer(): React.ReactElement {
       { href: ROUTES.FEATURES, label: 'Features' },
       { href: ROUTES.DOWNLOAD, label: 'Download for Windows' },
       { href: ROUTES.DOCS, label: 'Docs' },
+      { href: ROUTES.ACCURACY, label: 'Accuracy' },
       { href: ROUTES.PRICING, label: 'Is it free?' },
       { href: ROUTES.FAQ, label: 'FAQ' },
       { href: ROUTES.CHANGELOG, label: 'Release notes' },

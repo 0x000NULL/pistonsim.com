@@ -10,6 +10,7 @@ import { faqData } from '@/lib/faq'
 import {
   PUBLISHER,
   accuracy,
+  accuracyCsvUrl,
   definition,
   downloadUrl,
   freeAnswer,
@@ -17,11 +18,14 @@ import {
   release,
   sizeMB,
 } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
 type Node = Record<string, unknown>
 
 const SITE = 'https://pistonsim.com'
 const ROOT = process.cwd()
+// next.config.ts sets trailingSlash; next/link reads it from here, so links render as exported
+process.env.__NEXT_TRAILING_SLASH = 'true'
 const paths = sitemap().map((entry) => entry.url.slice(SITE.length) || '/')
 
 /** A page as the static export renders it: inside every layout on its route, except the root one */
@@ -109,12 +113,14 @@ describe('JSON-LD on every page in the sitemap', () => {
     expect(keys).not.toContain('potentialAction')
     expect(keys).not.toContain('priceValidUntil')
     expect(keys).not.toContain('foundingDate')
-    // the FAQ answers are the page's own text, linted by the build gate
+    // the FAQ answers are the page's own text, linted by the build gate; "nothing is certified"
+    // is the accuracy paragraph's disclaimer (the /docs/accuracy/ Dataset description), which the
+    // gate allows as well
     const claims = graphs[path].map((n) =>
       n['@type'] === 'FAQPage' ? { ...n, mainEntity: [] } : n
     )
     expect(JSON.stringify(claims)).not.toMatch(
-      /fimil\.dev|\bmac(os)?\b|\blinux\b|\bcertified\b|<\s*\d+%/i
+      /fimil\.dev|\bmac(os)?\b|\blinux\b|(?<!nothing is )\bcertified\b|<\s*\d+%/i
     )
   })
 
@@ -258,6 +264,18 @@ describe('/about/', () => {
       `${accuracy.powerMape}% average peak-power error`,
     ])
       expect(facts).toContain(escapeHtml(text))
+  })
+})
+
+describe('/docs/accuracy/', () => {
+  it('is under Docs in its trail, and its page node holds the Dataset and its CSV', () => {
+    expect(breadcrumbs('/docs/accuracy/').map((c) => c.label)).toEqual(['Home', 'Docs', 'Accuracy'])
+    expect(node('/docs/accuracy/', 'WebPage').mainEntity).toMatchObject({
+      '@type': 'Dataset',
+      '@id': `${SITE}/docs/accuracy/#dataset`,
+      creator: { '@id': `${SITE}/#organization` },
+      distribution: { contentUrl: `${SITE}${accuracyCsvUrl}` },
+    })
   })
 })
 

@@ -64,6 +64,12 @@ export const accuracy = {
 /** Who publishes PISTON: the publisher, owner and copyright holder named on this site. */
 export const PUBLISHER = 'Fimil, Inc.'
 
+/** The per-engine accuracy table as CSV (CC BY 4.0), written by scripts/accuracy-csv.mjs */
+export const accuracyCsvUrl = `/data/piston-${release.version}-accuracy.csv`
+
+/** The attribution the CC BY 4.0 licence of the accuracy data asks for */
+export const accuracyCredit = `PISTON ${release.version} accuracy data, ${PUBLISHER}`
+
 /** The one definition of PISTON. Every page that defines PISTON uses this text. */
 export const definition = `PISTON is a free, physics-based engine simulator and virtual dyno for 64-bit Windows. Describe an engine, run a simulated dyno pull, and get power and torque curves. It is an early alpha (v${release.version.replace(/-.*$/, '')}, released ${release.date}).`
 

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
@@ -230,6 +231,12 @@ export default function Home(): React.ReactElement {
                   </p>
                 </div>
               </div>
+
+              <p className="text-center mt-8">
+                <Link href="/docs/accuracy/" className="text-accent-primary hover:underline">
+                  Every engine&apos;s result, the misses and the method
+                </Link>
+              </p>
             </div>
 
             <SectionDivider />
