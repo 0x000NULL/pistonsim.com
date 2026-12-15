@@ -117,6 +117,7 @@ export const faqData: FAQItem[] = [
     category: 'Accuracy',
     question: 'How accurate is PISTON?',
     answer: accuracyParagraph,
+    link: { href: '/docs/accuracy/', label: 'Every engine, the method and the data' },
   },
   {
     id: 'trust-numbers',
@@ -124,6 +125,7 @@ export const faqData: FAQItem[] = [
     question: "Can I trust PISTON's numbers for a real build?",
     answer:
       'Use PISTON to compare builds and understand trends, not instead of a dyno. Confirm the numbers that matter on a real dynamometer.',
+    link: { href: '/docs/accuracy/#known-misses', label: 'Where PISTON misses most' },
   },
   {
     id: 'is-it-free',

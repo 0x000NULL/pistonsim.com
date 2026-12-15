@@ -377,8 +377,11 @@ export default function ComparisonPage(): React.ReactElement {
                       <div className="text-xs text-text-tertiary">
                         Average error across {accuracy.engines} engines. PISTON {release.version},
                         peak values at wide-open throttle.{' '}
-                        <Link href="/faq/#accuracy" className="underline hover:text-accent-primary">
-                          About these figures
+                        <Link
+                          href="/docs/accuracy/"
+                          className="underline hover:text-accent-primary"
+                        >
+                          Every engine&apos;s result
                         </Link>
                       </div>
                     </td>
