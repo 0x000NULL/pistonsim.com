@@ -61,6 +61,8 @@
   Content-Type: text/plain; charset=utf-8
 
 # The example report exactly as piston.exe wrote it; its page (/docs/examples/ford-coyote-50/)
-# is the one to index
-/docs/examples/ford-coyote-50/coyote.html
+# is the one to index. Pages redirects coyote.html to .../coyote, so the rule covers both paths,
+# and no-transform stops the edge from adding its analytics script to the file.
+/docs/examples/ford-coyote-50/coyote*
   X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
