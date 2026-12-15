@@ -282,7 +282,12 @@ export default function Features(): React.ReactElement {
                     bin\piston.exe simulate -c data\engines\ford_coyote_50.json -o coyote.csv
                   </code>
                   <p className="text-text-tertiary text-xs">
-                    Writes the swept RPM, torque and power curve to a CSV file.
+                    Writes the swept curve to a CSV file, one row per rpm step, with the columns{' '}
+                    <code className="font-mono">RPM,Torque_Nm,Torque_lbft,Power_HP</code>. The
+                    figures are uncorrected unless you pass{' '}
+                    <code className="font-mono">--correction</code> (for example{' '}
+                    <code className="font-mono">SAE_J1349</code> or{' '}
+                    <code className="font-mono">DIN_70020</code>).
                   </p>
                 </div>
 

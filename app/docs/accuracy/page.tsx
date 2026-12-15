@@ -16,6 +16,7 @@ import {
   release,
 } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
+import { kW, Nm } from '@/lib/units'
 import { accuracyPage, breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
@@ -235,6 +236,10 @@ export default function AccuracyPage(): React.ReactElement {
                 estimate.
               </li>
               <li>
+                Units: hp and lb-ft, as the references publish them. Each engine below also gives kW
+                and N·m (1 hp = 0.7457 kW, 1 lb-ft = 1.3558 N·m, rounded to whole units).
+              </li>
+              <li>
                 Error: the simulated peak minus the reference peak, as a percentage of the
                 reference. A plus sign means PISTON is above the reference.
               </li>
@@ -320,8 +325,8 @@ export default function AccuracyPage(): React.ReactElement {
                       <div>
                         <dt className="inline text-white">Reference ({e.reference}): </dt>
                         <dd className="inline">
-                          {e.realHp} hp at {rpm(c.referenceHpRpm)}, {e.realTq} lb-ft at{' '}
-                          {rpm(c.referenceTqRpm)}. Source:{' '}
+                          {e.realHp} hp ({kW(e.realHp)} kW) at {rpm(c.referenceHpRpm)}, {e.realTq}{' '}
+                          lb-ft ({Nm(e.realTq)} N·m) at {rpm(c.referenceTqRpm)}. Source:{' '}
                           <code className={code}>{c.referenceSource}</code>, &ldquo;
                           {c.referenceNotes}&rdquo;
                         </dd>
@@ -329,7 +334,8 @@ export default function AccuracyPage(): React.ReactElement {
                       <div>
                         <dt className="inline text-white">PISTON {facts.version}: </dt>
                         <dd className="inline">
-                          {e.simHp} hp ({signed(e.hpError)}), {e.simTq} lb-ft ({signed(e.tqError)})
+                          {e.simHp} hp ({kW(e.simHp)} kW, {signed(e.hpError)}), {e.simTq} lb-ft (
+                          {Nm(e.simTq)} N·m, {signed(e.tqError)})
                           {e.peakAtRedline && ', peak power at the redline'}
                         </dd>
                       </div>
