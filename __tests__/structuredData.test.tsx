@@ -192,7 +192,7 @@ describe('the shared nodes', () => {
       datePublished: release.date,
       downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
       fileSize: `${sizeMB(release.installer)}MB`,
-      releaseNotes: `${SITE}/changelog/#v${release.version}`,
+      releaseNotes: `${SITE}/changelog/${release.version.replace(/\./g, '-')}/#v${release.version}`,
       isAccessibleForFree: true,
       offers: { price: '0', priceCurrency: 'USD' },
       publisher: { '@id': `${SITE}/#organization` },
@@ -201,9 +201,12 @@ describe('the shared nodes', () => {
     expect(Object.keys(software.offers as Node)).not.toContain('priceValidUntil')
   })
 
-  it('point the release notes at an anchor that exists on /changelog/', () => {
-    const notes = String(node('/', 'SoftwareApplication').releaseNotes)
-    expect(html['/changelog/']).toContain(`id="${notes.split('#')[1]}"`)
+  it('point the release notes at an anchor that exists on the page they name', () => {
+    const [page, anchor] = String(node('/', 'SoftwareApplication').releaseNotes)
+      .slice(SITE.length)
+      .split('#')
+    expect(html[page]).toContain(`id="${anchor}"`)
+    expect(html['/changelog/']).toContain(`id="${anchor}"`)
   })
 
   it('name the publisher, with its logo and only its GitHub profile', () => {

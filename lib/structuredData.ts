@@ -41,6 +41,7 @@ const crumbLabels = {
   '/pricing/': 'Is it free?',
   '/vs/': 'Compare',
   '/changelog/': 'Release notes',
+  '/changelog/0-1-0-alpha/': '0.1.0-alpha',
   '/help/': 'Troubleshooting',
   '/contact/': 'Contact',
   '/terms/': 'Terms of Service',
@@ -115,7 +116,8 @@ const software: Node = {
   downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
   fileSize: `${sizeMB(release.installer)}MB`,
   installUrl: `${SITE}/download/`,
-  releaseNotes: `${SITE}/changelog/#v${release.version}`,
+  // the release's own notes page, /changelog/0-1-0-alpha/ for 0.1.0-alpha
+  releaseNotes: `${SITE}/changelog/${release.version.replace(/\./g, '-')}/#v${release.version}`,
   license: `${SITE}/license/`,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${SITE}/download/` },
