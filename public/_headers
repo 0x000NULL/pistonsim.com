@@ -59,3 +59,8 @@
   X-Robots-Tag: noindex
 /downloads/*.sha256
   Content-Type: text/plain; charset=utf-8
+
+# The example report exactly as piston.exe wrote it; its page (/docs/examples/ford-coyote-50/)
+# is the one to index
+/docs/examples/ford-coyote-50/coyote.html
+  X-Robots-Tag: noindex

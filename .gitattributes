@@ -1,2 +1,5 @@
 # Keep LF in the working tree on every OS, matching Prettier's endOfLine: lf
 * text=auto eol=lf
+
+# piston report output, kept byte for byte as the binary wrote it (CRLF line endings included)
+public/docs/examples/*/*.html -text
