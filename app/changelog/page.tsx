@@ -3,8 +3,9 @@ import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
+import StructuredData from '@/components/StructuredData'
 import { accuracy, downloadUrl, release, sizeMB } from '@/lib/release'
-import { breadcrumbs } from '@/lib/structuredData'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 const link = 'text-accent-primary hover:text-accent-tertiary underline'
 
@@ -14,6 +15,8 @@ export default function ChangelogPage(): React.ReactElement {
 
   return (
     <>
+      {/* Here, not in app/changelog/layout.tsx: that layout also wraps each release's notes page */}
+      <StructuredData data={pageGraph('/changelog/')} />
       <Header />
       <main
         id="main-content"

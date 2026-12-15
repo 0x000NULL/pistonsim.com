@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import StructuredData from '@/components/StructuredData'
 import { accuracyParagraph, definition, release } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
-import { getReleaseSchema } from '@/lib/structuredData'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 const PATH = '/changelog/0-1-0-alpha/'
 // shortcut: these notes read the current release from lib/release.ts, so the build stops once it
@@ -34,13 +36,7 @@ const link = 'text-accent-primary hover:text-accent-tertiary underline'
 export default function ReleaseNotesPage(): React.ReactElement {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // '<' escaped so no value can close the script element early
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getReleaseSchema(PATH)).replace(/</g, '\\u003c'),
-        }}
-      />
+      <StructuredData data={pageGraph(PATH)} />
       <Header />
       <main
         id="main-content"
@@ -52,6 +48,7 @@ export default function ReleaseNotesPage(): React.ReactElement {
           className="container-custom py-20 md:py-32 max-w-4xl space-y-12"
         >
           <header>
+            <Breadcrumb items={breadcrumbs(PATH)} className="mb-8" />
             <h1 className="font-mono text-4xl md:text-6xl font-bold mb-6">
               PISTON {release.version} release notes
             </h1>
