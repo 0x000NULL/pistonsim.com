@@ -59,6 +59,11 @@
   X-Robots-Tag: noindex
 /downloads/*.sha256
   Content-Type: text/plain; charset=utf-8
+# /downloads/latest/ only redirects (public/_redirects). The redirect must not be cached for a year
+# like the files, or "latest" could not move; it keeps the noindex above.
+/downloads/latest/*
+  ! Cache-Control
+  Cache-Control: no-cache
 
 # The example report as piston.exe wrote it; its page (/docs/examples/ford-coyote-50/) is the one
 # to index. Pages redirects coyote.html to .../coyote, so the rule covers both paths.
