@@ -3,9 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useId } from 'react'
-import { m, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX } from '@/lib/icons'
-import { slideDown, slideDownTransition } from '@/lib/animations'
 import { NavLink, ROUTES } from '@/lib/types'
 
 /**
@@ -13,12 +11,11 @@ import { NavLink, ROUTES } from '@/lib/types'
  *
  * Features:
  * - Fixed positioning at top of viewport
- * - Responsive mobile menu with slide animation
+ * - Responsive mobile menu that unfolds with a CSS animation (none under reduced motion)
  * - Automatic menu close on route change
  * - Escape key handler for mobile menu
  * - Active route highlighting
  * - Accessible with ARIA attributes
- * - Smooth animations via Framer Motion
  *
  * The component adapts to screen size:
  * - Desktop: Horizontal navigation bar
@@ -66,13 +63,7 @@ export default function Header(): React.ReactElement {
   ]
 
   return (
-    <m.header
-      variants={slideDown}
-      initial="initial"
-      animate="animate"
-      transition={slideDownTransition}
-      className="fixed top-0 left-0 right-0 z-50 bg-background-primary/95 backdrop-blur-lg border-b-2 border-dashed border-border"
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background-primary/95 backdrop-blur-lg border-b-2 border-dashed border-border">
       <nav className="container-custom mx-auto py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -107,35 +98,28 @@ export default function Header(): React.ReactElement {
         </div>
 
         {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <m.div
-              id={menuId}
-              role="navigation"
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, scaleY: 0 }}
-              animate={{ opacity: 1, scaleY: 1 }}
-              exit={{ opacity: 0, scaleY: 0 }}
-              transition={{ duration: 0.3 }}
-              style={{ originY: 0 }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="flex flex-col space-y-4 pt-4 pb-2">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-text-secondary hover:text-text-primary transition-colors font-medium py-2"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+        {isMenuOpen && (
+          <div
+            id={menuId}
+            role="navigation"
+            aria-label="Mobile navigation"
+            className="md:hidden overflow-hidden origin-top motion-safe:animate-menu-open"
+          >
+            <div className="flex flex-col space-y-4 pt-4 pb-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-text-secondary hover:text-text-primary transition-colors font-medium py-2"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
-    </m.header>
+    </header>
   )
 }

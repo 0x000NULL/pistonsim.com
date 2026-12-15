@@ -74,6 +74,6 @@ export const freeAnswer =
 /** The one accuracy paragraph, built from `accuracy` so the figures live in one place. */
 export const accuracyParagraph = `For release ${release.version}, PISTON's simulated peak power differs from the reference figure by ${accuracy.powerMape}% on average across ${accuracy.engines} engines, and peak torque by ${accuracy.torqueMape}%. Individual engines range from ${Math.round(-accuracy.worstUnder)}% under to ${Math.round(accuracy.worstOver)}% over. The comparison covers peak values at wide-open throttle only. Two references are GM dyno charts (LS3 and LT4) digitized from published images; the other ${accuracy.engines - accuracy.measuredRefs} are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified.`
 
-/** Platform line shown under download buttons; rendered outside motion wrappers. */
+/** Platform line shown under download buttons. */
 export const platformLine =
   'For 64-bit Windows PCs. There is no Mac, Linux, ChromeOS, Android, iPhone or web version.'

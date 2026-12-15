@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useState, memo } from 'react'
 import Link from 'next/link'
-import { m } from 'framer-motion'
 import { FiChevronDown } from '@/lib/icons'
 
 interface FAQItemProps {
@@ -52,13 +51,11 @@ const FAQItem = memo(function FAQItem({
         type="button"
       >
         <span className="font-display font-semibold text-text-primary text-lg">{question}</span>
-        <m.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="flex-shrink-0"
+        <div
+          className={`flex-shrink-0 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
         >
           <FiChevronDown className="w-5 h-5 text-accent-primary" aria-hidden="true" />
-        </m.div>
+        </div>
       </button>
 
       <div

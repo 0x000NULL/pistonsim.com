@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import SkipLink from '@/components/SkipLink'
-import MotionProvider from '@/components/MotionProvider'
-import WebVitals from '@/components/WebVitals'
 import { PUBLISHER } from '@/lib/release'
 import { SITE_NAME, ogImages } from '@/lib/seo'
 import '@/lib/polyfills'
@@ -19,7 +17,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -73,12 +70,18 @@ export default function RootLayout({
 }>): React.ReactElement {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        {/* Without JavaScript, nothing may stay hidden behind an inline opacity:0 */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
+        />
+      </head>
       <body className="antialiased">
-        <WebVitals />
         <SkipLink />
-        <MotionProvider>
-          <ErrorBoundary>{children}</ErrorBoundary>
-        </MotionProvider>
+        <ErrorBoundary>{children}</ErrorBoundary>
       </body>
     </html>
   )

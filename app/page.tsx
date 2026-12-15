@@ -1,6 +1,5 @@
 'use client'
 
-import { m } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
@@ -11,7 +10,6 @@ import NewsletterForm from '@/components/NewsletterForm'
 import StructuredData from '@/components/StructuredData'
 import PistonAnimation from '@/components/PistonAnimation'
 import TerminalDemo from '@/components/TerminalDemo'
-import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiActivity, FiDatabase, FiCpu, FiArrowRight, FiDownload } from '@/lib/icons'
 import { pageGraph } from '@/lib/structuredData'
 import { accuracy, accuracyParagraph, definition, platformLine, release } from '@/lib/release'
@@ -26,13 +24,7 @@ export default function Home(): React.ReactElement {
         {/* Hero Section */}
         <section className="pt-32 pb-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
-            <m.div
-              variants={fadeInUp}
-              initial="initial"
-              animate="animate"
-              transition={fadeInUpTransition}
-              className="text-center space-y-8 mb-12"
-            >
+            <div className="text-center space-y-8 mb-12">
               {/* Badge */}
               <div className="inline-block">
                 <span className="font-mono text-xs px-3 py-1.5 border border-dashed border-accent-primary text-accent-primary tracking-wider">
@@ -62,19 +54,12 @@ export default function Home(): React.ReactElement {
                   <FiArrowRight className="ml-2" />
                 </Button>
               </div>
-            </m.div>
+            </div>
 
-            {/* Platform line: kept outside the motion wrappers so it is visible without JavaScript */}
             <p className="text-center text-text-tertiary text-sm -mt-6 mb-12">{platformLine}</p>
 
             {/* Metrics Strip */}
-            <m.div
-              variants={fadeInUp}
-              initial="initial"
-              animate="animate"
-              transition={{ ...fadeInUpTransition, delay: 0.2 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mb-20"
-            >
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border mb-20">
               {[
                 {
                   value: `${accuracy.powerMape}%`,
@@ -93,18 +78,12 @@ export default function Home(): React.ReactElement {
                   </div>
                 </div>
               ))}
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Interactive Demo Section */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   SEE IT IN ACTION
@@ -119,18 +98,12 @@ export default function Home(): React.ReactElement {
                 <PistonAnimation />
                 <TerminalDemo />
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Core Features */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   CORE FEATURES
@@ -158,18 +131,12 @@ export default function Home(): React.ReactElement {
                   description={`Crank-angle cycle with Wiebe combustion and Woschni heat transfer, Chen-Flynn friction, slider-crank kinematics and ${release.contents.fuels} fuels.`}
                 />
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Technical Deep Dive */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   UNDER THE HOOD
@@ -211,18 +178,12 @@ export default function Home(): React.ReactElement {
                   </ul>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Validation Section */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   HOW ACCURATE IS IT?
@@ -269,18 +230,12 @@ export default function Home(): React.ReactElement {
                   </p>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Comparison Section */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   HOW WE COMPARE
@@ -318,18 +273,12 @@ export default function Home(): React.ReactElement {
                   </table>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Roadmap */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="mb-20"
-            >
+            <div className="mb-20">
               <div className="text-center mb-12">
                 <h2 className="font-display font-bold text-3xl md:text-4xl text-cyan mb-4">
                   ROADMAP
@@ -358,18 +307,12 @@ export default function Home(): React.ReactElement {
                   </ul>
                 </div>
               </div>
-            </m.div>
+            </div>
 
             <SectionDivider />
 
             {/* Final CTA */}
-            <m.div
-              variants={fadeIn}
-              initial="initial"
-              whileInView="animate"
-              viewport={viewportConfig}
-              className="text-center border-2 border-dashed border-accent-primary p-12 bg-background-secondary"
-            >
+            <div className="text-center border-2 border-dashed border-accent-primary p-12 bg-background-secondary">
               <h2 className="font-display font-bold text-4xl md:text-5xl text-cyan mb-4 leading-[1.1]">
                 START SIMULATING
               </h2>
@@ -397,7 +340,7 @@ export default function Home(): React.ReactElement {
                 </p>
                 <NewsletterForm variant="inline" placeholder="Enter your email" />
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
       </main>

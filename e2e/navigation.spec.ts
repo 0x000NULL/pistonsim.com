@@ -11,9 +11,18 @@ async function focusSkipLink(page: Page, browserName: string) {
   return skipLink
 }
 
+/** Open the homepage once React has hydrated the header; a click before that does nothing. */
+async function openHome(page: Page) {
+  await page.goto('/')
+  await page.waitForFunction(() => {
+    const button = document.querySelector('header button[aria-controls]')
+    return !!button && Object.keys(button).some((key) => key.startsWith('__reactFiber'))
+  })
+}
+
 test.describe('Navigation', () => {
   test('should render main navigation links', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Small screens keep the links behind the menu button
     const menuButton = page.getByRole('button', { name: /open menu/i })
@@ -78,7 +87,7 @@ test.describe('Mobile Navigation', () => {
   test.use({ viewport: { width: 375, height: 667 } })
 
   test('should show mobile menu button on small screens', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Mobile menu button should be visible
     const menuButton = page.getByRole('button', { name: /menu/i })
@@ -86,7 +95,7 @@ test.describe('Mobile Navigation', () => {
   })
 
   test('should open mobile menu on click', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     const menuButton = page.getByRole('button', { name: /menu/i })
     await menuButton.click()
@@ -100,7 +109,7 @@ test.describe('Mobile Navigation', () => {
   })
 
   test('should close mobile menu with escape key', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Open mobile menu
     const menuButton = page.getByRole('button', { name: /menu/i })
@@ -120,7 +129,7 @@ test.describe('Mobile Navigation', () => {
   })
 
   test('should close mobile menu after navigation', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     // Open mobile menu
     const menuButton = page.getByRole('button', { name: /menu/i })
@@ -137,7 +146,7 @@ test.describe('Mobile Navigation', () => {
   })
 
   test('should toggle menu button state', async ({ page }) => {
-    await page.goto('/')
+    await openHome(page)
 
     const menuButton = page.getByRole('button', { name: /menu/i })
 

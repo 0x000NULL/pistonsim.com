@@ -2,7 +2,6 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { m } from 'framer-motion'
 import {
   FaCheckCircle,
   FaTimesCircle,
@@ -11,7 +10,6 @@ import {
   FaChartLine,
   FaRocket,
 } from 'react-icons/fa'
-import { fadeInUp } from '@/lib/animations'
 import {
   accuracy,
   accuracyParagraph,
@@ -37,12 +35,7 @@ export default function ComparisonPage(): React.ReactElement {
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
           <Breadcrumb items={breadcrumbs('/vs/')} className="mb-8" />
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
               HOW PISTON COMPARES
             </h1>
@@ -50,29 +43,17 @@ export default function ComparisonPage(): React.ReactElement {
               What PISTON {release.version} does and does not do, next to 1-D engine codes and
               online calculators.
             </p>
-          </m.div>
+          </div>
         </section>
 
         {/* Price Comparison - Visual */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               PRICING COMPARISON
-            </m.h2>
+            </h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="grid md:grid-cols-4 gap-6"
-            >
+            <div className="grid md:grid-cols-4 gap-6">
               {/* PISTON */}
               <div className="border-2 border-dashed border-accent-primary bg-accent-primary/5 p-6">
                 <h3 className="font-mono text-xl font-bold mb-2">PISTON</h3>
@@ -137,42 +118,23 @@ export default function ComparisonPage(): React.ReactElement {
                   <p>• Limited usefulness</p>
                 </div>
               </div>
-            </m.div>
+            </div>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              transition={{ delay: 0.2 }}
-              className="mt-12 bg-accent-primary/10 border-2 border-accent-primary p-6 text-center"
-            >
+            <div className="mt-12 bg-accent-primary/10 border-2 border-accent-primary p-6 text-center">
               <h3 className="font-mono text-2xl font-bold mb-2">Is PISTON free?</h3>
               <p className="text-text-secondary">{freeAnswer}</p>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Feature Comparison Matrix */}
         <section className="py-20">
           <div className="container-custom">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               FEATURE COMPARISON
-            </m.h2>
+            </h2>
 
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="overflow-x-auto"
-            >
+            <div className="overflow-x-auto">
               <table className="w-full border-2 border-dashed border-border text-sm">
                 <thead>
                   <tr className="border-b-2 border-dashed border-border bg-background-secondary">
@@ -489,32 +451,20 @@ export default function ComparisonPage(): React.ReactElement {
                   </tr>
                 </tbody>
               </table>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Use Case Fit */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               WHICH TOOL IS RIGHT FOR YOU?
-            </m.h2>
+            </h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               {/* PISTON */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="border-2 border-dashed border-accent-primary bg-accent-primary/5 p-6"
-              >
+              <div className="border-2 border-dashed border-accent-primary bg-accent-primary/5 p-6">
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaRocket className="text-accent-primary" />
                   Choose PISTON if you are:
@@ -549,17 +499,10 @@ export default function ComparisonPage(): React.ReactElement {
                     </span>
                   </li>
                 </ul>
-              </m.div>
+              </div>
 
               {/* GT-POWER / Ricardo WAVE */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.1 }}
-                className="border-2 border-dashed border-border p-6"
-              >
+              <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaChartLine className="text-text-secondary" />
                   Choose GT-POWER or WAVE if you are:
@@ -606,17 +549,10 @@ export default function ComparisonPage(): React.ReactElement {
                   acoustics or emissions matter. PISTON does not simulate gas exchange (no valve
                   flow, blowdown or ram effects), so it can&apos;t tune runners or headers.
                 </p>
-              </m.div>
+              </div>
 
               {/* Online Calculators */}
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.2 }}
-                className="border-2 border-dashed border-border p-6"
-              >
+              <div className="border-2 border-dashed border-border p-6">
                 <h3 className="font-mono text-2xl font-bold mb-4 flex items-center gap-3">
                   <FaDollarSign className="text-text-secondary" />
                   Choose Online Calculators if:
@@ -641,7 +577,7 @@ export default function ComparisonPage(): React.ReactElement {
                     </span>
                   </li>
                 </ul>
-              </m.div>
+              </div>
             </div>
           </div>
         </section>
@@ -649,13 +585,7 @@ export default function ComparisonPage(): React.ReactElement {
         {/* Bottom Line */}
         <section className="py-20">
           <div className="container-custom max-w-4xl">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="bg-accent-primary/10 border-2 border-accent-primary p-8"
-            >
+            <div className="bg-accent-primary/10 border-2 border-accent-primary p-8">
               <h2 className="font-mono text-3xl font-bold mb-6 text-center">THE BOTTOM LINE</h2>
               <div className="space-y-4 text-text-secondary">
                 <p className="text-lg">{definition}</p>
@@ -675,8 +605,7 @@ export default function ComparisonPage(): React.ReactElement {
                   Download for Windows (free)
                 </Link>
               </div>
-            </m.div>
-            {/* Platform line: kept outside the motion wrappers so it is visible without JavaScript */}
+            </div>
             <p className="text-center text-sm text-text-tertiary mt-4">{platformLine}</p>
           </div>
         </section>

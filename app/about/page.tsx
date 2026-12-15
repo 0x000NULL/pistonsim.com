@@ -1,6 +1,5 @@
 'use client'
 
-import { m } from 'framer-motion'
 import Link from 'next/link'
 import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
@@ -8,7 +7,6 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import SectionDivider from '@/components/SectionDivider'
 import ListItem from '@/components/ListItem'
-import { fadeInUp, fadeInUpTransition } from '@/lib/animations'
 import { PUBLISHER, accuracy, definition, freeAnswer, platformLine, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 
@@ -26,20 +24,14 @@ export default function About(): React.ReactElement {
         <section className="py-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
             <Breadcrumb items={breadcrumbs('/about/')} className="mb-8" />
-            <m.div
-              variants={fadeInUp}
-              initial="initial"
-              animate="animate"
-              transition={fadeInUpTransition}
-              className="text-center space-y-8 mb-20"
-            >
+            <div className="text-center space-y-8 mb-20">
               <h1 className="font-display font-bold text-5xl md:text-7xl text-cyan leading-[1.1] tracking-tight uppercase">
                 What is PISTON?
               </h1>
               <p className="text-text-secondary text-lg md:text-xl max-w-3xl mx-auto">
                 {definition}
               </p>
-            </m.div>
+            </div>
 
             <SectionDivider />
 

@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { m } from 'framer-motion'
 import {
   FaSearch,
   FaDownload,
@@ -16,7 +15,6 @@ import {
   FaQuestionCircle,
   FaEnvelope,
 } from 'react-icons/fa'
-import { fadeInUp } from '@/lib/animations'
 import { release, accuracyParagraph } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -770,12 +768,7 @@ export default function HelpPage(): React.ReactElement {
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
           <Breadcrumb items={breadcrumbs('/help/')} className="mb-8" />
-          <m.div
-            initial="initial"
-            animate="animate"
-            variants={fadeInUp}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
               HELP CENTER
             </h1>
@@ -796,19 +789,13 @@ export default function HelpPage(): React.ReactElement {
                 />
               </div>
             </div>
-          </m.div>
+          </div>
         </section>
 
         {/* Category Filters */}
         <section className="py-8 bg-background-secondary">
           <div className="container-custom">
-            <m.div
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="flex flex-wrap gap-3 justify-center"
-            >
+            <div className="flex flex-wrap gap-3 justify-center">
               {categories.map((category) => {
                 const Icon = category.icon
                 const isActive = selectedCategory === category.id
@@ -831,7 +818,7 @@ export default function HelpPage(): React.ReactElement {
                   </button>
                 )
               })}
-            </m.div>
+            </div>
           </div>
         </section>
 
@@ -839,13 +826,7 @@ export default function HelpPage(): React.ReactElement {
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-5xl">
             {filteredArticles.length === 0 ? (
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="text-center py-12"
-              >
+              <div className="text-center py-12">
                 <FaQuestionCircle className="w-16 h-16 text-text-tertiary mx-auto mb-4" />
                 <h2 className="font-mono text-2xl font-bold mb-3">No articles found</h2>
                 <p className="text-text-secondary mb-6">
@@ -855,7 +836,7 @@ export default function HelpPage(): React.ReactElement {
                   </Link>
                   .
                 </p>
-              </m.div>
+              </div>
             ) : (
               <div className="space-y-12">
                 {categories
@@ -870,19 +851,14 @@ export default function HelpPage(): React.ReactElement {
                       <div key={category.id}>
                         <h2 className="font-mono text-2xl font-bold mb-6">{category.label}</h2>
                         <div className="space-y-4">
-                          {articles.map((article, index) => {
+                          {articles.map((article) => {
                             const Icon = article.icon
                             const isExpanded = expandedArticle === article.id
                             const panelId = `${article.id}-solution`
 
                             return (
-                              <m.div
+                              <div
                                 key={article.id}
-                                initial="initial"
-                                whileInView="animate"
-                                viewport={{ once: true }}
-                                variants={fadeInUp}
-                                transition={{ delay: index * 0.03 }}
                                 className="border-2 border-dashed border-border"
                               >
                                 {/* Article Header */}
@@ -929,7 +905,7 @@ export default function HelpPage(): React.ReactElement {
                                   </h4>
                                   {article.solution}
                                 </div>
-                              </m.div>
+                              </div>
                             )
                           })}
                         </div>
@@ -944,24 +920,12 @@ export default function HelpPage(): React.ReactElement {
         {/* Additional Resources */}
         <section className="py-20 bg-background-secondary">
           <div className="container-custom max-w-4xl">
-            <m.h2
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center"
-            >
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-12 text-center">
               STILL NEED HELP?
-            </m.h2>
+            </h2>
 
             <div className="grid md:grid-cols-3 gap-6">
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors"
-              >
+              <div className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors">
                 <FaBook className="w-8 h-8 text-accent-primary mx-auto mb-4" />
                 <h3 className="font-mono font-bold mb-2">Documentation</h3>
                 <p className="text-text-secondary text-sm mb-4">
@@ -973,16 +937,9 @@ export default function HelpPage(): React.ReactElement {
                 >
                   Read Docs
                 </Link>
-              </m.div>
+              </div>
 
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.1 }}
-                className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors"
-              >
+              <div className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors">
                 <FaQuestionCircle className="w-8 h-8 text-accent-primary mx-auto mb-4" />
                 <h3 className="font-mono font-bold mb-2">FAQ</h3>
                 <p className="text-text-secondary text-sm mb-4">
@@ -994,16 +951,9 @@ export default function HelpPage(): React.ReactElement {
                 >
                   View FAQ
                 </Link>
-              </m.div>
+              </div>
 
-              <m.div
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: 0.2 }}
-                className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors"
-              >
+              <div className="border-2 border-dashed border-border p-6 text-center hover:bg-background-secondary transition-colors">
                 <FaEnvelope className="w-8 h-8 text-accent-primary mx-auto mb-4" />
                 <h3 className="font-mono font-bold mb-2">Contact Support</h3>
                 <p className="text-text-secondary text-sm mb-4">
@@ -1018,7 +968,7 @@ export default function HelpPage(): React.ReactElement {
                 >
                   Get Support
                 </Link>
-              </m.div>
+              </div>
             </div>
           </div>
         </section>

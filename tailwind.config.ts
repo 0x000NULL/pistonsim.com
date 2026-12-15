@@ -111,6 +111,12 @@ const config: Config = {
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
+      keyframes: {
+        'menu-open': { from: { opacity: '0', transform: 'scaleY(0)' } },
+      },
+      animation: {
+        'menu-open': 'menu-open 0.3s ease-out',
+      },
     },
   },
   plugins: [],
