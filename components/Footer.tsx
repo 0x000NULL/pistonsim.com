@@ -47,7 +47,7 @@ export default function Footer(): React.ReactElement {
     ],
     company: [
       { href: ROUTES.ABOUT, label: 'About' },
-      { href: ROUTES.HELP, label: 'Troubleshooting' },
+      { href: ROUTES.TROUBLESHOOTING, label: 'Troubleshooting' },
       { href: ROUTES.CONTACT, label: 'Contact' },
     ],
     legal: [

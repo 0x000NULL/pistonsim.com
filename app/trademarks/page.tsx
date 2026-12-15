@@ -60,10 +60,10 @@ export default function TrademarksPage(): React.ReactElement {
               accuracy page
             </Link>
             . What it does not simulate is listed on the{' '}
-            <Link href={ROUTES.HELP} className={linkClass}>
-              troubleshooting page
-            </Link>{' '}
-            and in <code>docs\physics\limitations.md</code> in the download.
+            <Link href="/docs/limitations/" className={linkClass}>
+              limitations page
+            </Link>
+            , from <code>docs\physics\limitations.md</code> in the download.
           </p>
         </div>
 

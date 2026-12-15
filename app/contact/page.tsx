@@ -246,12 +246,12 @@ export default function ContactPage(): React.ReactElement {
                       <span className="text-accent-primary mt-1">•</span>
                       <span>
                         <Link
-                          href="/help/"
+                          href="/docs/troubleshooting/"
                           className="text-accent-primary hover:text-accent-tertiary underline"
                         >
-                          Help Center
+                          Troubleshooting
                         </Link>{' '}
-                        - Troubleshooting and how-to guides
+                        - Fixes for common problems on Windows
                       </span>
                     </li>
                   </ul>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { DOC_PAGES, DOCS_MODIFIED } from '@/lib/docs'
 
 export const dynamic = 'force-static'
 
@@ -9,7 +10,8 @@ const pages: [path: string, lastModified: string][] = [
   ['/', TRUTH_PASS],
   ['/download/', TRUTH_PASS],
   ['/features/', TRUTH_PASS],
-  ['/docs/', TRUTH_PASS],
+  ['/docs/', DOCS_MODIFIED],
+  ...DOC_PAGES.map((p): [string, string] => [p.path, DOCS_MODIFIED]),
   ['/docs/accuracy/', '2026-12-14'],
   ['/docs/examples/ford-coyote-50/', '2026-12-14'],
   ['/faq/', TRUTH_PASS],
@@ -19,7 +21,6 @@ const pages: [path: string, lastModified: string][] = [
   ['/vs/engine-simulator-angethegreat/', '2026-12-14'],
   ['/changelog/', TRUTH_PASS],
   ['/changelog/0-1-0-alpha/', '2026-12-14'],
-  ['/help/', TRUTH_PASS],
   ['/contact/', TRUTH_PASS],
   ['/terms/', TRUTH_PASS],
   ['/privacy/', TRUTH_PASS],

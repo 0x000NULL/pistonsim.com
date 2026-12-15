@@ -1,3 +1,4 @@
+import { DOC_PAGES } from '@/lib/docs'
 import { faqData } from '@/lib/faq'
 import {
   accuracyCsvUrl,
@@ -18,7 +19,8 @@ const SITE = 'https://pistonsim.com'
 const PAGES: [path: string, label: string][] = [
   ['/download/', 'Download for Windows, checksums and system requirements'],
   ['/features/', 'Features'],
-  ['/docs/', 'Docs: quick start, CLI commands and engine configs'],
+  ['/docs/', 'Docs: the user guide and physics reference shipped in the release'],
+  ...DOC_PAGES.map((p): [string, string] => [p.path, p.title]),
   ['/docs/accuracy/', "How accurate PISTON is: every engine's result, the misses and the method"],
   [accuracyCsvUrl, 'The per-engine accuracy table as CSV (CC BY 4.0)'],
   ['/docs/examples/ford-coyote-50/', 'An HTML report PISTON wrote, for the Ford Coyote 5.0'],
