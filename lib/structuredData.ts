@@ -1,90 +1,167 @@
 import { FAQItem } from './types'
-import { PUBLISHER, definition } from './release'
+import { PUBLISHER, definition, downloadUrl, release, sizeMB } from './release'
 
 /**
- * Generates JSON-LD structured data for SoftwareApplication schema
- * Used on the homepage to describe PISTON software
+ * schema.org JSON-LD: one connected @graph per page, rendered into the static HTML by
+ * components/StructuredData.tsx. Every graph carries the site, its publisher, the maker and the
+ * software, so it resolves on its own; the page node points at them by @id. Every value must
+ * match what the site shows, and the release facts come from lib/release.ts.
  *
- * @returns SoftwareApplication schema object
+ * Render a page's graph from its route layout only if no page is nested under that route, since a
+ * layout also wraps the nested pages; otherwise render it from the page (as /docs/ does).
  */
-export function getSoftwareApplicationSchema(): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'PISTON',
-    applicationCategory: 'DesignApplication',
-    applicationSubCategory: 'Engine simulation and virtual dynamometer',
-    operatingSystem: 'Windows (64-bit)',
-    description: definition,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
-    featureList: [
-      'Thermodynamic engine cycle with Wiebe combustion and Woschni heat transfer',
-      'Virtual inertia and brake dyno with SAE J1349 correction',
-      'Slider-crank kinematics and Chen-Flynn friction',
-      'Desktop GUI and command-line tool',
-      'CSV and JSON export; self-contained HTML reports',
-      'Seeded parts database (alpha)',
-      'Turbocharger and supercharger models (unvalidated)',
-    ],
-    url: 'https://pistonsim.com',
-    publisher: { '@type': 'Organization', name: PUBLISHER },
-  }
+
+type Node = Record<string, unknown>
+
+const SITE = 'https://pistonsim.com'
+const WEBSITE = `${SITE}/#website`
+const ORGANIZATION = `${SITE}/#organization`
+const MAKER = `${SITE}/#maker`
+const SOFTWARE = `${SITE}/#software`
+const ref = (id: string): Node => ({ '@id': id })
+
+/** Each inner page's label at the end of its breadcrumb trail */
+const crumbLabels = {
+  '/download/': 'Download',
+  '/features/': 'Features',
+  '/docs/': 'Docs',
+  '/faq/': 'FAQ',
+  '/about/': 'About',
+  '/pricing/': 'Is it free?',
+  '/vs/': 'Compare',
+  '/changelog/': 'Release notes',
+  '/help/': 'Troubleshooting',
+  '/contact/': 'Contact',
+  '/terms/': 'Terms of Service',
+  '/privacy/': 'Privacy Policy',
+  '/license/': 'License',
+} as const
+
+export type InnerPath = keyof typeof crumbLabels
+export type PagePath = '/' | InnerPath
+
+/** An inner page's breadcrumb trail. The visible <Breadcrumb> and the BreadcrumbList both read it. */
+export function breadcrumbs(path: InnerPath): { label: string; href?: string }[] {
+  return [{ label: 'Home', href: '/' }, { label: crumbLabels[path] }]
 }
 
-/**
- * Generates JSON-LD structured data for Organization schema
- * Used on the about page to describe PISTON's publisher
- *
- * @returns Organization schema object
- */
-export function getOrganizationSchema(): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: PUBLISHER,
-    url: 'https://pistonsim.com',
-    logo: 'https://pistonsim.com/logo.png',
-  }
+const website: Node = {
+  '@type': 'WebSite',
+  '@id': WEBSITE,
+  url: `${SITE}/`,
+  name: 'PISTON',
+  alternateName: ['PISTON engine simulator', 'PistonSim'],
+  inLanguage: 'en',
+  publisher: ref(ORGANIZATION),
 }
 
-/**
- * Generates JSON-LD structured data for FAQ schema
- * Used on the FAQ page to display rich results in search
- *
- * @param faqs - Array of FAQ items
- * @returns FAQPage schema object
- */
-export function getFAQSchema(faqs: FAQItem[]): Record<string, unknown> {
+const organization: Node = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION,
+  name: PUBLISHER,
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/logo.png`, width: 512, height: 512 },
+  sameAs: ['https://github.com/pistonsim'],
+}
+
+const maker: Node = {
+  '@type': 'Person',
+  '@id': MAKER,
+  name: 'Ethan Aldrich',
+  url: 'https://ethanaldrich.org',
+  sameAs: ['https://github.com/0x000NULL'],
+}
+
+// No rating or review: PISTON has none, so the node is not eligible for the software rich result.
+const software: Node = {
+  '@type': 'SoftwareApplication',
+  '@id': SOFTWARE,
+  name: 'PISTON engine simulator',
+  alternateName: ['PISTON', 'PistonSim'],
+  description: definition,
+  disambiguatingDescription:
+    'Engine-performance simulator and virtual dyno for 64-bit Windows; unrelated to other products named Piston.',
+  url: `${SITE}/`,
+  applicationCategory: 'DesignApplication',
+  applicationSubCategory: 'Engine simulation and virtual dynamometer',
+  operatingSystem: 'Windows (64-bit)',
+  // the requirements listed on /download/
+  processorRequirements: 'x86-64 CPU with SSE4.2 and POPCNT (x86-64-v2)',
+  softwareRequirements: 'OpenGL 3.3 for the GUI; the command-line tool needs no GPU',
+  storageRequirements: 'About 20 MB installed',
+  softwareVersion: release.version,
+  datePublished: release.date,
+  downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
+  fileSize: `${sizeMB(release.installer)}MB`,
+  installUrl: `${SITE}/download/`,
+  releaseNotes: `${SITE}/changelog/#v${release.version}`,
+  license: `${SITE}/license/`,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${SITE}/download/` },
+  featureList: [
+    'Thermodynamic engine cycle with Wiebe combustion and Woschni heat transfer',
+    'Virtual inertia and brake dyno with SAE J1349 correction',
+    'Slider-crank kinematics and Chen-Flynn friction',
+    'Desktop GUI and command-line tool',
+    'CSV and JSON export; self-contained HTML reports',
+    'Seeded parts database (alpha)',
+    'Turbocharger and supercharger models (unvalidated)',
+  ],
+  publisher: ref(ORGANIZATION),
+  author: ref(MAKER),
+  creator: ref(MAKER),
+}
+
+/** The FAQPage fields of /faq/, built from the same array the page renders */
+export function faqPage(faqs: FAQItem[]): Node {
   return {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }
+}
+
+function breadcrumbList(path: InnerPath): Node {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE}${path}#breadcrumb`,
+    itemListElement: breadcrumbs(path).map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.label,
+      item: `${SITE}${crumb.href ?? path}`,
     })),
   }
 }
 
 /**
- * Generates JSON-LD structured data for WebSite schema
- *
- * @returns WebSite schema object
+ * The graph of one page. `page` adds to or overrides the page node, e.g. its @type
+ * (AboutPage, or FAQPage through faqPage()).
  */
-export function getWebSiteSchema(): Record<string, unknown> {
+export function pageGraph(path: PagePath, page: Node = {}): Node {
+  const url = `${SITE}${path}`
+  const webPage: Node = {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    isPartOf: ref(WEBSITE),
+    about: ref(SOFTWARE),
+    inLanguage: 'en',
+    ...(path === '/' ? {} : { breadcrumb: ref(`${url}#breadcrumb`) }),
+    ...page,
+  }
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'PISTON',
-    url: 'https://pistonsim.com',
-    description: definition,
+    '@graph': [
+      website,
+      organization,
+      maker,
+      software,
+      webPage,
+      ...(path === '/' ? [] : [breadcrumbList(path)]),
+    ],
   }
 }

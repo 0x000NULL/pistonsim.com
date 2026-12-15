@@ -18,7 +18,8 @@ png.writeUInt32BE(630, 20)
 const zip = Buffer.from('release bytes')
 const sha = createHash('sha256').update(zip).digest('hex')
 
-const page = (route, body, ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: route }) =>
+const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes })
+const page = (route, body, ld = graph({ '@type': 'WebPage', name: route })) =>
   `<!DOCTYPE html><html lang="en"><head><title>${route === '/' ? 'PISTON engine simulator' : `Page ${route} | PISTON`}</title>` +
   `<meta name="description" content="About ${route}"/><meta name="robots" content="index, follow"/>` +
   `<link rel="canonical" href="${SITE}${route}"/><meta property="og:url" content="${SITE}${route}"/>` +
@@ -45,10 +46,10 @@ const CLEAN = {
   'lib/release.ts': RELEASE_TS,
   'app/page.tsx': `export default () => <p>Peak-power MAPE is {9.8}% against published ratings.</p>`,
   'out/index.html': page('/', '<p>Fleet peak-power MAPE: 9.8%. There are no macOS or Linux builds.</p><code>piston simulate -c x.json</code>'),
-  'out/faq/index.html': page('/faq/', '<details><summary>Is it free?</summary><p>Yes, for personal use.</p></details>', {
-    '@context': 'https://schema.org', '@type': 'FAQPage',
+  'out/faq/index.html': page('/faq/', '<details><summary>Is it free?</summary><p>Yes, for personal use.</p></details>', graph({
+    '@type': 'FAQPage',
     mainEntity: [{ '@type': 'Question', name: 'Is it free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, for personal use.' } }],
-  }),
+  })),
   'out/download/index.html': page('/download/', `<p>SHA-256 ${sha}</p>`),
   'out/index.txt': 'rsc', 'out/faq/index.txt': 'rsc', 'out/download/index.txt': 'rsc',
   'out/downloads/1.0/p.zip': zip, 'out/downloads/1.0/p.zip.sha256': `${sha} *p.zip\n`,
@@ -91,7 +92,7 @@ const BAD = {
   PROVENANCE: { 'app/page.tsx': '<p>★★★★★ from our users</p>' },
   OPEN_SOURCE: { 'app/page.tsx': `<p>Free and\n  open source.</p>` },
   CERTIFIED: { 'out/index.html': page('/', '<p>Validated against certified dyno data.</p>') },
-  RATING: { 'out/index.html': page('/', '', { '@type': 'SoftwareApplication', aggregateRating: { ratingValue: '4.8' } }) },
+  RATING: { 'out/index.html': page('/', '', graph({ '@type': 'SoftwareApplication', aggregateRating: { ratingValue: '4.8' } })) },
   PLATFORM: { 'app/page.tsx': `<p>Runs on Windows, macOS and Linux.</p>` },
   'PLATFORM cross-platform': { 'app/page.tsx': `<p>Cross-platform native performance.</p>` },
   BROWSER: { 'app/page.tsx': '<p>The simulation runs in your browser.</p>' },
@@ -121,7 +122,9 @@ const BAD = {
   H1: { 'out/faq/index.html': page('/faq/', '<h1>A second H1</h1>') },
   H1_HIDDEN: { 'out/faq/index.html': page('/faq/', '').replace('<h1>', '<div style="opacity:0;transform:translateY(20px)"><h1>').replace('</h1>', '</h1></div>') },
   JSONLD: { 'out/faq/index.html': page('/faq/', '').replace(/<script type="application\/ld\+json">.*?<\/script>/, '') },
-  'JSONLD stale offer': { 'out/index.html': page('/', '', { '@type': 'SoftwareApplication', offers: { '@type': 'Offer', price: '0', priceValidUntil: '2020-01-01' } }) },
+  'JSONLD two blocks': { 'out/faq/index.html': page('/faq/', `<script type="application/ld+json">${JSON.stringify(graph())}</script>`) },
+  'JSONLD no graph': { 'out/faq/index.html': page('/faq/', '', { '@context': 'https://schema.org', '@type': 'WebPage' }) },
+  'JSONLD stale offer': { 'out/index.html': page('/', '', graph({ '@type': 'SoftwareApplication', offers: { '@type': 'Offer', price: '0', priceValidUntil: '2020-01-01' } })) },
   FAQ_PARITY: { 'out/faq/index.html': CLEAN['out/faq/index.html'].replace('<p>Yes, for personal use.</p>', '') },
   HIDDEN_CONTENT: { 'out/faq/index.html': page('/faq/', '<button aria-expanded="false">Is it free?</button>') },
   LINK: { 'out/faq/index.html': page('/faq/', '<a href="/docs">Docs</a>') },

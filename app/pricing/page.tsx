@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import Breadcrumb from '@/components/Breadcrumb'
 import Button from '@/components/Button'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { futurePriceAnswer } from '@/lib/faq'
 import { freeAnswer } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
 export default function PricingPage(): React.ReactElement {
   return (
@@ -15,6 +17,7 @@ export default function PricingPage(): React.ReactElement {
         className="focus:outline-none min-h-screen bg-black text-white"
       >
         <section className="container-custom py-20 md:py-32 max-w-3xl">
+          <Breadcrumb items={breadcrumbs('/pricing/')} className="mb-8" />
           <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-10 uppercase">
             Is PISTON free?
           </h1>

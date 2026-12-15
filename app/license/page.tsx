@@ -22,7 +22,7 @@ export default function LicensePage(): React.ReactElement {
   const title = heading.kind === 'h1' ? heading.text : 'PISTON End-User Licence Agreement'
 
   return (
-    <LegalLayout title={title} lastUpdated={release.date}>
+    <LegalLayout path="/license/" title={title} lastUpdated={release.date}>
       <div className="space-y-6 text-text-secondary">
         <p className="text-text-tertiary text-sm">
           This is the licence shipped as EULA.md in every release package.

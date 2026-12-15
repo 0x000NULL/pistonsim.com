@@ -17,11 +17,14 @@ import {
   FaCheckCircle,
   FaExclamationTriangle,
 } from 'react-icons/fa'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Card from '@/components/Card'
+import StructuredData from '@/components/StructuredData'
 import { fadeInUp } from '@/lib/animations'
 import { release, accuracyParagraph, freeAnswer, platformLine } from '@/lib/release'
+import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 interface DocSection {
   id: string
@@ -962,6 +965,8 @@ plt.show()`}
 
   return (
     <>
+      {/* Here, not in app/docs/layout.tsx: that layout also wraps the pages nested under /docs/ */}
+      <StructuredData data={pageGraph('/docs/')} />
       <Header />
       <main
         id="main-content"
@@ -970,6 +975,7 @@ plt.show()`}
       >
         {/* Hero Section */}
         <section className="container-custom py-20 md:py-32">
+          <Breadcrumb items={breadcrumbs('/docs/')} className="mb-8" />
           <m.div
             initial="initial"
             animate="animate"

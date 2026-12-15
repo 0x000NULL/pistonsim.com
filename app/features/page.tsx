@@ -1,6 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
+import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Button from '@/components/Button'
@@ -10,6 +11,7 @@ import NewsletterForm from '@/components/NewsletterForm'
 import { fadeInUp, fadeInUpTransition, fadeIn, viewportConfig } from '@/lib/animations'
 import { FiArrowRight, FiDownload } from '@/lib/icons'
 import { accuracy, accuracyParagraph, release } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
 export default function Features(): React.ReactElement {
   return (
@@ -19,6 +21,7 @@ export default function Features(): React.ReactElement {
         {/* Hero Section */}
         <section className="py-20 px-4">
           <div className="container-custom mx-auto max-w-6xl">
+            <Breadcrumb items={breadcrumbs('/features/')} className="mb-8" />
             <m.div
               variants={fadeInUp}
               initial="initial"

@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function PrivacyPage(): React.ReactElement {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="2026-12-14">
+    <LegalLayout path="/privacy/" title="Privacy Policy" lastUpdated="2026-12-14">
       <div className="space-y-12 text-text-secondary">
         {/* Introduction */}
         <div>

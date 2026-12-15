@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function TermsPage(): React.ReactElement {
   return (
-    <LegalLayout title="Terms of Service" lastUpdated="2026-12-14">
+    <LegalLayout path="/terms/" title="Terms of Service" lastUpdated="2026-12-14">
       <div className="space-y-12 text-text-secondary">
         {/* Introduction */}
         <div>

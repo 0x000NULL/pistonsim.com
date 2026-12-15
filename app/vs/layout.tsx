@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import StructuredData from '@/components/StructuredData'
 import { pageMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/structuredData'
 
 export const metadata: Metadata = pageMetadata(
   'How PISTON Compares with Other Engine Simulation Tools',
@@ -11,5 +13,10 @@ export default function CompareLayout({
 }: {
   children: React.ReactNode
 }): React.ReactElement {
-  return <>{children}</>
+  return (
+    <>
+      <StructuredData data={pageGraph('/vs/')} />
+      {children}
+    </>
+  )
 }

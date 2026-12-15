@@ -1,6 +1,6 @@
 import { FAQ_CATEGORIES, faqData } from '@/lib/faq'
 import { accuracyParagraph, definition, freeAnswer } from '@/lib/release'
-import { getFAQSchema } from '@/lib/structuredData'
+import { faqPage, pageGraph } from '@/lib/structuredData'
 
 interface SchemaQuestion {
   name: string
@@ -9,12 +9,20 @@ interface SchemaQuestion {
 
 describe('FAQ data', () => {
   it('puts every visible question and answer in the FAQPage markup, unchanged', () => {
-    const entities = getFAQSchema(faqData).mainEntity as SchemaQuestion[]
+    const entities = faqPage(faqData).mainEntity as SchemaQuestion[]
     expect(entities).toHaveLength(faqData.length)
     entities.forEach((entity, i) => {
       expect(entity.name).toBe(faqData[i].question)
       expect(entity.acceptedAnswer.text).toBe(faqData[i].answer)
     })
+  })
+
+  it('makes the /faq/ page node the FAQPage, with every question', () => {
+    const nodes = pageGraph('/faq/', faqPage(faqData))['@graph'] as Record<string, unknown>[]
+    const pages = nodes.filter((n) => n['@type'] === 'FAQPage')
+    expect(pages).toHaveLength(1)
+    expect(pages[0]['@id']).toBe('https://pistonsim.com/faq/#webpage')
+    expect(pages[0].mainEntity).toHaveLength(faqData.length)
   })
 
   it('gives each answer a unique anchor and a known section', () => {

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import StructuredData from '@/components/StructuredData'
 import { pageMetadata } from '@/lib/seo'
+import { pageGraph } from '@/lib/structuredData'
 import { release } from '@/lib/release'
 
 export const metadata: Metadata = pageMetadata(
@@ -12,5 +14,10 @@ export default function ChangelogLayout({
 }: {
   children: React.ReactNode
 }): React.ReactElement {
-  return <>{children}</>
+  return (
+    <>
+      <StructuredData data={pageGraph('/changelog/')} />
+      {children}
+    </>
+  )
 }

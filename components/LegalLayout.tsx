@@ -2,9 +2,13 @@ import { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumb from '@/components/Breadcrumb'
 import Footer from '@/components/Footer'
+import StructuredData from '@/components/StructuredData'
+import { InnerPath, breadcrumbs, pageGraph } from '@/lib/structuredData'
 import { ROUTES } from '@/lib/types'
 
 interface LegalLayoutProps {
+  /** The page's path, e.g. '/terms/': picks its breadcrumb and JSON-LD graph */
+  path: InnerPath
   title: string
   lastUpdated: string
   children: ReactNode
@@ -15,21 +19,24 @@ interface LegalLayoutProps {
  *
  * Features:
  * - Standardized header with title and last updated date
- * - Breadcrumb navigation with structured data
+ * - Breadcrumb navigation, and the page's JSON-LD graph
  * - Readable typography and spacing
  * - Print-friendly styling
  *
+ * @param path - Page path (e.g., '/terms/')
  * @param title - Page title (e.g., "Terms of Service")
  * @param lastUpdated - Last update date string
  * @param children - Page content
  */
 export default function LegalLayout({
+  path,
   title,
   lastUpdated,
   children,
 }: LegalLayoutProps): React.ReactElement {
   return (
     <>
+      <StructuredData data={pageGraph(path)} />
       <main
         id="main-content"
         tabIndex={-1}
@@ -37,10 +44,7 @@ export default function LegalLayout({
       >
         <div className="container-custom mx-auto max-w-4xl">
           {/* Breadcrumb */}
-          <Breadcrumb
-            items={[{ label: 'Home', href: ROUTES.HOME }, { label: title }]}
-            className="mb-8"
-          />
+          <Breadcrumb items={breadcrumbs(path)} className="mb-8" />
 
           {/* Header */}
           <header className="mb-12">
