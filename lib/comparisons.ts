@@ -45,6 +45,10 @@ export const SOURCES = {
     title: 'Motion Software purchase page',
     url: 'https://www.motionsoftware.com/purchasejac.htm',
   },
+  eap: {
+    title: 'Engine Analyzer Pro, Performance Trends',
+    url: 'https://www.performancetrends.com/Engine-Analyzer-Pro.htm',
+  },
   gtPower: {
     title: 'GT-POWER, Gamma Technologies',
     url: 'https://www.gtisoft.com/products/gt-power/',

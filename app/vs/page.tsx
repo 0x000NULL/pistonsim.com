@@ -19,6 +19,7 @@ const ORDER = [
   'dynoSim6',
   'dynomation6',
   'msPrices',
+  'eap',
   'gtPower',
   'gtEngine',
   'gtPlatforms',
@@ -197,6 +198,46 @@ const ROWS: Row[] = [
       <>
         Intake, exhaust and cam tuning; early versions date from 1993
         <Cite ids={['dynomation6']} />
+      </>
+    ),
+  },
+  {
+    tool: 'Engine Analyzer Pro',
+    maker: (
+      <>
+        Performance Trends
+        <Cite ids={['eap']} />
+      </>
+    ),
+    price: (
+      <>
+        $499.00 as a download; a free demo is available
+        <Cite ids={['eap']} />
+      </>
+    ),
+    platforms: (
+      <>
+        Windows
+        <Cite ids={['eap']} />
+      </>
+    ),
+    models: (
+      <>
+        Engine build-up simulation for cams, heads, intakes, turbochargers, superchargers and
+        nitrous, with intake and exhaust pressure-wave tuning and valvetrain dynamics
+        <Cite ids={['eap']} />
+      </>
+    ),
+    accuracy: (
+      <>
+        No figure on the product page
+        <Cite ids={['eap']} />
+      </>
+    ),
+    bestFor: (
+      <>
+        Running a chain of hundreds of modifications in one calculation
+        <Cite ids={['eap']} />
       </>
     ),
   },
@@ -421,10 +462,6 @@ export default function ComparisonPage(): React.ReactElement {
               </table>
             </div>
             <div className="mt-6 space-y-3 text-text-secondary">
-              <p>
-                Engine Analyzer Pro from Performance Trends is not in the table: its website could
-                not be checked on {CHECKED}.
-              </p>
               <p>
                 Lotus Engine Simulation is no longer sold: Lotus Engineering stopped selling and
                 supporting its engineering software products on 1 November 2023
