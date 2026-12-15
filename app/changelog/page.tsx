@@ -1,67 +1,16 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
-import {
-  FaRocket,
-  FaCheckCircle,
-  FaWrench,
-  FaBug,
-  FaExclamationTriangle,
-  FaClock,
-} from 'react-icons/fa'
 import Breadcrumb from '@/components/Breadcrumb'
-import NewsletterForm from '@/components/NewsletterForm'
-import { accuracyParagraph, release } from '@/lib/release'
-import { breadcrumbs } from '@/lib/structuredData'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import NewsletterForm from '@/components/NewsletterForm'
+import { accuracy, downloadUrl, release, sizeMB } from '@/lib/release'
+import { breadcrumbs } from '@/lib/structuredData'
 
-interface ChangelogEntry {
-  version: string
-  date: string
-  status: 'current' | 'released'
-  features: string[]
-  improvements: string[]
-  bugFixes: string[]
-  breaking?: string[]
-  notes?: React.ReactNode
-}
+const link = 'text-accent-primary hover:text-accent-tertiary underline'
 
 export default function ChangelogPage(): React.ReactElement {
-  const changelog: ChangelogEntry[] = [
-    {
-      // shortcut: reads the current release; copy its values in here before lib/release.ts moves on
-      version: release.version,
-      date: release.date,
-      status: 'current',
-      features: [
-        'Windows GUI (piston-gui.exe) with configuration, results, live dashboard, parts, comparison and settings panels, and results export (partial and unvalidated; still incomplete)',
-        'Command-line tool (piston.exe) with the run, simulate, report, optimize, validate, validate-dyno, export, wizard and version commands; the report command writes a self-contained HTML report',
-        'Virtual dyno: inertia and brake dyno simulation with SAE, DIN and ISO corrections, and CSV and JSON export',
-        'Thermodynamic cycle model with Wiebe combustion, Woschni heat transfer and a variable ratio of specific heats',
-        'Mechanical model: slider-crank kinematics, force and cranktrain analysis, Chen-Flynn friction and accessory loads',
-        'Turbocharger and supercharger models with compressor maps (partial and unvalidated; limited map coverage)',
-        `Parts database with ${release.contents.parts} parts (partial and unvalidated; the data is still being audited for correctness)`,
-        'Parts commands (parts list, search, show and compatible) that query the bundled catalogue',
-      ],
-      improvements: [],
-      bugFixes: [],
-      notes: (
-        <>
-          Initial alpha release. {accuracyParagraph} The installer, the portable ZIP and their
-          SHA-256 checksums are on the{' '}
-          <Link
-            href="/download/"
-            className="text-accent-primary hover:text-accent-tertiary underline"
-          >
-            download page
-          </Link>
-          .
-        </>
-      ),
-    },
-  ]
+  // shortcut: reads the current release; copy its values in here before lib/release.ts moves on
+  const files = [release.installer, release.portable]
 
   return (
     <>
@@ -71,156 +20,107 @@ export default function ChangelogPage(): React.ReactElement {
         tabIndex={-1}
         className="focus:outline-none min-h-screen bg-black text-white"
       >
-        {/* Hero Section */}
-        <section className="container-custom py-20 md:py-32">
+        <section className="container-custom py-20 md:py-32 max-w-4xl">
           <Breadcrumb items={breadcrumbs('/changelog/')} className="mb-8" />
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6">CHANGELOG</h1>
-            <p className="text-lg md:text-xl text-text-secondary mb-12">
-              Release notes for each PISTON release
+          <h1 className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold mb-6 uppercase">
+            Changelog
+          </h1>
+          <p className="text-lg md:text-xl text-text-secondary mb-16">
+            Release notes for each PISTON release, newest first.
+          </p>
+
+          <article
+            id={`v${release.version}`}
+            className="scroll-mt-24 border-2 border-dashed border-accent-primary bg-accent-primary/5 p-8"
+          >
+            <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">v{release.version}</h2>
+            <p className="text-text-secondary mb-6">
+              Released <time dateTime={release.date}>{release.date}</time>. The first public
+              release, for 64-bit Windows.
             </p>
-          </div>
-        </section>
 
-        {/* Changelog Entries */}
-        <section className="py-20 bg-background-secondary">
-          <div className="container-custom max-w-5xl">
-            <div className="space-y-8">
-              {changelog.map((entry) => (
-                <div
-                  key={entry.version}
-                  id={`v${entry.version}`}
-                  className={`scroll-mt-24 border-2 border-dashed p-8 ${
-                    entry.status === 'current'
-                      ? 'border-accent-primary bg-accent-primary/5'
-                      : 'border-border'
-                  }`}
-                >
-                  {/* Version Header */}
-                  <div className="flex items-start justify-between mb-6">
-                    <div>
-                      <h2 className="font-mono text-2xl md:text-3xl font-bold mb-2">
-                        v{entry.version}
-                      </h2>
-                      <p className="text-text-secondary flex items-center gap-2">
-                        <FaClock className="w-4 h-4" />
-                        <time dateTime={entry.date}>{entry.date}</time>
-                        {entry.status === 'current' && <span>(Current)</span>}
-                      </p>
-                    </div>
-                    {entry.status === 'current' && (
-                      <span className="px-4 py-2 bg-accent-primary text-black font-mono font-bold text-sm">
-                        CURRENT
-                      </span>
-                    )}
-                  </div>
+            <ul className="list-disc pl-6 space-y-2 text-text-secondary mb-6">
+              <li>
+                Windows GUI (piston-gui.exe) with configuration, results, live dashboard, parts,
+                comparison and settings panels, and results export (partial and unvalidated; still
+                incomplete)
+              </li>
+              <li>
+                Command-line tool (piston.exe) with the run, simulate, report, optimize, validate,
+                validate-dyno, export, wizard, parts and version commands; the report command writes
+                a self-contained HTML report
+              </li>
+              <li>
+                Virtual dyno: inertia and brake dyno simulation with SAE, DIN and ISO corrections,
+                and CSV and JSON export
+              </li>
+              <li>
+                Thermodynamic cycle model with Wiebe combustion, Woschni heat transfer and a
+                variable ratio of specific heats; turbocharger and supercharger models with
+                compressor maps (partial and unvalidated; limited map coverage)
+              </li>
+              <li>
+                Parts database with {release.contents.parts} parts (partial and unvalidated; the
+                data is still being audited for correctness), which the parts commands query and
+                apply to an engine configuration
+              </li>
+              <li>
+                An end-user licence in every package: free to use for any purpose, including
+                commercial work
+              </li>
+            </ul>
 
-                  {/* Features */}
-                  {entry.features.length > 0 && (
-                    <div className="mb-6">
-                      <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                        <FaRocket className="text-accent-primary" />
-                        New Features
-                      </h3>
-                      <ul className="space-y-2">
-                        {entry.features.map((feature, i) => (
-                          <li key={i} className="flex items-start gap-2 text-text-secondary">
-                            <FaCheckCircle className="w-4 h-4 text-accent-primary mt-1 flex-shrink-0" />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+            <p className="text-text-secondary mb-6">
+              Accuracy: {accuracy.powerMape}% average peak-power error and {accuracy.torqueMape}%
+              average peak-torque error across {accuracy.engines} engines, at wide-open throttle.{' '}
+              <Link href="/faq/#accuracy" className={link}>
+                How accurate is PISTON?
+              </Link>
+            </p>
 
-                  {/* Improvements */}
-                  {entry.improvements.length > 0 && (
-                    <div className="mb-6">
-                      <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                        <FaWrench className="text-accent-tertiary" />
-                        Improvements
-                      </h3>
-                      <ul className="space-y-2">
-                        {entry.improvements.map((improvement, i) => (
-                          <li key={i} className="flex items-start gap-2 text-text-secondary">
-                            <FaCheckCircle className="w-4 h-4 text-accent-tertiary mt-1 flex-shrink-0" />
-                            <span>{improvement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Bug Fixes */}
-                  {entry.bugFixes.length > 0 && (
-                    <div className="mb-6">
-                      <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                        <FaBug className="text-green-500" />
-                        Bug Fixes
-                      </h3>
-                      <ul className="space-y-2">
-                        {entry.bugFixes.map((fix, i) => (
-                          <li key={i} className="flex items-start gap-2 text-text-secondary">
-                            <FaCheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                            <span>{fix}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Breaking Changes */}
-                  {entry.breaking && entry.breaking.length > 0 && (
-                    <div className="mb-6">
-                      <h3 className="font-mono text-lg font-bold mb-3 flex items-center gap-2">
-                        <FaExclamationTriangle className="text-red-500" />
-                        Breaking Changes
-                      </h3>
-                      <ul className="space-y-2">
-                        {entry.breaking.map((change, i) => (
-                          <li key={i} className="flex items-start gap-2 text-text-secondary">
-                            <FaExclamationTriangle className="w-4 h-4 text-red-500 mt-1 flex-shrink-0" />
-                            <span>{change}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Notes */}
-                  {entry.notes && (
-                    <div className="mt-6 p-4 bg-background-secondary border-l-4 border-accent-primary">
-                      <p className="text-sm text-text-secondary">{entry.notes}</p>
-                    </div>
-                  )}
-                </div>
+            <h3 className="font-mono text-lg font-bold mb-3">Downloads</h3>
+            <ul className="space-y-3 text-text-secondary mb-6">
+              {files.map((f) => (
+                <li key={f.name}>
+                  <a href={downloadUrl(f)} className={link}>
+                    {f.label}
+                  </a>{' '}
+                  ({f.name}, {sizeMB(f)} MB)
+                  <br />
+                  SHA-256: <code className="text-accent-tertiary break-all">{f.sha256}</code>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+            <p className="text-text-secondary mb-6">
+              How to install and check the files:{' '}
+              <Link href="/download/" className={link}>
+                download page
+              </Link>
+              .
+            </p>
+
+            <Link href="/changelog/0-1-0-alpha/" className={`${link} font-mono font-bold`}>
+              Full release notes for v{release.version}
+            </Link>
+          </article>
         </section>
 
-        {/* Subscribe for Updates */}
         <section className="py-20 bg-background-secondary">
-          <div className="container-custom max-w-2xl">
-            <div className="text-center">
-              <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">STAY UPDATED</h2>
-              <p className="text-lg text-text-secondary mb-8">
-                Get notified when new versions are released and features are added
-              </p>
-              <div className="max-w-md mx-auto">
-                <NewsletterForm variant="inline" placeholder="your@email.com" />
-              </div>
-              <p className="text-sm text-text-tertiary mt-6">
-                We respect your privacy. Unsubscribe anytime. See our{' '}
-                <Link
-                  href="/privacy/"
-                  className="text-accent-primary hover:text-accent-tertiary underline"
-                >
-                  Privacy Policy
-                </Link>
-                .
-              </p>
+          <div className="container-custom max-w-2xl text-center">
+            <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6">STAY UPDATED</h2>
+            <p className="text-lg text-text-secondary mb-8">
+              Get notified when new versions are released and features are added
+            </p>
+            <div className="max-w-md mx-auto">
+              <NewsletterForm variant="inline" placeholder="your@email.com" />
             </div>
+            <p className="text-sm text-text-tertiary mt-6">
+              We respect your privacy. Unsubscribe anytime. See our{' '}
+              <Link href="/privacy/" className={link}>
+                Privacy Policy
+              </Link>
+              .
+            </p>
           </div>
         </section>
       </main>
