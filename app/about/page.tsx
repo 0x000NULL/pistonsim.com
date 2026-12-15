@@ -110,9 +110,9 @@ export default function About(): React.ReactElement {
                   engine sound.
                 </ListItem>
                 <ListItem>
-                  Unlike 1-D gas-dynamics codes such as GT-POWER or Ricardo WAVE, PISTON does not
-                  simulate gas exchange (no valve flow, blowdown or ram effects), so it can&apos;t
-                  tune intake runners or exhaust headers. It is free.
+                  Unlike 1-D gas-dynamics codes such as GT-POWER or WAVE, PISTON does not simulate
+                  gas exchange (no valve flow, blowdown or ram effects), so it can&apos;t tune
+                  intake runners or exhaust headers. It is free.
                 </ListItem>
               </ul>
               <Link href="/vs/" className={linkClass}>
