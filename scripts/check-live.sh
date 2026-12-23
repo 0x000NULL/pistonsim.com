@@ -79,14 +79,14 @@ if get200 "$SITE/robots.txt"; then
   fi
 fi
 
-# the release files lib/release.ts names, which must carry X-Robots-Tag: noindex
+# the release files lib/release.ts names, which must be gone while the download is down
 version=$(sed -n "s/^  version: '\(.*\)',$/\1/p" lib/release.ts)
 files=$(sed -n "s/^    name: '\(.*\)',$/\1/p" lib/release.ts)
 [ -n "$version" ] && [ -n "$files" ] || fail 'cannot read the release version and file names from lib/release.ts'
 for f in $files; do
-  get200 "$SITE/downloads/$version/$f" -I || continue
-  header x-robots-tag | grep -qi noindex && pass "/downloads/$version/$f is sent X-Robots-Tag: noindex" ||
-    fail "/downloads/$version/$f is sent no X-Robots-Tag: noindex"
+  get "$SITE/downloads/$version/$f" -I || continue
+  [ "$code" = 404 ] && pass "/downloads/$version/$f is 404" ||
+    fail "/downloads/$version/$f answered $code, not 404"
 done
 
 if get200 "$SITE/.well-known/security.txt"; then

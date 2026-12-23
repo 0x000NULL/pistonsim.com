@@ -12,11 +12,9 @@ import {
   accuracy,
   accuracyCsvUrl,
   definition,
-  downloadUrl,
   freeAnswer,
   platformLine,
   release,
-  sizeMB,
 } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 
@@ -190,8 +188,6 @@ describe('the shared nodes', () => {
       operatingSystem: 'Windows (64-bit)',
       softwareVersion: release.version,
       datePublished: release.date,
-      downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
-      fileSize: `${sizeMB(release.installer)}MB`,
       releaseNotes: `${SITE}/changelog/${release.version.replace(/\./g, '-')}/#v${release.version}`,
       isAccessibleForFree: true,
       offers: { price: '0', priceCurrency: 'USD' },

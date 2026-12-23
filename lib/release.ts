@@ -36,6 +36,9 @@ export const release = {
   contents: { engines: 32, parts: 267, fuels: 15, dieselEngines: 3 },
 } as const
 
+/** Shown wherever the files were linked while they are not served. */
+export const downloadNote = 'The download is down for now. A signed version is coming.'
+
 /** Site-relative URL of a release file */
 export function downloadUrl(file: ReleaseFile): string {
   return `/downloads/${release.version}/${file.name}`

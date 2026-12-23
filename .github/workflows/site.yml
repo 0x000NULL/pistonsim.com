@@ -44,6 +44,7 @@ jobs:
           zip=$(sed -n "s/^    name: '\(.*\.zip\)',$/\1/p" lib/release.ts)
           [ -n "$version" ] && [ -n "$zip" ] || { echo '::error::no release version or ZIP name in lib/release.ts'; exit 1; }
           pkg="public/downloads/$version/$zip"
+          [ -d public/downloads ] || { echo '::notice::the download is down, so there is no release ZIP to check'; exit 0; }
           unzip -p "$pkg" "${zip%.zip}/docs/validation/accuracy.generated.md" |
             node scripts/release-facts.mjs --version "$version" --check lib/accuracy.generated.json ||
             { echo "::error::lib/accuracy.generated.json does not match the accuracy report in $pkg"; exit 1; }

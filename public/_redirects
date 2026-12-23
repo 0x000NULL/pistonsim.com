@@ -11,11 +11,3 @@
 /downloads /download/ 301
 /downloads/ /download/ 301
 /downloads/0.1.0-alpha/ /download/ 301
-
-# Stable links to the current release's files. 302, not 301, so "latest" can move at the next
-# release. Change these lines with lib/release.ts (__tests__/redirects.test.ts checks them) and
-# never touch the files in a version folder.
-/downloads/latest/PISTON-win64.exe /downloads/0.1.0-alpha/PISTON-0.1.0-alpha-win64.exe 302
-/downloads/latest/PISTON-win64.exe.sha256 /downloads/0.1.0-alpha/PISTON-0.1.0-alpha-win64.exe.sha256 302
-/downloads/latest/PISTON-win64.zip /downloads/0.1.0-alpha/PISTON-0.1.0-alpha-win64.zip 302
-/downloads/latest/PISTON-win64.zip.sha256 /downloads/0.1.0-alpha/PISTON-0.1.0-alpha-win64.zip.sha256 302

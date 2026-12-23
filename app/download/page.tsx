@@ -6,9 +6,8 @@ import { FaCheckCircle, FaExclamationTriangle, FaCog, FaBook } from 'react-icons
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import DownloadButton from '@/components/DownloadButton'
 import Card from '@/components/Card'
-import { definition, downloadUrl, platformLine, release } from '@/lib/release'
+import { definition, downloadNote, platformLine, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 
 const codeClass = 'text-accent-tertiary bg-background-secondary px-2 py-1'
@@ -39,11 +38,9 @@ export default function DownloadPage(): React.ReactElement {
               download (<code className="text-accent-tertiary">EULA.md</code>).
             </p>
 
-            {/* Download Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <DownloadButton file={release.installer} size="lg" />
-              <DownloadButton file={release.portable} size="lg" variant="secondary" />
-            </div>
+            <p className="border-2 border-dashed border-accent-primary p-6 mb-8 text-lg font-bold">
+              {downloadNote}
+            </p>
 
             <p className="text-sm text-text-tertiary">
               Version {release.version} • Released {release.date} • 64-bit Windows only •{' '}
@@ -265,11 +262,6 @@ export default function DownloadPage(): React.ReactElement {
                   <li key={f.name} className="border-2 border-dashed border-border p-4">
                     <p className="font-mono text-sm mb-1">{f.name}</p>
                     <p className="font-mono text-xs text-accent-tertiary break-all">{f.sha256}</p>
-                    <p className="text-xs text-text-tertiary mt-1">
-                      <a href={`${downloadUrl(f)}.sha256`} className={linkClass}>
-                        {f.name}.sha256
-                      </a>
-                    </p>
                   </li>
                 ))}
               </ul>

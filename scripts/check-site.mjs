@@ -365,13 +365,13 @@ for (const f of pages)
   for (const m of read(f).matchAll(/<(script|iframe|img|video|audio|source)\b[^>]*\ssrc="(https:\/\/[^/"]+)/g))
     if (!allows(DIRS[m[1]], m[2])) add('CSP', `out/${f}`, `${DIRS[m[1]]} blocks ${m[2]}`)
 
-// ---- 5. the checksums shown on /download/ belong to the files served
+// ---- 5. the checksums shown on /download/ belong to the files served, when any are served
 const sums = new Map(outFiles.filter((f) => f.startsWith('downloads/') && !f.endsWith('.sha256'))
   .map((f) => [createHash('sha256').update(readFileSync(join(OUT, f))).digest('hex'), f]))
 for (const f of outFiles.filter((f) => f.endsWith('.sha256')))
   if (!sums.has(read(f).slice(0, 64))) add('DOWNLOADS', `out/${f}`, 'does not match the file next to it')
 for (const h of new Set(visibleText(read('download/index.html')).match(/\b[a-f0-9]{64}\b/g) ?? []))
-  if (!sums.has(h)) add('DOWNLOADS', 'out/download/index.html', `shows SHA-256 ${h.slice(0, 12)}... of no served file`)
+  if (sums.size && !sums.has(h)) add('DOWNLOADS', 'out/download/index.html', `shows SHA-256 ${h.slice(0, 12)}... of no served file`)
 
 // ---- report
 const byRule = {}

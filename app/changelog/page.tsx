@@ -4,7 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import NewsletterForm from '@/components/NewsletterForm'
 import StructuredData from '@/components/StructuredData'
-import { accuracy, downloadUrl, release, sizeMB } from '@/lib/release'
+import { accuracy, downloadNote, release, sizeMB } from '@/lib/release'
 import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 const link = 'text-accent-primary hover:text-accent-tertiary underline'
@@ -82,13 +82,11 @@ export default function ChangelogPage(): React.ReactElement {
             </p>
 
             <h3 className="font-mono text-lg font-bold mb-3">Downloads</h3>
+            <p className="text-text-secondary mb-3">{downloadNote}</p>
             <ul className="space-y-3 text-text-secondary mb-6">
               {files.map((f) => (
                 <li key={f.name}>
-                  <a href={downloadUrl(f)} className={link}>
-                    {f.label}
-                  </a>{' '}
-                  ({f.name}, {sizeMB(f)} MB)
+                  {f.label} ({f.name}, {sizeMB(f)} MB)
                   <br />
                   SHA-256: <code className="text-accent-tertiary break-all">{f.sha256}</code>
                 </li>

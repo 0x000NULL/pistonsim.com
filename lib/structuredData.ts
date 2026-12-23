@@ -6,9 +6,7 @@ import {
   accuracyCsvUrl,
   accuracyParagraph,
   definition,
-  downloadUrl,
   release,
-  sizeMB,
 } from './release'
 
 /**
@@ -133,9 +131,6 @@ const software: Node = {
   storageRequirements: 'About 20 MB installed',
   softwareVersion: release.version,
   datePublished: release.date,
-  downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
-  fileSize: `${sizeMB(release.installer)}MB`,
-  installUrl: `${SITE}/download/`,
   // the release's own notes page, /changelog/0-1-0-alpha/ for 0.1.0-alpha
   releaseNotes: `${SITE}/changelog/${release.version.replace(/\./g, '-')}/#v${release.version}`,
   license: `${SITE}/license/`,
