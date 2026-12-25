@@ -2,7 +2,7 @@
 
 This guide explains the step-by-step process PISTON uses to simulate engine performance, helping you understand what happens behind the scenes and how to optimize your configurations for accurate results.
 
-> **What release 0.1.0-alpha simulates.** This guide describes the four-stroke process in general terms, including physics the release does not simulate. In 0.1.0-alpha, gas exchange is not simulated: there is no valve flow, no blowdown and no in-cycle ram, pressure-wave or exhaust-tuning effect. Volumetric efficiency comes from a calibrated correlation, the cycle runs single-zone, friction is the Chen–Flynn FMEP correlation with no per-component breakdown, and accessory loads cover only the oil and water pumps. [Known limitations](../physics/limitations.md) is the authoritative list.
+> **What release 0.2.1-alpha simulates.** This guide describes the four-stroke process in general terms, including physics the release does not simulate. In 0.2.1-alpha, gas exchange is not simulated: there is no valve flow, no blowdown and no in-cycle ram, pressure-wave or exhaust-tuning effect. Volumetric efficiency comes from a calibrated correlation, the cycle runs single-zone, friction is the Chen–Flynn FMEP correlation with no per-component breakdown, and accessory loads cover only the oil and water pumps. [Known limitations](../physics/limitations.md) is the authoritative list.
 
 ## Simulation Overview
 

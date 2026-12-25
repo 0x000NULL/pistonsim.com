@@ -17,7 +17,7 @@ export interface DocPage {
 }
 
 /** When the docs pages last changed: their sitemap date and TechArticle dateModified */
-export const DOCS_MODIFIED = '2026-12-14'
+export const DOCS_MODIFIED = '2026-12-24'
 
 /** Every docs page, in reading order; the previous and next links follow it */
 export const DOC_PAGES: DocPage[] = [

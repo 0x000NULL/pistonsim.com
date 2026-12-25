@@ -464,8 +464,8 @@ export default function AccuracyPage(): React.ReactElement {
               <p>
                 The {measured} measured references also have a{' '}
                 <code className={code}>validate-dyno</code> command, which checks the configuration
-                against the digitized GM dyno chart point by point. It runs at the chart&apos;s own
-                conditions, so its figures will not match the table&apos;s row.
+                against the maker&apos;s digitized chart point by point. It runs at the chart&apos;s
+                own conditions, so its figures will not match the table&apos;s row.
               </p>
             </div>
           </section>

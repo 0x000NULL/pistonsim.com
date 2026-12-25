@@ -4,7 +4,7 @@ import {
   accuracyCsvUrl,
   accuracyParagraph,
   definition,
-  downloadNote,
+  downloadUrl,
   freeAnswer,
   platformLine,
   release,
@@ -48,9 +48,8 @@ export function GET(): Response {
     freeAnswer,
     accuracyParagraph,
     '## Download',
-    downloadNote,
     [release.installer, release.portable]
-      .map((f) => `- ${f.label}: ${sizeMB(f)} MB, SHA-256 ${f.sha256}`)
+      .map((f) => `- [${f.label}](${SITE}${downloadUrl(f)}): ${sizeMB(f)} MB, SHA-256 ${f.sha256}`)
       .join('\n'),
     '## Pages',
     PAGES.map(([path, label]) => `- [${label}](${SITE}${path})`).join('\n'),

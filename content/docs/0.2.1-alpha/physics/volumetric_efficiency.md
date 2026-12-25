@@ -43,12 +43,27 @@ ivar         = intake valve area / bore area          (area ratio, both per cyli
 veFromValves = 0.68 + (ivar - 0.15) * (0.95 - 0.68) / (0.30 - 0.15),  clamped [0.55, 0.98]
 camFactor    = clamp((intake_cam_duration_deg - 180) / 100, 0, 1)
 
-peakVE   = veFromValves + camFactor*0.02 + (multi-valve ? 0.02 : 0)
+peakVE   = veFromValves + camFactor*0.02
            - (exhaust/intake area ratio < 0.70 ? (0.70 - ratio)*0.10 : 0),  clamped [0.55, 0.98]
 minVE    = 0.40 + ivar,                                       clamped [0.35, 0.70]
-peakRPM  = idle + (redline - idle) * (0.50 + camFactor*0.18 + (multi-valve ? 0.05 : 0))
-rpmRange = (redline - idle) * (0.50 + (multi-valve ? 0.10 : 0))
+peakRPM  = idle + (redline - idle) * (0.50 + camFactor*0.18)
+rpmRange = (redline - idle) * 0.50
 ```
+
+**There is no valve-count term, deliberately.** Through 0.1.0-alpha the
+correlation also handed every engine with more than two valves `+0.02` peak VE, a peak `0.05`
+of the band later and a curve `0.10` of the band wider. None of the three was cited, and the
+physics they stood for is already in the model twice: `ivar` is the *total* intake valve
+area, so a multi-valve head's extra area raises `peakVE` through it; and the inlet-Mach limit
+below takes `A_i` over every valve. The bonuses counted valve count a third time, which the
+measurement showed directly: the four-valve engines' VE stayed within 2-5% of its peak all
+the way to redline, the fleet's flattest curves, and they were its worst over-predictors.
+They were removed on that argument and then measured. Two-valve engines are bit-identical,
+four-valve curves now roll off in the same band as two-valve ones, and the count of engines
+whose simulated peak sits at the end of the sweep fell from six to the three VTEC engines,
+whose remaining flatness comes from the high cam's duration term instead. The exact
+before/after figures are in the landing commit's message and the golden files; the current
+fleet figure is in the generated report.
 
 ### Switching cams
 
@@ -124,6 +139,16 @@ clamp over whole rev ranges for four engines, rising monotonically with speed in
 falling, with a 74% discontinuity at the F20C's VTEC switch. That defect is fixed and pinned
 dead by `tests/core/engine/airpath/test_IntakeVEFleet.cpp`.
 
+The model runs the intake cam the valvetrain reports at each speed
+(`VVTAwareVEStrategy::activeIntakeCam`): the active lobe at its effective lift, with peak
+lift at that lobe's own centerline **less** the phase offset. On a VTEC engine the low lobe
+therefore sits at its own centerline; earlier, both lobes ran at the config's, which
+is the high cam's. The centerline is degrees ATDC, so a
+larger one is later, and the offset is + = advance, the convention `ValveTrainSystem` and the
+wave model's `activeWaveCam` use. Earlier the offset was added, which retarded a
+phased engine's cam by the advance its schedule or ECU map asked for. The model has no exhaust
+cam, so exhaust phasing reaches only the overlap and residual path.
+
 What remains is a curve with a believable shape and a level well below physical: roughly
 0.50-0.58 across the fleet, against a real 0.7-1.05. The model's claim is bounded to
 the shape alone, because that is all that reaches the answer (see the
@@ -139,11 +164,43 @@ attribution, per engine and speed, is reproducible from
 - **The rest is genuinely flow and timing**: a late IVC on long-duration cams traps a cylinder
   that has already risen well off BDC, and with no ram or inertia term the model cannot keep
   filling against it the way a real engine does at speed. That is the part a momentum term
-  would address, and it is filed as open work.
-- Worth noticing across models: this intake model already believes in charge heating and lands
-  in the 330-380 K band a warm engine really runs, while the thermodynamic cycle it feeds still
-  starts compression at intake temperature. The two halves disagree about the same charge by
-  60-100 K. That disagreement is also filed, from the cycle's side.
+  would address, and it is still open work.
+- Worth noticing across models: this intake model already believed in charge heating and landed
+  in the 330-380 K band a warm engine really runs, while the thermodynamic cycle it feeds started
+  compression at intake temperature -- the two halves disagreed about the same charge by
+  60-100 K. That is now closed from the cycle's side: the cycle now mixes the residual in at
+  its own exhaust temperature and starts compression in the same band.
+
+**Most of that level deficit was a manifold-pressure bug, now fixed.** Every figure
+above was measured with the model's throttle solve collapsed: `IntakeSystem::manifoldPressure`
+updated its bisection bounds twice per iteration and returned 0.65 of ambient at every speed
+and throttle, and the throttle's open area fell to zero past about 53 degrees. With both fixed
+(the area now follows Heywood 1988 eq. 7.4), WOT manifold pressure sits within a few percent
+of ambient and the raw level across the fleet's shipped configs, at 2000 rpm, 4500 rpm and
+redline, rises to roughly 0.73-0.91 (`piston_tests "[.throttle_map]"` prints it). The
+thermal-versus-flow attribution above was not re-run at the corrected pressure. None of this
+changes the decision to take shape only from this model; because the blend normalises the
+curve, the fix moved production torque by under one percent.
+
+**The manifold pressure is self-consistent with the model's own demand.** The
+throttle used to be sized for a literal 0.85 VE at ambient density. The static pass now
+solves for the pressure at which the throttle passes exactly the fresh charge the intake event
+traps at that pressure, times the cylinders and the cycle rate. The throttle's unchoked flow
+is the compressible relation, Heywood (1988) App. C eq. (C.8), continuous through choke into
+eq. (C.9); the incompressible orifice relation it replaced was not monotone in downstream
+pressure, so a self-consistent solve near choke had no root. At wide-open throttle the
+model's own VE sits close to the old guess, so the change moved the raw curve by about a
+tenth of a point and production torque by hundredths of a percent.
+
+**The throttle's discharge coefficient is an assumption, not a sourced curve.**
+`ThrottleBody::calculateDischargeCoeff` ramps Cd from 0.3 at a crack to a peak near 0.95 and
+0.9 at wide-open throttle, on the geometric open area of Heywood eq. (7.4). No free source was
+found giving a measured butterfly Cd against angle referenced to that area. Production runs
+the 1D model at wide-open throttle only, so what matters is the wide-open value; `piston_tests
+"[.throttle_cd_sensitivity]"` replaces it with 0.7 and 1.0 and prints the effect. Across the
+shipped configs the raw 1D VE moves by up to about 1.6 points over that range, largest on the
+pushrod V8s at redline where the throttle drop is greatest, and its shape ratio -- the part
+the normalised blend passes on -- by a similar amount.
 
 **The 1D model does not choke at high RPM.** It cannot be the source of a breathing limit,
 which is why the limit below is a separate term.
@@ -151,10 +208,18 @@ which is why the limit below is a separate term.
 It reaches the answer as a **relative deviation about a hard-coded constant**:
 
 ```
-normalisedRaw = rawVE(rpm) / rawPeakVE           // rawPeakVE scanned over the rev range
+normalisedRaw = rawVE(rpm) / rawPeakVE[lobe]     // per lobe, scanned over the rev range
 deviation     = normalisedRaw - 0.85             // 0.85 is a literal in the source
 result        = base + base * deviation * physicsBlendFactor
 ```
+
+`rawPeakVE[lobe]` is the raw curve's peak with the active lobe running and **no phase
+offset**: the cam that lobe's empirical base describes. One lobe's deviation
+therefore depends on its own raw curve alone, and cam phasing, from a schedule or an ECU map
+alike, reaches VE as a departure from the unphased reference, whenever the offset is set. It
+used to be one peak over the running cam, both lobes and any scheduled phasing included, so a
+change to a VTEC engine's low lobe moved its high-cam VE, and a phased engine's peak already
+contained its advance.
 
 `physicsBlendFactor` defaults to **0.20**. Subtracting a constant discards the 1D model's
 absolute level and keeps only its shape; the blend factor then scales what remains down to a
@@ -213,7 +278,7 @@ through one presence-gated mechanism. The keys, all optional, all under `valvetr
 | Key | Shape | Meaning |
 |---|---|---|
 | `intake_valve_lift_mm` / `exhaust_valve_lift_mm` | scalar | Peak lift, mm **at the valve** (rocker applied). Replaces the `0.28·D` synthesis. |
-| `intake_lift_profile` / `exhaust_lift_profile` | `[[angle_deg, lift_mm], …]` | Full lobe, **lobe-relative** angles (0 = peak lift); positioned by `intake_centerline_deg` + VVT phasing. Wins over the scalar. |
+| `intake_lift_profile` / `exhaust_lift_profile` | `[[angle_deg, lift_mm], …]` | Full lobe, **lobe-relative** angles (0 = peak lift); positioned at `intake_centerline_deg`, moved earlier by a VVT advance. Wins over the scalar. |
 | `head_flow` | `{"test_pressure_inH2O": 28.0, "intake": [[lift_mm, cfm], …], "exhaust": […]}` | Flow-bench curve, CFM per cylinder's port(s). Converted to a `Cd(L/D)` model at the bench depression (`ρ = 1.204 kg/m³` assumed); an explicit `cd_table` wins over it. |
 
 Malformed data never fails a load: the adapter validates each table and falls back to the
@@ -250,6 +315,26 @@ alive).
 Configs without any of these keys execute the pre-existing expressions token-for-token —
 bit-identical, asserted by tests with exact `==` comparison, not a tolerance.
 
+## The wave-model shape (built, not installed)
+
+There is a second form of this strategy: the correlation's `peakVE` for
+the declared cam, as the **level**, times the one-dimensional wave model's VE curve for the
+active cam, normalised by the declared cam's own peak, as the **shape**
+(`VVTAwareVEStrategy::setWaveShape`, `gasexchange::WaveVEShape`).
+
+On that path nothing else multiplies the result:
+
+- **The Gaussian's shape.** Only its peak value survives, as the level.
+- **The VVT multiplier.** The wave solve runs the phased or switched cam.
+- **The blended 1D deviation.** The wave curve replaces it.
+- **The inlet-Mach limit.** The wave model's valve is a compressible orifice that chokes.
+
+`DynoEngineAdapter` builds that shape for every config with intake runner geometry and **does
+not install it**. Wired in and measured, the shape turned out to be normalised by the wave
+model's over-range tuned peak, so on four-valve OHC and ITB engines it depresses
+the whole low-speed curve. The S54 lost roughly 40% of its low-speed torque. Everything
+above therefore still describes what runs.
+
 ## What is not modelled
 
 - **No valve-float or valvetrain-dynamics limit.** The inlet-Mach limit above ends the curve
@@ -267,15 +352,15 @@ bit-identical, asserted by tests with exact `==` comparison, not a tolerance.
 - **The restriction does no pumping work.** VE now reaches the cylinder — it sets the pressure
   at IVC, and trapped mass follows from it — but the intake leg of the P—V trace is still held
   at manifold pressure, so throttling and breathing losses do not appear as pumping work.
-  They enter only through the separate PMEP term. See [`limitations.md`](limitations.md).
+  They enter only through the separate PMEP term, a published correlation in manifold
+  pressure, piston speed and valve size. See [`limitations.md`](limitations.md).
 
 ## Other VE calculations in the tree
 
-Two more independent VE models exist and do not agree with the one above. Neither feeds the cycle:
+One more independent VE model exists and does not agree with the one above. It does not feed
+the cycle. (A second, `BSFCCalculator::estimateVE`, was a parabola with its own high-speed
+roll-off; it was deleted when BSFC moved onto the fuel the cycle meters.)
 
-- `BSFCCalculator::estimateVE` — a parabola, `peakVE × (1 − 0.5·((rpm−peakRPM)/peakRPM)²)` clamped
-  to `[0.3, 1.0]`, used for the fuel-flow and BSFC figures in every report. It has a high-RPM
-  rolloff the cycle's VE does not.
 - `VolumetricEfficiency::evaluateGaussianCurve` — the built-in Gaussian used only when
   `initializeIntegratedPhysics` throws and the adapter falls back. Its parameters come from
   `OttoCycleConfigBuilder`, a near-duplicate of the correlation above that additionally applies a

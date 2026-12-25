@@ -44,28 +44,30 @@ const articles: HelpArticle[] = [
     solution: (
       <div className="space-y-3">
         <p className="text-text-secondary">
-          PISTON is not yet code-signed, so Windows warns about it; see{' '}
+          PISTON is signed, but Windows can still warn about a release that few people have
+          downloaded yet. See the{' '}
           <Link href="/download/" className={linkClass}>
-            /download/
+            download page
           </Link>
           .
         </p>
         <p className="text-text-secondary">If you choose to proceed:</p>
         <ol className="list-decimal list-inside space-y-2 text-text-secondary ml-4">
           <li>
-            Check the file&apos;s SHA-256 checksum against the one on the{' '}
+            Check the file&apos;s signature and SHA-256 checksum as the{' '}
             <Link href="/download/#verify" className={linkClass}>
               download page
-            </Link>
+            </Link>{' '}
+            shows
           </li>
           <li>Click "More info" in the SmartScreen dialog</li>
           <li>Click the "Run anyway" button that appears</li>
         </ol>
         <div className="bg-background-secondary border-l-4 border-accent-primary p-4 mt-4">
           <p className="text-sm text-text-tertiary">
-            <strong>Other prompts:</strong> the installer&apos;s permission prompt shows "Unknown
-            publisher". On PCs with Smart App Control turned on, Windows blocks unsigned apps with
-            no override, so PISTON can&apos;t run there while it is unsigned.
+            <strong>Other prompts:</strong> the installer&apos;s permission prompt names Ethan
+            Aldrich as the publisher. If it says "Unknown publisher", choose No and download the
+            file again. PISTON has not been tested yet on a PC with Smart App Control turned on.
           </p>
         </div>
       </div>
@@ -265,8 +267,9 @@ const articles: HelpArticle[] = [
             <code className={codeClass}>bin\</code>.
           </li>
           <li>
-            <strong>Smart App Control:</strong> if Windows says Smart App Control blocked PISTON, it
-            can&apos;t run on that PC while it is unsigned. See{' '}
+            <strong>Smart App Control:</strong> 0.1.0-alpha was unsigned, so Windows blocked it. Use
+            the current release, which is signed. If Windows blocks that too, email
+            support@pistonsim.com. See{' '}
             <Link href="/faq/#safe-download" className={linkClass}>
               Is PISTON safe to download?
             </Link>

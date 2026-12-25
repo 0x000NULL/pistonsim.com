@@ -6,9 +6,9 @@ This page is the developer-oriented entry point to PISTON's in-cylinder thermody
 
 PISTON ships several layers of in-cylinder thermodynamics:
 
-- The **production path** is the **detailed cycle** (`DetailedCycleSimulation`): Wiebe combustion + Woschni heat transfer + variable gamma + integrated VE. This is what `piston simulate`/`run` execute and what the reproducible accuracy report covers — see [`../validation/accuracy.generated.md`](../validation/accuracy.generated.md), which the release's validation tool generates. Companion assumptions: [`otto_cycle_assumptions.md`](otto_cycle_assumptions.md).
+- The **production path** is the **detailed cycle** (`DetailedCycleSimulation`): Wiebe combustion + Woschni heat transfer + working-fluid properties from composition + integrated VE. This is what `piston simulate`/`run` execute and what the reproducible accuracy report covers — see [`../validation/accuracy.generated.md`](../validation/accuracy.generated.md), which the release's validation tool generates. Companion assumptions: [`otto_cycle_assumptions.md`](otto_cycle_assumptions.md).
 - The **analytical Otto cycle** (`src/core/engine/thermodynamics/OttoCycle.h`, selected by passing `useDetailedCycle=false`) is retained ONLY as a labeled dev-only comparison; it overpredicts and is never a user default.
-- The **burned/unburned-zone solver** (`TwoZoneSolver`) is implemented but **not enabled even in the production detailed path** (`DetailedCycleSimulation::useTwoZone` defaults `false`): it is implemented-not-validated, and enabling it would require re-validating the accuracy bands. The NASA-polynomial mixture properties are likewise not used by the production cycle (§5). The knock integral is live: it selects knock-limited timing at every production operating point (§5).
+- The **burned/unburned-zone solver** (`TwoZoneSolver`) is implemented but **not enabled even in the production detailed path** (`DetailedCycleSimulation::useTwoZone` defaults `false`): it is implemented-not-validated, and enabling it would require re-validating the accuracy bands. The NASA-polynomial species data now set the production cycle's working-fluid properties (§5); the burned/unburned-zone solver's own property path remains opt-in.
 
 This document is a reference, not a tutorial. For the user-facing view (which model PISTON picks at runtime, what knobs are exposed in the JSON), see [`../user_guide/physics_models.md`](../user_guide/physics_models.md). For the textbook citations behind each correlation, see [`references.md`](references.md).
 
@@ -153,7 +153,7 @@ f_motion = 1 + k_s · (SR − SR_ref) + k_t · (TR − TR_ref)
 
 ---
 
-## 3. Burned/unburned-zone combustion model (off in 0.1.0-alpha)
+## 3. Burned/unburned-zone combustion model (off in 0.2.1-alpha)
 
 This solver is implemented but off: `useTwoZone` defaults `false`, and no shipped engine configuration enables it. The model in `TwoZoneSolver.h` (with state in `TwoZoneState.h`, calculator helpers in `TwoZoneCalculator.h`, and thermodynamic primitives in `TwoZoneThermo.h`) replaces the single-zone treatment with a burned / unburned partition that shares pressure but tracks distinct zone temperatures. It would give knock prediction its own end-gas (unburned-zone) temperature history; the production cycle instead computes that temperature with a fixed γ (§5).
 
@@ -277,44 +277,49 @@ The analytical Otto baseline is **adiabatic** — no Woschni term is applied. Wo
 
 ## 5. Real-gas / mixture properties
 
-`NASAPolynomials.h`, `MixtureProperties.h`, and `UnburnedGasProperties.h` provide temperature-dependent specific heats and a dissociation-aware mixture state, for callers that want to escape the constant-`γ` assumption.
-
-**Almost nothing calls them.** This section used to say they are "consumed by `DetailedCycleSimulation` and by parts of the burned/unburned-zone path". In fact `NASAPolynomials` and `MixtureProperties` are not referenced by `DetailedCycleSimulation` at all, and `UnburnedGasProperties` is constructed only inside the `useTwoZone` branch — which defaults **false**, and which no shipped engine configuration enables. What the production cycle actually uses for `γ` is the two-point linear fit below.
-
-The analytical Otto baseline does not use them either — its `cp`, `cv`, and `γ` are constants. This is the dominant single source of peak-pressure error at high compression ratios; see [`otto_cycle_assumptions.md`](otto_cycle_assumptions.md) §1 for the magnitude.
+`NASAPolynomials.h` holds NASA 7-coefficient species fits: N2 from Burcat's database, O2,
+CO2, H2O, CO and H2 matching GRI-Mech 3.0's thermo file. `test_GasPropertyData.cpp` holds them
+to the NIST-JANAF tabulation (Chase 1998): N2 and CO2 within 0.3%, H2O within 2% (the GRI
+high-range H2O fit runs 1-2% high above 1500 K, kept visible rather than refitted).
+`MixtureProperties.h` builds complete-combustion product compositions from them, including CO
+and H2 when rich. `UnburnedGasProperties.h` serves the burned/unburned-zone branch; it used to carry its own
+copies of the low-range coefficients, with two N2 exponents transcribed a decade off, and now
+reads the shared tables.
 
 ### Specific-heat ratio
 
-`DetailedCycleSimulation::gammaOfT` is a **two-point linear fit**, not a correlation taken
-from a source:
+**The production cycle's working fluid comes from composition** (`CycleGasModel`):
 
-```
-γ(T) = 1.4 − 5e-5 (T − 300),   clamped to [1.2, 1.4]
-```
+- **unburned:** air (O2 + 3.76 N2, argon lumped into N2) and fuel vapour at the cycle's
+  equivalence ratio, plus the residual mass fraction as combustion products;
+- **burned:** the complete-combustion products at that equivalence ratio;
+- **blend:** `cv` and `R` both linear in mass fractions, so the working fluid at mass fraction
+  burned `x_b` is exactly `(1 − x_b)·unburned + x_b·burned`, each with its own gas constant.
 
-**Provenance.** The anchors are air near 300 K (γ about 1.40) and combustion products near
-2500 K (γ about 1.29); the straight line between them is the whole model. It is not a fit to
-tabulated data, it carries no species dependence, and it does not distinguish fresh charge
-from products.
+Through 0.1.0-alpha the whole charge was treated as air, `γ(T) = 1.4 − 5e-5 (T − 300)` clamped to
+[1.2, 1.4] with `R_AIR`: a two-point line between air near 300 K and products near 2500 K,
+carrying no species dependence. It overstated γ at every stage -- a fuel–air charge is about
+1.35 cold, products about 1.25 at 2500 K -- and a higher γ is a more efficient cycle, so it
+inflated indicated work fleet-wide. `useMixtureProperties = false` restores it for A/B
+comparison only; it is not a supported configuration.
 
-**Validity range.** Reasonable through compression and early expansion. It is weakest exactly
-where the cycle is most sensitive: near peak temperature the real γ of burned gas falls below
-1.25 through dissociation, and the lower clamp at 1.2 pins it there instead of following it
-down. Gated by `enableVariableGamma`, which defaults **true** — this is the shipped path.
+**What is left out, stated:** dissociation (it would lower peak temperature and γ further);
+the sensible-energy difference between reactants and products away from the reference
+temperature, which the lower-heating-value heat release neglects; real-gas effects. Fuel-vapour
+cp comes from each fuel's `FuelVaporThermo` fit, held at its 1000 K value above that because a
+single-zone model evaluates the unburned share at the mean gas temperature, a state fuel vapour
+never reaches. The iso-octane fit runs 12-16% below the NIST reference; fuel vapour
+is a few percent of the charge by mass, so that is about 1.5% of the unburned mixture's cp.
 
 Two further fixed values sit alongside it:
 
 - **Burned-zone offset.** The burned/unburned-zone branch uses `gammaOfT(T_b) − 0.05`, clamped to
-  `[1.15, 1.35]`. The 0.05 is a magic offset with no stated basis, and it appears twice, once
-  in compression and once in expansion. It is dormant in shipped configurations: `useTwoZone`
-  defaults **false** and no engine JSON enables it.
+  `[1.15, 1.35]` -- the old air line with a magic offset. It is dormant in shipped
+  configurations: `useTwoZone` defaults **false** and no engine JSON enables it.
 - **Knock-integral γ.** The unburned-gas temperature driving the Livengood–Wu integral is
-  computed as `T_u = T_ivc (P / P_ivc)^((γ−1)/γ)` with γ **hard-coded at 1.35**, not with
-  `gammaOfT`. Unlike the burned/unburned-zone branch, this one is live: it selects knock-limited timing at
-  every production operating point.
-
-Replacing the linear fit with a `cp(T)` polynomial for the burned zone would move the golden
-values and the fleet figure, and is deliberately not attempted here.
+  computed as `T_u = T_ivc (P / P_ivc)^((γ−1)/γ)` with γ **hard-coded at 1.35**, not with the
+  unburned mixture's own γ. Unlike the burned/unburned-zone branch, this one is live: it selects
+  knock-limited timing at every production operating point.
 
 ### What the burned/unburned-zone model would add
 
@@ -330,7 +335,7 @@ values and the fleet figure, and is deliberately not attempted here.
 
 - Wiebe-function progressive heat release (§2)
 - Woschni / Hohenberg / Annand wall heat transfer (§4)
-- Variable-`γ` via the linear `gammaOfT` fit, not the NASA-polynomial mixture model (§5)
+- Working-fluid properties from composition via `CycleGasModel`, from the NASA species data (§5)
 - Incomplete-combustion modeling
 - Optional burned/unburned-zone solver (§3; off in every shipped configuration)
 

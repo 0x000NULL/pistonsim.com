@@ -35,7 +35,7 @@ export default function ExampleReportPage(): React.ReactElement {
   const [header, ...rows] = report.curve
   return (
     <>
-      <StructuredData data={pageGraph(PATH, { name: H1, dateModified: '2026-12-14' })} />
+      <StructuredData data={pageGraph(PATH, { name: H1, dateModified: '2026-12-24' })} />
       <Header />
       <main id="main-content" tabIndex={-1} className="focus:outline-none min-h-screen pt-24">
         <div className="container-custom mx-auto max-w-5xl px-4 py-16 space-y-16">

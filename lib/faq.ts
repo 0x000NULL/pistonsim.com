@@ -47,7 +47,7 @@ export const faqData: FAQItem[] = [
     category: 'Getting PISTON',
     question: 'Is PISTON safe to download? Why does Windows warn me?',
     answer:
-      'PISTON makes no network connections and sends no data. It isn\'t code-signed yet, so Windows SmartScreen shows "Windows protected your PC" (choose More info, then Run anyway), and the installer\'s permission prompt shows "Unknown publisher". On PCs with Smart App Control turned on, Windows blocks unsigned apps with no override, so PISTON can\'t run there while it is unsigned. Download it only from pistonsim.com and check the SHA-256 checksum on the download page. If your browser or antivirus says the file is dangerous, don\'t open it; email support@pistonsim.com with the exact message.',
+      'PISTON makes no network connections and sends no data. The programs and the installer are signed, and Windows shows the signer as Ethan Aldrich. The release is still new, so Windows SmartScreen may show "Windows protected your PC" (choose More info, then Run anyway). It has not been tested yet on a PC with Smart App Control turned on. Download it only from pistonsim.com and check the signature and the SHA-256 checksum as the download page shows. If your browser or antivirus says the file is dangerous, don\'t open it; email support@pistonsim.com with the exact message.',
     link: { href: '/download/', label: 'Download page and checksums' },
   },
   {

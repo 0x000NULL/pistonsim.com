@@ -15,7 +15,7 @@ A simulated dynamometer pull that turns an engine description into power and tor
 _Avoid_: dyno test, dyno run
 
 **Release**:
-A numbered, dated version of PISTON published on /download/, such as 0.1.0-alpha.
+A numbered, dated version of PISTON published on /download/, such as 0.2.1-alpha.
 _Avoid_: build, drop
 
 **Release package**:

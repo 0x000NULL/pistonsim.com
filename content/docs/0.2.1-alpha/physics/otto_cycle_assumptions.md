@@ -1,6 +1,6 @@
 # Otto Cycle Model - Assumptions and Limitations
 
-> **Status in release 0.1.0-alpha.** This page documents the analytical Otto-cycle baseline, which is a deterministic baseline for unit tests only. Every result PISTON reports comes from the detailed cycle, which adds the Wiebe combustion, Woschni heat transfer, temperature-dependent γ and Chen–Flynn friction that this baseline leaves out. See [Known limitations](limitations.md) and [the thermodynamic models](thermodynamics.md).
+> **Status in release 0.2.1-alpha.** This page documents the analytical Otto-cycle baseline, which is a deterministic baseline for unit tests only. Every result PISTON reports comes from the detailed cycle, which adds the Wiebe combustion, Woschni heat transfer, temperature-dependent γ and Chen–Flynn friction that this baseline leaves out. See [Known limitations](limitations.md) and [the thermodynamic models](thermodynamics.md).
 
 ---
 

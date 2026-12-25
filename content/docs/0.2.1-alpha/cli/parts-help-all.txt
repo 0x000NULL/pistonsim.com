@@ -64,6 +64,10 @@ OPTIONS:
                               ratio 
           --sc-drive-ratio FLOAT 
                               Supercharger pulley ratio (default: midpoint of the part's range) 
+          --sc-bypass-psi FLOAT 
+                              Supercharger boost limit at WOT [psi gauge], 1-40, as a 
+                              boost-referenced bypass would impose (default: none -- a stock 
+                              blower's bypass is closed at WOT, so the drive ratio sets boost) 
           --allow-cylinder-change 
                               Permit a block or crank with a different cylinder count 
           --dry-run           Print the key changes and write nothing 

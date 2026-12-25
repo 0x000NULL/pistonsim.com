@@ -5,7 +5,7 @@ import { accuracyParagraph, definition, freeAnswer, PUBLISHER, release } from '@
 describe('fixed site texts', () => {
   it('builds the definition from the release', () => {
     expect(definition).toBe(
-      'PISTON is a free, physics-based engine simulator and virtual dyno for 64-bit Windows. Describe an engine, run a simulated dyno pull, and get power and torque curves. It is an early alpha (v0.1.0, released 2026-09-23).'
+      'PISTON is a free, physics-based engine simulator and virtual dyno for 64-bit Windows. Describe an engine, run a simulated dyno pull, and get power and torque curves. It is an early alpha (v0.2.1, released 2026-12-24).'
     )
   })
 
@@ -17,12 +17,12 @@ describe('fixed site texts', () => {
 
   it('builds the accuracy paragraph from the accuracy figures', () => {
     expect(accuracyParagraph).toBe(
-      "For release 0.1.0-alpha, PISTON's simulated peak power differs from the reference figure by 9.8% on average across 22 engines, and peak torque by 8.7%. Individual engines range from 16% under to 36% over. The comparison covers peak values at wide-open throttle only. Two references are GM dyno charts (LS3 and LT4) digitized from published images; the other 20 are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified."
+      "For release 0.2.1-alpha, PISTON's simulated peak power differs from the reference figure by 8.7% on average across 22 engines, and peak torque by 4.4%. Individual engines range from 21% under to 34% over. The comparison covers peak values at wide-open throttle only. Three references are the makers' own charts (GM for the LS3 and LT4, Honda for the K20A Type R) digitized from published images; the other 19 are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified."
     )
   })
 
   it('names the publisher', () => {
     expect(PUBLISHER).toBe('Fimil, Inc.')
-    expect(release.version).toBe('0.1.0-alpha')
+    expect(release.version).toBe('0.2.1-alpha')
   })
 })

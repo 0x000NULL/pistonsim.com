@@ -50,6 +50,11 @@ Alternate slider-crank derivation. Cited from [`crank_slider_kinematics.md`](cra
 
 Turbocharger map and shaft-dynamics reference. Cited from [`limitations.md`](limitations.md) under the forced-induction partial-implementation caveats.
 
+### Bucknell, J.R. (2011), US Patent 8,069,664 B2
+"Integrated inlet and bypass throttle for positive-displacement supercharged engines". Assignee GM Global Technology Operations. https://patents.google.com/patent/US8069664B2/en (accessed 2026-10-01).
+
+Describes the bypass of a positive-displacement supercharger as fully open at deceleration and part throttle and "fully closed so that the supercharger is pumping full pressurized flow into the engine" at wide-open throttle (description of FIG. 5). Cited from `Supercharger.h` and [`limitations.md`](limitations.md): it is why the model applies no bypass cap at WOT.
+
 ---
 
 ## 2. Combustion models — papers
@@ -84,7 +89,7 @@ Convective + radiation heat-flux correlation implemented as `annandHeatFlux` in 
 
 ## 4. Knock prediction — papers
 
-The two integrals composed in `KnockModel.h` and `KnockPredictor.h`. These are *only* on the available-but-not-default path: the validated Otto baseline does not feed them, so downstream consumers that rely on the baseline see a heuristic CR + octane knock margin rather than a predictive integral ([`limitations.md`](limitations.md), [`thermodynamics.md`](thermodynamics.md) §3).
+The two integrals composed in `KnockModel.h` and `KnockPredictor.h`, and the limit the knock-limited spark search retards to. The integral runs on the production (detailed-cycle) path, where it sets knock-limited spark advance at every operating point; only the analytical Otto baseline, which exists for unit tests, does not feed it ([`limitations.md`](limitations.md), [`thermodynamics.md`](thermodynamics.md) §3).
 
 ### Livengood, J.C. & Wu, P.C. (1955)
 "Correlation of Autoignition Phenomena in Internal Combustion Engines and Rapid Compression Machines." *Symposium (International) on Combustion* 5(1), 347–356.
@@ -96,6 +101,11 @@ The autoignition integral `∫(1/τ) dθ → 1` evaluated against unburned-zone 
 
 The induction-time correlation `τ = A · (ON/100)^B · (P/P_ref)^n · exp(Ea/(R·T))`. Implemented as `DouaudEyzatDelay` in `KnockModel.h` and reproduced (so the lightweight predictor is dependency-free) in `KnockPredictor.cpp`.
 
+### Ling, Z., Slaymaker, J., Zhou, Z., Yang, Y., Brear, M.J., Leone, T.G., Anderson, J.E. & Shelby, M.H. (2024)
+"Impact of octane numbers on combustion performance and driving cycle fuel consumption of turbocharged direct-injection spark-ignition engine." *Fuel* 374, 132287. doi:10.1016/j.fuel.2024.132287 (open access, CC BY-NC-ND; accepted manuscript at hdl.handle.net/11343/349584).
+
+The combustion-phasing stop the knock-limited spark search retards to (`KnockConfig::maxCA50_deg_ATDC`): combustion retard in that study's 2.3 L turbocharged DI engine was limited so that CA50 did not exceed 30 CAD aTDC at normal intake temperature (35 CAD at high intake temperature), with fuel enrichment used to hold exhaust temperature below 930 °C once CA50 reached the limit. Taken as the latest usable phasing -- a published operating limit from one engine study, not a universal stability law. Access note: the publisher page and the repository both refused automated retrieval (HTTP 403 / bot protection) on 2026-09-24, so the limit was taken from the article's indexed text and should be confirmed against the full text when it is next read by hand.
+
 ---
 
 ## 5. Slider-crank kinematics & force analysis — papers
@@ -106,7 +116,7 @@ No additional SAE entries. The slider-crank chain in `SliderCrankKinematics.h` a
 
 ## 6. Friction — papers
 
-The validated friction baseline is Chen–Flynn (`ChenFlynnFrictionModel.h`); the enhanced `FrictionModel.h` adds Vogel viscosity, oil thermal feedback, and crank-angle-resolved ring/skirt friction on top. The papers below are catalogued so the four-term Chen–Flynn baseline and the layer-3 ring/skirt and valvetrain submodels each have a citation entry.
+The validated friction baseline is Chen–Flynn (`ChenFlynnFrictionModel.h`); the enhanced `FrictionModel.h` adds Vogel viscosity and oil thermal feedback on top. The papers below are catalogued so the four-term Chen–Flynn baseline and the valvetrain discussion each have a citation entry.
 
 ### Chen, S.K. & Flynn, P.F. (1965)
 "Development of a Single Cylinder Compression Ignition Research Engine." *SAE Technical Paper* 650733.
@@ -116,22 +126,42 @@ The `FMEP = A + B · Pmax + C · Cm + D · Cm²` correlation implemented in `Che
 ### Patton, K.J., Nitschke, R.G. & Heywood, J.B. (1989)
 "Development and Evaluation of a Friction Model for Spark-Ignition Engines." *SAE Technical Paper* 890836.
 
-Patton–Nitschke–Heywood (PNH) component-level friction model. Referenced from [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) §7.1 as a comparison alternative — not implemented in PISTON.
+Patton–Nitschke–Heywood (PNH) component-level friction model. Referenced from [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) §7.1 as a comparison alternative; its mechanical friction terms are not implemented in PISTON. Its **gas-exchange (pumping) terms are** the production pumping loss (`PumpingLossModel.h`), with the valve constant of Sandoval (2002) below; read second-hand from Sandoval's reproduction.
 
 ### Sandoval, D. & Heywood, J.B. (2003)
 "An Improved Friction Model for Spark-Ignition Engines." *SAE Technical Paper* 2003-01-0725.
 
-A more-accurate-than-Chen–Flynn alternative SI friction model. Referenced from [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) as an upgrade path; not implemented in PISTON.
+A more-accurate-than-Chen–Flynn alternative SI friction model. Referenced from [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) as an upgrade path; the model itself is not implemented in PISTON. Its **viscosity scaling** is: the enhanced `FrictionModel.h` scales the hydrodynamic (speed-linear) Chen–Flynn term by `(μ/μ_ref)^0.5` and leaves the speed-squared and boundary terms unscaled, as this paper does. The detail is read from the companion thesis below.
+
+### Sandoval, D. (2002)
+"An Improved Friction Model for Spark Ignition Engines." S.B. thesis, Department of Mechanical Engineering, MIT (supervisor J. B. Heywood). https://pdfs.semanticscholar.org/bfbf/1944c9a8d568a994082b40109ec8c3fe65ea.pdf (accessed 2026-09-30).
+
+The thesis behind SAE 2003-01-0725. Used for: eq. 3–4, the scaling `sqrt(μ(T)/μ_0(T_0))` on hydrodynamic terms, referenced to the 10W-30 at 90 °C (10.6 cSt) of the Patton–Nitschke–Heywood data (§3.2); §3.2 and eq. 7.b, that the speed-squared turbulent-dissipation term is not scaled; eq. 5 and Appendix A.2, the Vogel form `ν = k·exp(θ1/(θ2 + T))` and its coefficients for twelve oils, taken from Taylor et al. (1994). Consumed by `FrictionModel.h` and `OilGradeLibrary.h` ([`mechanical.md`](mechanical.md) §6).
+
+Also used for the pumping loss: §3.3.6, eqs. 12–13, `pmep_i = (p_a − p_i) + C_v (p_i/p_a)² S_p²/(n_v² r_i⁴)` and `pmep_e = 0.178 (p_i/p_a · S_p)² + C_v (p_i/p_a)² S_p²/(n_v² r_e⁴)` in kPa, with `r` the valve-to-bore diameter ratio (Appendix A.1); the exhaust-system term "derived to measure typical production engine systems"; and the valve constant `C_v = 3.0×10⁻³ kPa·s²/m²`, revised from Patton's diesel-based 4.12×10⁻³ on SI motoring results ("Modifications"). §4.7 and Fig. 4-14 compare the sum with measured pumping losses of a 6.8 L V10 against manifold pressure at 1000–3000 rpm. Consumed by `PumpingLossModel.h`. Above atmospheric manifold pressure, outside that comparison, PISTON does not apply the `(p_i/p_a)²` factors as published but extends each term by the quasi-steady orifice relation `Δp = ṁ²/(2ρ C_d² A²)`; that extension is a derivation, not part of the source.
+
+### Taylor, R.I., Brown, M.A., Thompson, D.M. & Bell, J.C. (1994)
+"The Influence of Lubricant Rheology on Friction in the Piston Ring-Pack." *SAE Technical Paper* 941981.
+
+Original source of the per-oil Vogel coefficients in `OilGradeLibrary.h`, read second-hand from Sandoval (2002) Appendix A.2.
+
+### Incropera, F.P. & DeWitt, D.P. *Fundamentals of Heat and Mass Transfer*, Table A.5
+Thermophysical properties of saturated liquids, "Engine oil (unused)". Used for the oil specific heat, 2.161 kJ/(kg·K) at 360 K (`FrictionConfig::oilSpecificHeat`), which sets only the oil warm-up time constant. The value was read from a reproduction of the table (Engineering ToolBox, "Engine Oil - Density and Specific Heat vs. Temperature", accessed 2026-10-01), consistent with the Table A.5 density a published course solution uses at 333 K.
+
+### Williams, J.A. (1994)
+*Engineering Tribology.* Oxford University Press, p. 241.
+
+Cited by Sandoval (2002) for the square-root viscosity scaling of hydrodynamic friction; read second-hand.
 
 ### Tian, T. (2002)
 "Dynamic Behaviors of Piston Rings and Their Practical Impact." *SAE Technical Paper* 2002-01-0483.
 
-Piston-ring dynamics. Informs the layer-3 ring/skirt sub-model in `FrictionModel.h` ([`mechanical.md`](mechanical.md) §6).
+Piston-ring dynamics. It was listed for a crank-angle ring/skirt sub-model in `FrictionModel.h` that cited no value from it; that sub-model was removed, and no code cites this paper.
 
 ### Ma, M.T. et al. (1997)
 "Analysis of Lubrication and Friction for a Complete Piston-Ring Pack with an Improved Oil Availability Model." *SAE Technical Paper* 970836.
 
-Piston-ring lubrication. Same layer-3 ring/skirt source as Tian (2002).
+Piston-ring lubrication. Listed with Tian (2002) for the same removed sub-model; no code cites it.
 
 ### Teodorescu, M. et al. (2002)
 "Experimental Investigation of Engine Valve Train Friction." *SAE Technical Paper* 2002-01-0484.
@@ -149,7 +179,7 @@ Comparison of Chen–Flynn / Rezeka–Henein / Bishop friction models. Reference
 Multi-cylinder diesel-engine friction. Referenced from [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) for the diesel coefficient ranges.
 
 ### Vogel viscosity equation
-Empirical relation `μ(T) = A_v · exp(B_v / (T − C_v))`. Consumed by `OilProperties` (default SAE 10W-40) and by the `OilGradeLibrary.h` static lookup of Vogel coefficients for ten SAE grades ([`mechanical.md`](mechanical.md) §6, §7). Treated as a standard textbook correlation; no single primary citation — Heywood (1988) Chapter 13 and Stone (2012) Chapter 9 both reproduce it.
+Empirical relation `μ(T) = A_v · exp(B_v / (T − C_v))` (Vogel, *Physikalische Zeitschrift* 22, 1921). Consumed by `OilProperties` (default: the SAE 10W-30 of Taylor et al. 1994) and by the `OilGradeLibrary.h` lookup of twelve oils ([`mechanical.md`](mechanical.md) §6). The form, and each oil's coefficients, are those of Sandoval (2002) eq. 5 and Appendix A.2. The source gives kinematic viscosity; the conversion to dynamic viscosity uses a production 10W-30's density, 0.8552 g/ml at 15.6 °C by ASTM D4052 (ExxonMobil, Mobil 1 10W-30 product data sheet, https://www.mobil.com/en/lubricants/for-personal-vehicles/our-products/products/mobil-1-10w-30, accessed 2026-10-01), which cancels in the friction scaling.
 
 ---
 
@@ -179,11 +209,11 @@ The following table is the lookup developers want when answering "which paper do
 | `TwoZoneSolver.h`, `TwoZoneState.h`, `TwoZoneCalculator.h`, `TwoZoneThermo.h` | Heywood (1988) §9.2.3; Ferguson & Kirkpatrick (2015) Ch. 8 | [`thermodynamics.md`](thermodynamics.md) §3 |
 | `HeatTransfer.h` | Woschni (1967) SAE 670931; Heywood (1988) Ch. 12 | [`thermodynamics.md`](thermodynamics.md) §4 |
 | `EnhancedHeatTransfer.h` | Woschni (1967) SAE 670931; Hohenberg (1979) SAE 790825; Annand (1963) Proc. IMechE 177(1) | [`thermodynamics.md`](thermodynamics.md) §4 |
-| `KnockModel.h`, `KnockPredictor.h` | Livengood & Wu (1955); Douaud & Eyzat (1978) SAE 780080; Heywood (1988) Ch. 9 | [`thermodynamics.md`](thermodynamics.md) §3, [`limitations.md`](limitations.md) |
+| `KnockModel.h`, `KnockPredictor.h` | Livengood & Wu (1955); Douaud & Eyzat (1978) SAE 780080; Heywood (1988) Ch. 9; Ling et al. (2024) Fuel 374 132287 (phasing stop) | [`thermodynamics.md`](thermodynamics.md) §3, [`limitations.md`](limitations.md) |
 | `SliderCrankKinematics.h` | Heywood (1988) §2.3 Eqs. 2.7–2.12; Norton (2011) | [`mechanical.md`](mechanical.md) §2, [`crank_slider_kinematics.md`](crank_slider_kinematics.md) |
 | `ForceAnalysis.h` | Heywood (1988) §2.3.3, §2.4 | [`mechanical.md`](mechanical.md) §3, [`force_analysis.md`](force_analysis.md) |
 | `ChenFlynnFrictionModel.h` | Chen & Flynn (1965) SAE 650733 | [`mechanical.md`](mechanical.md) §5, [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md) |
-| `FrictionModel.h` (layers 1–4) | Vogel viscosity (Heywood Ch. 13); Tian (2002) SAE 2002-01-0483; Ma et al. (1997) SAE 970836; Teodorescu et al. (2002) SAE 2002-01-0484 | [`mechanical.md`](mechanical.md) §6 |
+| `FrictionModel.h` (layers 1–2) | Sandoval (2002); Taylor et al. (1994) SAE 941981; Vogel (1921); Incropera & DeWitt Table A.5 (oil cp) | [`mechanical.md`](mechanical.md) §6 |
 | `OilGradeLibrary.h`, `OilProperties` | Vogel viscosity equation; SAE J300 grade definitions (industry-standard) | [`mechanical.md`](mechanical.md) §6, §7 |
 | `Turbocharger.h`, `CompressorMap.h` | Watson & Janota (1982) | [`limitations.md`](limitations.md) (forced-induction partials) |
 | `EnvironmentalCorrection.h` (`src/dyno/`) | SAE J1349; DIN 70020 | §7 above |

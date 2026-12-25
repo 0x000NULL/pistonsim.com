@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0-alpha",
-  "generated": "2026-09-23",
+  "version": "0.2.1-alpha",
+  "generated": "2026-12-25",
   "engines": 22,
   "method": {
     "correction": "SAE J1349",
@@ -15,37 +15,37 @@
     {
       "metric": "MAPE",
       "population": "all 22",
-      "power": 9.8,
-      "torque": 8.7
+      "power": 8.7,
+      "torque": 4.4
     },
     {
       "metric": "RMSE",
       "population": "all 22",
-      "power": 13.3,
-      "torque": 11.2
+      "power": 11.4,
+      "torque": 5.3
     },
     {
       "metric": "MAPE",
       "population": "NA only, 19",
-      "power": 10.6,
+      "power": 8.3,
       "torque": null
     },
     {
       "metric": "RMSE",
       "population": "NA only, 19",
-      "power": 14.1,
+      "power": 11.1,
       "torque": null
     },
     {
       "metric": "MAPE",
-      "population": "measured-curve refs, 2",
-      "power": 7,
+      "population": "measured-curve refs, 3",
+      "power": 6.6,
       "torque": null
     },
     {
       "metric": "MAPE",
-      "population": "published-peak refs, 20",
-      "power": 10.1,
+      "population": "published-peak refs, 19",
+      "power": 9.1,
       "torque": null
     }
   ],
@@ -55,11 +55,11 @@
       "aspiration": "NA",
       "reference": "measured",
       "realHp": 430,
-      "simHp": 373,
-      "hpError": -13.2,
+      "simHp": 395,
+      "hpError": -8.2,
       "realTq": 425,
-      "simTq": 432,
-      "tqError": 1.7,
+      "simTq": 422,
+      "tqError": -0.7,
       "peakAtRedline": false
     },
     {
@@ -67,11 +67,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 460,
-      "simHp": 451,
-      "hpError": -1.9,
+      "simHp": 432,
+      "hpError": -6,
       "realTq": 420,
-      "simTq": 379,
-      "tqError": -9.7,
+      "simTq": 384,
+      "tqError": -8.6,
       "peakAtRedline": false
     },
     {
@@ -79,11 +79,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 350,
-      "simHp": 316,
-      "hpError": -9.7,
+      "simHp": 336,
+      "hpError": -3.9,
       "realTq": 345,
-      "simTq": 382,
-      "tqError": 10.6,
+      "simTq": 372,
+      "tqError": 7.8,
       "peakAtRedline": false
     },
     {
@@ -91,11 +91,11 @@
       "aspiration": "SC",
       "reference": "measured",
       "realHp": 650,
-      "simHp": 655,
-      "hpError": 0.8,
+      "simHp": 593,
+      "hpError": -8.8,
       "realTq": 650,
-      "simTq": 693,
-      "tqError": 6.6,
+      "simTq": 589,
+      "tqError": -9.3,
       "peakAtRedline": false
     },
     {
@@ -103,11 +103,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 345,
-      "simHp": 313,
-      "hpError": -9.2,
+      "simHp": 332,
+      "hpError": -3.9,
       "realTq": 375,
-      "simTq": 366,
-      "tqError": -2.3,
+      "simTq": 362,
+      "tqError": -3.5,
       "peakAtRedline": false
     },
     {
@@ -115,11 +115,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 300,
-      "simHp": 306,
-      "hpError": 1.9,
+      "simHp": 278,
+      "hpError": -7.4,
       "realTq": 310,
-      "simTq": 294,
-      "tqError": -5.3,
+      "simTq": 285,
+      "tqError": -8,
       "peakAtRedline": true
     },
     {
@@ -127,11 +127,11 @@
       "aspiration": "NA",
       "reference": "historical",
       "realHp": 100,
-      "simHp": 84,
-      "hpError": -16.2,
+      "simHp": 134,
+      "hpError": 34.3,
       "realTq": 180,
-      "simTq": 155,
-      "tqError": -13.8,
+      "simTq": 194,
+      "tqError": 7.8,
       "peakAtRedline": false
     },
     {
@@ -139,11 +139,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 333,
-      "simHp": 407,
-      "hpError": 22.3,
+      "simHp": 312,
+      "hpError": -6.4,
       "realTq": 262,
-      "simTq": 298,
-      "tqError": 13.8,
+      "simTq": 253,
+      "tqError": -3.5,
       "peakAtRedline": false
     },
     {
@@ -151,11 +151,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 220,
-      "simHp": 238,
-      "hpError": 8.2,
+      "simHp": 206,
+      "hpError": -6.2,
       "realTq": 210,
-      "simTq": 217,
-      "tqError": 3.4,
+      "simTq": 203,
+      "tqError": -3.2,
       "peakAtRedline": false
     },
     {
@@ -163,11 +163,11 @@
       "aspiration": "turbo",
       "reference": "published",
       "realHp": 321,
-      "simHp": 337,
-      "hpError": 5,
+      "simHp": 255,
+      "hpError": -20.7,
       "realTq": 315,
-      "simTq": 340,
-      "tqError": 7.9,
+      "simTq": 299,
+      "tqError": -5,
       "peakAtRedline": false
     },
     {
@@ -175,23 +175,23 @@
       "aspiration": "turbo",
       "reference": "published",
       "realHp": 330,
-      "simHp": 359,
-      "hpError": 8.8,
+      "simHp": 315,
+      "hpError": -4.5,
       "realTq": 289,
-      "simTq": 288,
-      "tqError": -0.3,
-      "peakAtRedline": true
+      "simTq": 271,
+      "tqError": -6.2,
+      "peakAtRedline": false
     },
     {
       "engine": "Nissan RB26 NA 2.6L I6",
       "aspiration": "NA",
       "reference": "historical",
       "realHp": 190,
-      "simHp": 206,
-      "hpError": 8.6,
+      "simHp": 186,
+      "hpError": -2.3,
       "realTq": 180,
-      "simTq": 176,
-      "tqError": -2.2,
+      "simTq": 171,
+      "tqError": -5.1,
       "peakAtRedline": false
     },
     {
@@ -199,11 +199,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 145,
-      "simHp": 142,
-      "hpError": -2,
+      "simHp": 151,
+      "hpError": 4,
       "realTq": 152,
-      "simTq": 177,
-      "tqError": 16.5,
+      "simTq": 165,
+      "tqError": 8.4,
       "peakAtRedline": false
     },
     {
@@ -211,23 +211,23 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 200,
-      "simHp": 209,
-      "hpError": 4.6,
+      "simHp": 180,
+      "hpError": -10.2,
       "realTq": 171,
-      "simTq": 176,
-      "tqError": 3.2,
+      "simTq": 168,
+      "tqError": -1.9,
       "peakAtRedline": false
     },
     {
       "engine": "Honda K20A Type R 2.0L I4",
       "aspiration": "NA",
-      "reference": "published",
-      "realHp": 220,
-      "simHp": 238,
-      "hpError": 8.3,
+      "reference": "measured",
+      "realHp": 217,
+      "simHp": 211,
+      "hpError": -2.9,
       "realTq": 152,
-      "simTq": 155,
-      "tqError": 2.1,
+      "simTq": 151,
+      "tqError": -0.7,
       "peakAtRedline": true
     },
     {
@@ -235,11 +235,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 240,
-      "simHp": 315,
-      "hpError": 31.1,
+      "simHp": 254,
+      "hpError": 5.9,
       "realTq": 153,
-      "simTq": 188,
-      "tqError": 22.6,
+      "simTq": 161,
+      "tqError": 5.2,
       "peakAtRedline": true
     },
     {
@@ -247,23 +247,23 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 195,
-      "simHp": 264,
-      "hpError": 35.5,
+      "simHp": 196,
+      "hpError": 0.7,
       "realTq": 130,
-      "simTq": 166,
-      "tqError": 27.9,
-      "peakAtRedline": true
+      "simTq": 138,
+      "tqError": 6.3,
+      "peakAtRedline": false
     },
     {
       "engine": "Honda D16Y8 1.6L I4",
       "aspiration": "NA",
       "reference": "published",
       "realHp": 127,
-      "simHp": 125,
-      "hpError": -1.7,
+      "simHp": 105,
+      "hpError": -17.2,
       "realTq": 107,
-      "simTq": 115,
-      "tqError": 7.5,
+      "simTq": 106,
+      "tqError": -0.5,
       "peakAtRedline": false
     },
     {
@@ -271,11 +271,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 240,
-      "simHp": 229,
-      "hpError": -4.6,
+      "simHp": 204,
+      "hpError": -14.9,
       "realTq": 212,
-      "simTq": 235,
-      "tqError": 11.1,
+      "simTq": 219,
+      "tqError": 3.2,
       "peakAtRedline": false
     },
     {
@@ -283,23 +283,23 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 160,
-      "simHp": 167,
-      "hpError": 4.2,
+      "simHp": 141,
+      "hpError": -11.8,
       "realTq": 115,
-      "simTq": 120,
-      "tqError": 4.3,
-      "peakAtRedline": true
+      "simTq": 113,
+      "tqError": -1.8,
+      "peakAtRedline": false
     },
     {
       "engine": "Nissan KA24DE 2.4L I4",
       "aspiration": "NA",
       "reference": "published",
       "realHp": 155,
-      "simHp": 170,
-      "hpError": 9.7,
+      "simHp": 150,
+      "hpError": -3.2,
       "realTq": 160,
-      "simTq": 170,
-      "tqError": 6.2,
+      "simTq": 160,
+      "tqError": -0.2,
       "peakAtRedline": false
     },
     {
@@ -307,11 +307,11 @@
       "aspiration": "NA",
       "reference": "published",
       "realHp": 130,
-      "simHp": 140,
-      "hpError": 7.6,
+      "simHp": 119,
+      "hpError": -8.8,
       "realTq": 114,
-      "simTq": 129,
-      "tqError": 13.3,
+      "simTq": 115,
+      "tqError": 1.1,
       "peakAtRedline": false
     }
   ]

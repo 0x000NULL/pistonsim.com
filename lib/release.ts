@@ -18,26 +18,23 @@ export interface ReleaseFile {
 }
 
 export const release = {
-  version: '0.1.0-alpha',
-  date: '2026-09-23',
+  version: '0.2.1-alpha',
+  date: '2026-12-24',
   installer: {
     label: 'Windows installer',
-    name: 'PISTON-0.1.0-alpha-win64.exe',
-    bytes: 6523352,
-    sha256: 'd779caa13d3a158777d4f1e04b2711ea311d83453e380724e562359a4e8f6dba',
+    name: 'PISTON-0.2.1-alpha-win64.exe',
+    bytes: 5972792,
+    sha256: 'fc60f1391eadf9f29c3aa818bab2c40783038d6fb50c35a66b86b51fb4bbad4f',
   } satisfies ReleaseFile,
   portable: {
     label: 'Portable ZIP',
-    name: 'PISTON-0.1.0-alpha-win64.zip',
-    bytes: 7593182,
-    sha256: '7bfda6d91cf9d6da4fefe1ff437dac3a4518478c48d164710fafbd6f77eaa784',
+    name: 'PISTON-0.2.1-alpha-win64.zip',
+    bytes: 6868843,
+    sha256: 'ad44db57bdb7ec834be55f06c1f3af98c2dc3746d57be78956f941a0e49a7860',
   } satisfies ReleaseFile,
   /** What the release package bundles: files in data/engines and data/fuels, rows in the parts database */
-  contents: { engines: 32, parts: 267, fuels: 15, dieselEngines: 3 },
+  contents: { engines: 32, parts: 266, fuels: 15, dieselEngines: 3 },
 } as const
-
-/** Shown wherever the files were linked while they are not served. */
-export const downloadNote = 'The download is down for now. A signed version is coming.'
 
 /** Site-relative URL of a release file */
 export function downloadUrl(file: ReleaseFile): string {
@@ -55,13 +52,13 @@ export function sizeMB(file: ReleaseFile): string {
  * unreleased code. Update together with `release` at every release.
  */
 export const accuracy = {
-  generated: '2026-09-23',
+  generated: '2026-12-25',
   engines: 22,
-  powerMape: 9.8, // %, all 22 engines
-  torqueMape: 8.7, // %
-  measuredRefs: 2, // LS3 and LT4: GM dyno charts digitized from published images
-  worstUnder: -16.2, // Ford Flathead 239, peak power
-  worstOver: 35.5, // Honda B18C, peak power
+  powerMape: 8.7, // %, all 22 engines
+  torqueMape: 4.4, // %
+  measuredRefs: 3, // LS3, LT4 and K20A: the makers' own charts digitized from published images
+  worstUnder: -20.7, // Toyota 2JZ-GTE 3.0L I6, peak power
+  worstOver: 34.3, // Ford Flathead V8 239, peak power
 } as const
 
 /** Who publishes PISTON: the publisher, owner and copyright holder named on this site. */
@@ -81,7 +78,7 @@ export const freeAnswer =
   'PISTON is free. The end-user licence shipped with each release lets you install and run it on machines you control for any purpose, including commercial work, with no account and no payment. The source code is proprietary: the licence does not allow redistribution, modification or reverse engineering. Each release is governed by the licence text shipped inside it, and there is no paid tier today.'
 
 /** The one accuracy paragraph, built from `accuracy` so the figures live in one place. */
-export const accuracyParagraph = `For release ${release.version}, PISTON's simulated peak power differs from the reference figure by ${accuracy.powerMape}% on average across ${accuracy.engines} engines, and peak torque by ${accuracy.torqueMape}%. Individual engines range from ${Math.round(-accuracy.worstUnder)}% under to ${Math.round(accuracy.worstOver)}% over. The comparison covers peak values at wide-open throttle only. Two references are GM dyno charts (LS3 and LT4) digitized from published images; the other ${accuracy.engines - accuracy.measuredRefs} are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified.`
+export const accuracyParagraph = `For release ${release.version}, PISTON's simulated peak power differs from the reference figure by ${accuracy.powerMape}% on average across ${accuracy.engines} engines, and peak torque by ${accuracy.torqueMape}%. Individual engines range from ${Math.round(-accuracy.worstUnder)}% under to ${Math.round(accuracy.worstOver)}% over. The comparison covers peak values at wide-open throttle only. Three references are the makers' own charts (GM for the LS3 and LT4, Honda for the K20A Type R) digitized from published images; the other ${accuracy.engines - accuracy.measuredRefs} are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified.`
 
 /** Platform line shown under download buttons. */
 export const platformLine =

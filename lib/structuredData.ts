@@ -6,7 +6,9 @@ import {
   accuracyCsvUrl,
   accuracyParagraph,
   definition,
+  downloadUrl,
   release,
+  sizeMB,
 } from './release'
 
 /**
@@ -59,6 +61,7 @@ const crumbLabels = {
   '/vs/': 'Compare',
   '/vs/engine-simulator-angethegreat/': 'Engine Simulator',
   '/changelog/': 'Release notes',
+  '/changelog/0-2-1-alpha/': '0.2.1-alpha',
   '/changelog/0-1-0-alpha/': '0.1.0-alpha',
   '/contact/': 'Contact',
   '/terms/': 'Terms of Service',
@@ -131,7 +134,10 @@ const software: Node = {
   storageRequirements: 'About 20 MB installed',
   softwareVersion: release.version,
   datePublished: release.date,
-  // the release's own notes page, /changelog/0-1-0-alpha/ for 0.1.0-alpha
+  downloadUrl: `${SITE}${downloadUrl(release.installer)}`,
+  fileSize: `${sizeMB(release.installer)}MB`,
+  installUrl: `${SITE}/download/`,
+  // the release's own notes page, /changelog/0-2-1-alpha/ for 0.2.1-alpha
   releaseNotes: `${SITE}/changelog/${release.version.replace(/\./g, '-')}/#v${release.version}`,
   license: `${SITE}/license/`,
   isAccessibleForFree: true,

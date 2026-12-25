@@ -8,7 +8,7 @@ It is a CLI-first walkthrough: `piston parts` lists and searches the catalog, an
 
 ## Honest status: what is wired up, and what is not
 
-Before anything else, what works in 0.1.0-alpha:
+Before anything else, what works in 0.2.1-alpha:
 
 - The schema in [`data/database/schema.sql`](../../data/database/schema.sql), the bundled seed data under [`data/database/`](../../data/database/), and the `init_database.bat` initializer beside them are real and produce a usable `piston.db`.
 - The C++ surface in [`src/database/PartsDatabase.h`](../../src/database/PartsDatabase.h) — `getEngineBlocks`, `getCylinderHeads`, `searchParts`, `getCompatibleCylinderHeads`, the insert/update/delete CRUD methods, and `importFromJson` / `exportToJson` (a whole-catalog JSON export that re-imports part for part) — is implemented and exercised by the unit tests.
@@ -19,7 +19,7 @@ The user-facing surfaces now work:
 - **The CLI subcommands are implemented**: `piston parts list -t <type>` (with `-m`/`--model` filters), `piston parts search -q <text>`, `piston parts show -i <id> -t <type>` (`--type` is required — part IDs are per-table), and `piston parts compatible -b <block-id>`. Types are `blocks`, `heads`, `pistons`, `rods`, `cranks`, `cams`, `turbos`, `intakes` and `superchargers`. They query the same database this page documents: the seeded `piston.db` in `data\database\`.
 - **`piston parts apply` writes a build into a config**: `bin\piston.exe parts apply -c data\engines\ls3_stock.json --cam 12 --supercharger 3 -o $HOME\my_build.json` applies the given part ids (any of `--block --head --piston --rod --crank --cam --turbo --supercharger --intake`) through the same transaction as the GUI, prints every key it changes and every assumption it made, and writes the result only if the whole build validates. `--dry-run` prints the changes and writes nothing. Simulate the output like any config.
 - **The GUI panel applies builds to the loaded config**: assemble parts (one per category), press *Apply to Config*, review the preview of every key change, and apply. A camshaft swap visibly moves the simulated curve. Favourites and saved build profiles persist between sessions, in `parts_user.json` in your per-user PISTON config folder.
-- **Superchargers reach the simulation.** Applying a roots or twin-screw unit writes its displacement and a drive ratio (`--sc-drive-ratio`, else the midpoint of the part's pulley range, and the tool says which). Boost is capped at the model's default bypass target, because the catalog carries no boost rating; set `forced_induction.supercharger.bypass_target_psi` for your build. A centrifugal unit follows the model's generic speed-squared boost curve, since the catalog has no compressor maps for them. A build with both a turbo and a supercharger is refused: compound charging is not modelled.
+- **Superchargers reach the simulation.** Applying a roots or twin-screw unit writes its displacement and a drive ratio (`--sc-drive-ratio`, else the midpoint of the part's pulley range, and the tool says which). At wide-open throttle a positive-displacement blower's factory bypass valve is closed, so the boost is whatever the blower delivers against what the engine swallows: the drive ratio sets it, and no limit applies unless you set one. To cap it, as a boost-referenced bypass would, use `--sc-bypass-psi` (1-40 psi) or the boost-limit field in the GUI's apply dialog, which also takes the drive ratio; the tool says which applies. A centrifugal unit is refused: the catalog has no compressor maps for them, and the generic boost curve it used to fall back on was uncited. A build with both a turbo and a supercharger is refused: compound charging is not modelled.
 
 The `sqlite3` recipes below remain useful for ad-hoc queries the CLI does not wrap (custom joins, bulk edits, seeding your own parts), and the C++ `PartsDatabase` API in [`PartsDatabase.h`](../../src/database/PartsDatabase.h) is the surface both front ends sit on.
 
@@ -27,7 +27,7 @@ The `sqlite3` recipes below remain useful for ad-hoc queries the CLI does not wr
 
 ## Who this is for
 
-You are comfortable with SQL and SQLite, you have PISTON 0.1.0-alpha installed or unzipped, and you want to understand the data model well enough to query it directly. You have probably already read [`engine_configuration.md`](engine_configuration.md) and noticed that authoring a JSON config from scratch is a lot of fields — the parts database is the *other* route, where the geometry-side fields fall out of a parts pick rather than being typed by hand.
+You are comfortable with SQL and SQLite, you have PISTON 0.2.1-alpha installed or unzipped, and you want to understand the data model well enough to query it directly. You have probably already read [`engine_configuration.md`](engine_configuration.md) and noticed that authoring a JSON config from scratch is a lot of fields — the parts database is the *other* route, where the geometry-side fields fall out of a parts pick rather than being typed by hand.
 
 If you have never run a sweep, start with [`quickstart.md`](quickstart.md). If you want to author a config without touching the database, [`engine_configuration.md`](engine_configuration.md) is the right page. If you want to know what the simulator does *with* the configuration, [`simulation_workflow.md`](simulation_workflow.md) is next.
 
@@ -158,7 +158,7 @@ When you insert a custom part by SQL, you insert manufacturer and material rows 
 - `exhaust_valve_count` → `valvetrain.exhaust_valves_per_cylinder`.
 - `chamber_type` → maps to `combustion.chamber.shape` (the simulator uses this only as a flow archetype).
 - `combustion_chamber_cc` is the *clearance volume at TDC* that feeds `calculateCompressionRatio`. It is not a direct JSON field — its job is to derive `geometry.compression_ratio`.
-- `flow_data_json` is the head's measured breathing. Applying a head that has it writes `valvetrain.head_flow`, which the simulator reduces to the valve discharge coefficient it breathes through (28 inH2O is assumed; the catalogue does not record the test depression). **Only one catalogued head carries flow data.** Applying any other head changes valve sizes and count only; `parts apply` and the GUI's build preview both say so, and a flow curve left in the config by an earlier head swap is removed rather than carried over as the new head's breathing.
+- `flow_data_json` is the head's measured breathing. Applying a head that has it writes `valvetrain.head_flow`, which the simulator reduces to the valve discharge coefficient it breathes through (28 inH2O is assumed; the catalogue does not record the test depression). **Only a few catalogued heads carry flow data**: the K24A2, the Edelbrock Performer RPM small-block Chrysler head (#60179) and the AFR 227 Race (#1124), the last two from their makers' published 28 inH2O flow charts. Applying any other head changes valve sizes and count only; `parts apply` and the GUI's build preview both say so, and a flow curve left in the config by an earlier head swap is removed rather than carried over as the new head's breathing.
 
 **Where to read more.** [`schema.sql`](../../data/database/schema.sql) lines 137–201; [`engine_configuration.md` § valvetrain](engine_configuration.md) for the JSON destination; [`docs/GAS_DYNAMICS_AND_VE_MODELING.md`](../GAS_DYNAMICS_AND_VE_MODELING.md) for the breathing pipeline.
 
@@ -324,10 +324,10 @@ When you insert a custom part by SQL, you insert manufacturer and material rows 
 | `compressor_housing_ar` | dimensionless | Compressor A/R. |
 | `turbine_inducer` | mm | |
 | `turbine_exducer` | mm | |
-| `turbine_trim` | integer | |
+| `turbine_trim` | percent | Maker's trim, (exducer/inducer)² × 100. |
 | `turbine_housing_ar` | dimensionless | Turbine A/R; maps to `forced_induction.turbo.a_r_ratio`. |
-| `compressor_map_data_json` | TEXT (JSON) | Optional compressor surface — corrected speed lines, pressure ratios, corrected flow, efficiency grid, surge and choke lines. |
-| `turbine_map_data_json` | TEXT (JSON) | Optional turbine map — expansion ratios, corrected flow, efficiency grid. |
+| `compressor_map_data_json` | TEXT (JSON) | Optional compressor map, in the shape `forced_induction.turbo.compressor_map_data` takes: `flow_unit`, optional reference conditions, `speed_lines` of `[corrected_flow, pressure_ratio, efficiency]` points, and `source` / `notes`. The EFR 6758 row carries the map from BorgWarner's data sheet; the other rows have none yet. |
+| `turbine_map_data_json` | TEXT (JSON) | Optional turbine map. Nothing reads it yet, and no row carries one. |
 | `bearing_type` | string | One of `journal`, `ball_bearing`, `ceramic_ball`, `ball`. |
 | `oil_cooled` / `water_cooled` | boolean | |
 | `max_rpm` | integer | Mechanical speed limit; maps to `forced_induction.turbo.max_speed_rpm`. |
@@ -341,9 +341,9 @@ When you insert a custom part by SQL, you insert manufacturer and material rows 
 
 - `turbine_housing_ar` → `forced_induction.turbo.a_r_ratio`.
 - `turbine_inducer` → `forced_induction.turbo.turbine_wheel_diameter_mm`.
-- `turbine_trim` → `forced_induction.turbo.turbine_trim`.
+- `turbine_trim` → `forced_induction.turbo.turbine_trim`, divided by 100: the config takes the fraction (0.77 for a 77 trim).
 - `max_rpm` → `forced_induction.turbo.max_speed_rpm`.
-- `compressor_map_data_json` is the on-disk source of truth for what `forced_induction.turbo.compressor_map` points at — when the parts-to-config bridge writes a JSON file, the compressor map is exported to a CSV alongside it and the path is referenced by the JSON.
+- `compressor_map_data_json` → `forced_induction.turbo.compressor_map_data`, written inline. Applying a turbo always removes the config's previous `compressor_map` and `compressor_map_data`, since they described the turbo being replaced; a row with no map leaves the time-based pull on the model's generic compressor, and the apply notes say which happened. A map shapes the time-based pull (`piston run`); the static sweep does not read one (see [`engine_configuration.md`](engine_configuration.md)).
 
 **Where to read more.** [`schema.sql`](../../data/database/schema.sql) lines 477–540; [`engine_configuration.md` § forced_induction (optional)](engine_configuration.md) for the JSON destination.
 
@@ -386,7 +386,7 @@ When you insert a custom part by SQL, you insert manufacturer and material rows 
 A handful of additional tables live in the schema that you will see in `sqlite3 .tables` output but that are less central to the parts-to-config bridge:
 
 - **`fuels`** ([`schema.sql`](../../data/database/schema.sql) lines 610–641) — a small library of fuels with octane numbers, ethanol content, lower heating value, density, stoichiometric AFR, and laminar flame speed. Maps roughly onto the `fuel` JSON section in [`engine_configuration.md`](engine_configuration.md), with the caveat that the schema stores LHV in MJ/kg while the JSON stores it in J/kg — convert before writing the file.
-- **`superchargers`** (seeded via [`superchargers_data.sql`](../../data/database/superchargers_data.sql)) — fifteen roots, twin-screw and centrifugal units. Listed by `piston parts list -t superchargers`, and applied to a config as described above.
+- **`superchargers`** (seeded via [`superchargers_data.sql`](../../data/database/superchargers_data.sql)) — fifteen roots, twin-screw and centrifugal units. Listed by `piston parts list -t superchargers`; the roots and twin-screw units apply to a config as described above, the centrifugal ones are refused.
 - **`compatibility_rules`** ([`schema.sql`](../../data/database/schema.sql) lines 649–680) — a metadata table for human-readable compatibility rules. The actual checks live in C++ in `CompatibilityChecker`; this table is descriptive rather than executable today.
 - **`saved_configurations`** ([`schema.sql`](../../data/database/schema.sql) lines 687–729) — a place to persist a parts pick (block, head, piston, rod, crank, cam, turbo, manifold, fuel) plus a `custom_params_json` blob. Useful when you want a parts pick to round-trip through the database; not yet wired into the CLI.
 
@@ -636,8 +636,7 @@ Run `CompatibilityChecker::checkFullAssembly` against this set. Assuming it retu
 "mechanical": {
   "piston_mass_kg": 0.425,
   "connecting_rod_mass_kg": 0.620,
-  "reciprocating_mass_fraction": 0.667,
-  "fmep_coefficient": 1.0
+  "reciprocating_mass_fraction": 0.667
 }
 ```
 
@@ -731,7 +730,7 @@ Three columns store curve data as JSON inside the row:
 
 - **`cylinder_heads.flow_data_json`** — `{"intake": [[lift_mm, cfm], …], "exhaust": [[lift_mm, cfm], …]}`. A custom head's flow-bench data goes here.
 - **`camshafts.lift_curve_data_json`** — `{"intake": [[angle_deg, lift_mm], …], "exhaust": [[angle_deg, lift_mm], …]}` from −360 to +360 degrees. A custom cam's per-degree lift profile goes here.
-- **`turbochargers.compressor_map_data_json`** and **`turbine_map_data_json`** — a compressor or turbine surface (corrected speed lines, pressure ratios, corrected flow, efficiency grid, surge / choke lines for compressors).
+- **`turbochargers.compressor_map_data_json`** — a compressor map: `{"flow_unit": "lb_per_min", "speed_lines": [{"speed_rpm": 90000, "points": [[flow, pressure_ratio, efficiency], …]}, …], "source": …, "notes": …}`, optionally with `reference_temperature_K` and `reference_pressure_Pa`. `parts apply` writes it to `forced_induction.turbo.compressor_map_data`, and a malformed map is refused when the config is simulated. `turbine_map_data_json` exists in the schema but nothing reads it.
 
 The schema's `CHECK(json_valid(...))` constraint will reject malformed JSON at insert time. SQLite's `json_valid` returns 1 for any well-formed JSON — it does not validate the *shape* against the structure documented in the schema comments, so a syntactically valid but semantically wrong JSON object will still insert and surface only when something downstream tries to consume it.
 

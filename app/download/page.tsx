@@ -6,8 +6,9 @@ import { FaCheckCircle, FaExclamationTriangle, FaCog, FaBook } from 'react-icons
 import Breadcrumb from '@/components/Breadcrumb'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import DownloadButton from '@/components/DownloadButton'
 import Card from '@/components/Card'
-import { definition, downloadNote, platformLine, release } from '@/lib/release'
+import { definition, downloadUrl, platformLine, PUBLISHER, release } from '@/lib/release'
 import { breadcrumbs } from '@/lib/structuredData'
 
 const codeClass = 'text-accent-tertiary bg-background-secondary px-2 py-1'
@@ -38,9 +39,11 @@ export default function DownloadPage(): React.ReactElement {
               download (<code className="text-accent-tertiary">EULA.md</code>).
             </p>
 
-            <p className="border-2 border-dashed border-accent-primary p-6 mb-8 text-lg font-bold">
-              {downloadNote}
-            </p>
+            {/* Download Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <DownloadButton file={release.installer} size="lg" />
+              <DownloadButton file={release.portable} size="lg" variant="secondary" />
+            </div>
 
             <p className="text-sm text-text-tertiary">
               Version {release.version} • Released {release.date} • 64-bit Windows only •{' '}
@@ -184,7 +187,7 @@ export default function DownloadPage(): React.ReactElement {
         <section id="verify" className="py-20 bg-background-secondary">
           <div className="container-custom max-w-4xl">
             <h2 className="font-mono text-3xl md:text-4xl font-bold mb-6 text-center">
-              THE BINARIES ARE UNSIGNED
+              CHECK YOUR DOWNLOAD
             </h2>
             <div className="space-y-6">
               <div className="p-4 bg-black border-l-4 border-accent-primary text-text-secondary space-y-4">
@@ -193,10 +196,10 @@ export default function DownloadPage(): React.ReactElement {
                   What Windows and your browser may show
                 </h3>
                 <p>
-                  These prompts appear because PISTON is new and not yet code-signed. If your
-                  browser says the file is dangerous or contains a virus, or Windows Security
-                  reports a threat, don&apos;t open it: email support@pistonsim.com with the exact
-                  message.
+                  PISTON {release.version} is signed. The release is still new, so you may see some
+                  of these prompts until more people have downloaded it. If your browser says the
+                  file is dangerous or contains a virus, or Windows Security reports a threat,
+                  don&apos;t open it: email support@pistonsim.com with the exact message.
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
@@ -209,12 +212,14 @@ export default function DownloadPage(): React.ReactElement {
                   </li>
                   <li>
                     <strong>User Account Control:</strong> the installer asks to install into
-                    Program Files and shows &quot;Unknown publisher&quot;. The portable ZIP needs no
-                    admin rights.
+                    Program Files and names Ethan Aldrich as the verified publisher. If it says
+                    &quot;Unknown publisher&quot;, choose No and download the file again. The
+                    portable ZIP needs no admin rights.
                   </li>
                   <li>
-                    <strong>Smart App Control:</strong> if it is on, Windows blocks unsigned apps
-                    with no override, so PISTON can&apos;t run on that PC while it is unsigned.
+                    <strong>Smart App Control:</strong> it blocks unsigned apps, which stopped
+                    0.1.0-alpha. This release is signed, but we have not tested it yet on a PC with
+                    Smart App Control on.
                   </li>
                   <li>
                     <strong>Windows in S mode</strong> runs only Microsoft Store apps.
@@ -244,8 +249,19 @@ export default function DownloadPage(): React.ReactElement {
               </div>
 
               <p className="text-text-secondary">
-                Check the SHA-256 checksum before you run anything: it is the substitute for a
-                signature. In PowerShell, in the folder you downloaded to:
+                Check the installer&apos;s signature before you run it. In PowerShell, in the folder
+                you downloaded to:
+              </p>
+              <code className={blockClass}>
+                {`Get-AuthenticodeSignature .\\${release.installer.name} | Format-List Status, SignerCertificate`}
+              </code>
+              <p className="text-text-secondary">
+                Status must be Valid, and the subject must name Ethan Aldrich, who signs PISTON for{' '}
+                {PUBLISHER} A ZIP file can&apos;t carry a signature, but the programs and DLLs
+                inside it are signed the same way.
+              </p>
+              <p className="text-text-secondary">
+                The SHA-256 checksum tells you that the whole file arrived unchanged:
               </p>
               <code className={blockClass}>
                 {files
@@ -262,6 +278,11 @@ export default function DownloadPage(): React.ReactElement {
                   <li key={f.name} className="border-2 border-dashed border-border p-4">
                     <p className="font-mono text-sm mb-1">{f.name}</p>
                     <p className="font-mono text-xs text-accent-tertiary break-all">{f.sha256}</p>
+                    <p className="text-xs text-text-tertiary mt-1">
+                      <a href={`${downloadUrl(f)}.sha256`} className={linkClass}>
+                        {f.name}.sha256
+                      </a>
+                    </p>
                   </li>
                 ))}
               </ul>

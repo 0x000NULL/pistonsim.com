@@ -5,15 +5,15 @@ import Button from '@/components/Button'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import StructuredData from '@/components/StructuredData'
-import { accuracyParagraph, definition, release } from '@/lib/release'
+import { definition } from '@/lib/release'
 import { pageMetadata } from '@/lib/seo'
 import { breadcrumbs, pageGraph } from '@/lib/structuredData'
 
 const PATH = '/changelog/0-1-0-alpha/'
-// shortcut: these notes read the current release from lib/release.ts, so the build stops once it
-// moves on; copy 0.1.0-alpha's values in here then, or this page would show the new release's
-if (release.version !== '0.1.0-alpha')
-  throw new Error(`${PATH} describes 0.1.0-alpha, but lib/release.ts is now ${release.version}`)
+// Fixed values: lib/release.ts describes the current release, this page describes 0.1.0-alpha
+const release = { version: '0.1.0-alpha', date: '2026-09-23' }
+const accuracyParagraph =
+  "For release 0.1.0-alpha, PISTON's simulated peak power differs from the reference figure by 9.8% on average across 22 engines, and peak torque by 8.7%. Individual engines range from 16% under to 36% over. The comparison covers peak values at wide-open throttle only. Two references are GM dyno charts (LS3 and LT4) digitized from published images; the other 20 are manufacturer ratings or historical estimates. Curve shape and part throttle are not validated, and nothing is certified."
 
 const released = new Date(`${release.date}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric',

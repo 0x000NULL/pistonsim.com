@@ -6,8 +6,8 @@ This page is the developer-oriented entry point to PISTON's mechanical-simulatio
 
 PISTON ships several layers of mechanical simulation, and only a subset is on the validated baseline path:
 
-- The **validated baseline mechanical stack** is `SliderCrankKinematics` → `ForceAnalysis` → `ChenFlynnFrictionModel` (with default coefficients), implemented in `src/core/engine/mechanical/SliderCrankKinematics.h`, `ForceAnalysis.h`, and `ChenFlynnFrictionModel.h`. This is what `piston simulate` runs by default and what the published accuracy figures cover. The geometry and mass inputs come from `GeometryConfig` and `MassProperties`.
-- The **available-but-not-default** mechanical layers — the enhanced `FrictionModel` (Vogel viscosity, oil thermal feedback, crank-angle-resolved ring/skirt friction, FMEP component breakdown), `CranktrainDynamics`, `OilPumpModel`, `AccessoryLoadModel`, `OilGradeLibrary`, and `OilCoolerThermostat` — are implemented in the same source tree but each is gated behind a default-OFF master switch (`FrictionConfig::useDetailedFriction`, `CranktrainDynamicsConfig::enabled`, `OilSystemConfig::enabled`, `AccessoryConfig::enabled`). Switching any of them on changes which simplifications still apply, as documented in [`limitations.md`](limitations.md).
+- The **validated baseline mechanical stack** is `SliderCrankKinematics` → `ForceAnalysis` → `ChenFlynnFrictionModel` (with default coefficients), implemented in `src/core/engine/mechanical/SliderCrankKinematics.h`, `ForceAnalysis.h`, and `ChenFlynnFrictionModel.h`. This is what `piston simulate` runs by default and what the published baseline accuracy figures cover. The geometry and mass inputs come from `GeometryConfig` and `MassProperties`.
+- The **available-but-not-default** mechanical layers — the enhanced `FrictionModel` (Vogel viscosity, oil thermal feedback), `CranktrainDynamics`, `OilPumpModel`, `AccessoryLoadModel`, `OilGradeLibrary`, and `OilCoolerThermostat` — are implemented in the same source tree but each is gated behind a default-OFF master switch (`FrictionConfig::useDetailedFriction`, `CranktrainDynamicsConfig::enabled`, `OilSystemConfig::enabled`, `AccessoryConfig::enabled`). Switching any of them on changes which simplifications still apply, as documented in [`limitations.md`](limitations.md).
 
 This document is a reference, not a tutorial. For derivations, error tables, and validation of the slider-crank chain, see [`crank_slider_kinematics.md`](crank_slider_kinematics.md). For the bearing-load decomposition and the full force-analysis discussion, see [`force_analysis.md`](force_analysis.md). For the Chen–Flynn coefficient catalog and component-percentage breakdowns, see [`chen_flynn_friction_model.md`](chen_flynn_friction_model.md). For the user-facing view (which knobs are exposed in the JSON), see [`../user_guide/physics_models.md`](../user_guide/physics_models.md). For textbook citations, see [`references.md`](references.md).
 
@@ -265,30 +265,32 @@ For the full discussion (per-component percentages, calibration ranges, coeffici
 
 ## 6. Friction — enhanced `FrictionModel`
 
-`FrictionModel` (in `FrictionModel.h`) wraps `ChenFlynnFrictionModel` with four optional phases. Each is gated behind a `FrictionConfig` flag, all default-OFF for bit-exact compatibility with the baseline. When `FrictionConfig::useDetailedFriction = false` (the default), `FrictionModel::calculateFriction` delegates entirely to Chen–Flynn and produces identical numerics.
+`FrictionModel` (in `FrictionModel.h`) wraps `ChenFlynnFrictionModel` with two optional phases. Each is gated behind a `FrictionConfig` flag, all default-OFF for bit-exact compatibility with the baseline. When `FrictionConfig::useDetailedFriction = false` (the default), `FrictionModel::calculateFriction` delegates entirely to Chen–Flynn and produces identical numerics.
 
 ### Layer 1 — Vogel viscosity + selective `κ^α` correction
 
-`OilProperties` (default = SAE 10W-40, reference 363.15 K = 90 °C) parameterizes the Vogel viscosity equation:
+`OilProperties` (default = the SAE 10W-30 of Taylor et al., SAE 941981, reference 363.15 K = 90 °C) parameterizes the Vogel viscosity equation:
 
 ```
 μ(T) = A_v · exp(B_v / (T − C_v))
 ```
 
-| Default | Value |
-| --- | --- |
-| `A_v` | 3.41 × 10⁻⁵ Pa·s |
-| `B_v` | 1157.0 K |
-| `C_v` | 161.0 K |
-| `T_ref` | 363.15 K (90 °C) |
+| Default | Value | Source |
+| --- | --- | --- |
+| `A_v` | 0.1403 cSt × 855.2 kg/m³ = 1.200 × 10⁻⁴ Pa·s | `k` from Sandoval (2002) App. A.2; density of a production 10W-30 at 15.6 °C, 0.8552 g/ml by ASTM D4052 (Mobil 1 10W-30 product data sheet, accessed 2026-10-01) |
+| `B_v` | 869.72 K | `θ1` |
+| `C_v` | 273.15 − 104.4 = 168.75 K | `θ2` |
+| `T_ref` | 363.15 K (90 °C) | the Patton–Nitschke–Heywood reference oil temperature |
 
-The viscosity ratio `κ = μ(T_oil) / μ(T_ref)` is applied selectively to the speed-dependent terms only:
+The viscosity ratio is taken against a **reference oil** (`FrictionConfig::referenceOil`, default the same 10W-30), `κ = μ_oil(T_oil) / μ_ref(T_ref)` (Sandoval 2002, eq. 3), so a thinner oil than the reference lowers friction even at `T_ref`. It scales the hydrodynamic term only:
 
 ```
-FMEP = A + B · Pmax + κ^α · (C · Cm + D · Cm²)
+FMEP = A + B · Pmax + κ^α · C · Cm + D · Cm²
 ```
 
-with `α = FrictionConfig::viscosityExponent` (default `0.5`). The `A` and `B` terms are unchanged because they capture auxiliary and load-dependent losses that are not viscosity-driven in the same sense.
+with `α = FrictionConfig::viscosityExponent` (default `0.5`, Sandoval 2002 eqs. 3–4, after Williams 1994). `A` (boundary/auxiliary), `B · Pmax` (load) and `D · Cm²` (speed-squared turbulent dissipation) are unscaled, following Sandoval's split of friction work into boundary, hydrodynamic and turbulent parts (§3.2, eq. 7.b). Earlier builds scaled the `D · Cm²` term as well. That the cited per-class Chen–Flynn coefficients describe an engine on the reference oil at 90 °C is an assumption no source states; a result simulated with detailed friction on carries a caveat saying so (`ResultCaveats.h`).
+
+**Tested example.** No engine in the release sets this. The test that covers it uses the stock LS3 with `mechanical.detailed_friction.enabled`, `oil_grade: "10W-30"`, the oil system on, oil thermal feedback off (so the fixed sump temperature applies) and `thermal.oil_temperature_K` fixed at 373.15 K. It loads that file the way a user's config is loaded and checks that friction falls as the oil warms and with a thinner grade, and that it changes brake torque on the production adapter path.
 
 ### Layer 2 — Oil thermal feedback
 
@@ -298,55 +300,22 @@ When `FrictionConfig::useOilThermalFeedback = true`, an `OilThermalState` tracks
 m · cp · dT/dt = Q_friction_in − Q_coolant_out − Q_cooler_out
 ```
 
-| Field | Default | Meaning |
-| --- | --- | --- |
-| `oilMass_kg` | 4.0 kg | Sump mass |
-| `oilSpecificHeat` | 2000 J/(kg·K) | Oil cp |
-| `coolantTemp_K` | 363.15 K (90 °C) | Coolant sink temperature |
-| `oilCoolantHTC` | 50 W/K | Oil-to-coolant heat-transfer coefficient |
-| `oilCoolerHTC` | 0 W/K | Oil-cooler HTC (0 ⇒ no cooler) |
-| `frictionHeatFraction` | 0.5 | Fraction of friction power heating the oil |
+| Field | Default | Meaning | Source |
+| --- | --- | --- | --- |
+| `oilMass_kg` | 4.0 kg | Sump mass | Unsourced; sets only the warm-up time constant |
+| `oilSpecificHeat` | 2161 J/(kg·K) | Oil cp | Unused engine oil at 360 K (Incropera & DeWitt, Table A.5); warm-up time constant only |
+| `coolantTemp_K` | 363.15 K (90 °C) | Coolant sink temperature | Unsourced default |
+| `oilCoolantHTC` | 50 W/K | Oil-to-coolant conductance | Unsourced |
+| `oilCoolerHTC` | 0 W/K | Oil-cooler HTC (0 ⇒ no cooler) | — |
+| `frictionHeatFraction` | 0.5 | Fraction of friction power heating the oil | Unsourced |
 
-`FrictionModel::simulateWarmup(inputs, IMEP, T0, maxCycles, tol)` runs the warmup loop from a cold-start temperature to steady state, defaulting to `maxCycles = 5000` and `convergenceTol_K = 0.1` K. The two `updateOilTemperature` overloads accept either the configured `coolantTemp_K` or an explicit override (for coupled-warmup scenarios).
+The balance runs on one cylinder's share: the cycle hands the friction model per-cylinder displacement, so the friction power is per cylinder and the conductances are that cylinder's share of the sump's. Only the steady temperature reaches a result -- a dyno point uses the steady solve below, which reads neither the mass nor the specific heat -- and it rests on the unsourced conductance, heat fraction and coolant temperature, so a result with feedback on carries a caveat naming them.
 
-### Layer 3 — Crank-angle-resolved ring + skirt friction
+`FrictionModel::simulateWarmup(inputs, IMEP, T0, maxCycles, tol)` runs the warmup loop from a cold-start temperature to steady state, defaulting to `maxCycles = 5000` and `convergenceTol_K = 0.1` K; if the cycles run out first it reports `converged = false` (it used to pass on the per-step flag, which trips long before the balance closes). A dyno point is a steady state, so with feedback on the cycle does not step this transient: `OttoCycle::calculateFrictionMetrics` sets the oil to `FrictionModel::solveSteadyOilTemperature(inputs, IMEP)`, the root of the same balance at dT/dt = 0 (found by bisection over the clamp range), for each operating point. The oil-pump and windage terms read that same temperature. Earlier, each friction query advanced the oil by one cycle of heating, so a sweep's torque depended on the order its points were run in. The two `updateOilTemperature` overloads accept either the configured `coolantTemp_K` or an explicit override (for coupled-warmup scenarios).
 
-When `FrictionConfig::useCrankAngleResolved = true`, `calculateCrankAngleFriction(bore, stroke, rodLength, rpm, peakP, T_oil, angleStep_deg)` returns a `std::vector<CrankAngleFriction>` over the full cycle (default 1° step). Each entry carries the Stribeck duty parameter (Hersey number `μN/P`) and a `lubricationRegime` integer:
+### Removed: crank-angle ring/skirt friction and the FMEP breakdown
 
-| `lubricationRegime` | Regime |
-| --- | --- |
-| 0 | Hydrodynamic |
-| 1 | Mixed |
-| 2 | Boundary |
-
-The piston / ring / skirt parameters that drive this calculation are config defaults:
-
-| Field | Default | Meaning |
-| --- | --- | --- |
-| `numRings` | 3 | Number of piston rings |
-| `ringPackWidth` | 0.004 m | Total ring-pack axial width |
-| `ringTension` | 20.0 N/m | Ring tension per unit circumference |
-| `skirtLength` | 0.030 m | Piston-skirt length |
-| `skirtClearance` | 30 × 10⁻⁶ m | Skirt-to-bore clearance |
-| `surfaceRoughness` | 0.4 × 10⁻⁶ m | Composite surface roughness |
-| `boundaryFrictionCoeff` | 0.12 | Boundary lubrication friction coefficient |
-
-`integratePistonFMEP(angleData, bore, stroke)` integrates the per-angle data into a piston FMEP scalar.
-
-### Layer 4 — Component-level FMEP breakdown
-
-`calculateFMEPBreakdown` produces an `FMEPBreakdown` decomposing total FMEP into:
-
-| Component | Source |
-| --- | --- |
-| `pistonRings_Pa` | Layer 3 ring-pack integration |
-| `pistonSkirt_Pa` | Layer 3 skirt integration |
-| `bearings_Pa` | Chen–Flynn residual |
-| `valvetrain_Pa` | Chen–Flynn residual |
-| `auxiliaries_Pa` | Chen–Flynn `A` term |
-| `totalFMEP_Pa` | Sum |
-
-This is the only path that produces a *computed* per-component breakdown; the baseline `ChenFlynnFrictionModel` only carries the four additive Chen–Flynn terms.
+`FrictionModel` used to carry a crank-angle-resolved ring and skirt model (Stribeck regimes over a polytropic pressure estimate) and a component FMEP breakdown that split the remainder 0.6/0.4 between bearings and valvetrain, or 0.5/0.5 and 0.4/0.3/0.3 without the crank-angle model. None of their constants had a source -- ring-pack width and tension, skirt length and clearance, the boundary coefficient, the Stribeck transition points, a fixed compression ratio of 10 and a 0.4 kg reciprocating mass -- and nothing a user could reach read their output: the breakdown's only caller was a hidden diagnostic that used its total. Both were removed, with their config keys (`crank_angle_resolved`, `ring_pack_width`, `ring_tension`), which a config now gets an unknown-key warning for. The diagnostic reads `OttoCycle::getTotalFMEP(rpm)`, the same total.
 
 ---
 
@@ -356,7 +325,7 @@ The oil-system models live in `OilPumpModel.h`, `OilGradeLibrary.h`, `OilCoolerT
 
 ### `OilPumpModel`
 
-A positive-displacement pump with a relief-valve bypass. The header configures:
+A positive-displacement pump with a relief-valve bypass. None of its defaults, nor the windage coefficient below, has a source or describes a particular engine's pump; a result simulated with the oil system on carries a caveat saying so. `OilPumpModel::calculate` returns whole-engine power, and the cycle charges each cylinder its share (earlier, every cylinder was charged the whole engine's pump and windage). The header configures:
 
 | Field | Default | Meaning |
 | --- | --- | --- |
@@ -388,13 +357,13 @@ P_w = windageCoeff · ω³                              // default coeff = 2.3 �
 
 ### `OilGradeLibrary`
 
-`OilGradeLibrary` is a static lookup of Vogel coefficients for ten SAE grades:
+`OilGradeLibrary` is a static lookup of Vogel coefficients for the twelve oils Sandoval (2002) Appendix A.2 tabulates from Taylor et al. (SAE 941981), under the source's own labels:
 
 ```
-0W-16, 0W-20, 5W-20, 5W-30, 5W-40, 10W-30, 10W-40, 15W-40, 15W-50, 20W-50
+0W-40, 5W-20, 5W-40, 10W-30, 10W-50A, 10W-50B, 15W-40A, 15W-40B, 20W-50, SAE10, SAE30, SAE50
 ```
 
-`lookup(grade)` returns `std::optional<OilProperties>` with case-insensitive, whitespace-trimmed, hyphen-optional name normalization. `lookupOrDefault(grade)` falls back to the default `OilProperties` (SAE 10W-40) on miss. All entries are referenced to `T_ref = 363.15 K` (90 °C).
+The source gives `ν [cSt] = k · exp(θ1 / (θ2 + T[°C]))`; the library stores it as `A_v = k · 10⁻⁶ · ρ`, `B_v = θ1`, `C_v = 273.15 − θ2`, with `ρ` = 855.2 kg/m³, a production 10W-30's data-sheet density at 15.6 °C, for every grade and every temperature. It cancels in the friction scaling and reaches only the pump's leakage term. `lookup(grade)` returns `std::optional<OilProperties>` with case-insensitive, whitespace-trimmed, hyphen-optional name normalization; a grade the source does not list returns `nullopt` rather than an approximation, and `lookupOrDefault(grade)` falls back to the default (the 10W-30). Each entry's 100 °C viscosity is checked against its SAE J300 band; all fall inside except the source's 15W-40A, which sits in the SAE 30 band and is kept as stated.
 
 ### `OilCoolerThermostat`
 

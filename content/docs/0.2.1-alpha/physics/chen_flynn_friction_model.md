@@ -584,14 +584,30 @@ Where the exponent 0.5 represents the square-root dependency for hydrodynamic fr
 
 Two kinds of set exist in the code, and they are labeled honestly:
 
-**The legacy tuned default** (`gasoline_performance`, used by every config that sets no
-`mechanical.friction_class`): `A = 35,000 Pa, B = 0.005, C = 10,000 Pa·s/m, D = 140
-Pa·s²/m²`. This set is **not literature-derived**: its speed terms carry roughly twice the
-Sandoval-Heywood rubbing-plus-auxiliary friction at high speed, which compensates
-overprediction elsewhere in the model. Swapping the cited sets below in fleet-wide
-nearly doubled the measured fleet power error (the exact before/after figures live in the
-landing commit's message and the generated report) -- the decompensation is recorded in the
-open backlog item, and the default stays until the compensated defects land.
+**The production default is the cited per-class sets below** (since 0.2.0-alpha). Every
+shipped config states its class in `mechanical.friction_class`; a gasoline config that states
+none gets `gasoline_pushrod_2v` if it has one intake valve per cylinder and `gasoline_dohc_4v`
+otherwise. That inference cannot recognise an SOHC or side-valve engine, so those must state
+their class.
+
+**The legacy tuned set** (`legacy_tuned`; its old name `gasoline_performance` still
+resolves): `A = 35,000 Pa, B = 0.005, C = 10,000 Pa·s/m, D = 140 Pa·s²/m²`. It is **not
+literature-derived**: its speed terms carry roughly twice the Sandoval-Heywood rubbing-plus-
+auxiliary friction at high speed. Through 0.1.0-alpha it was every config's default, and it was
+compensating an indicated-work excess elsewhere -- the cycle treated its working gas as air,
+and the ECU fuel branch released more energy than a rich charge's oxygen can burn. With both
+corrected, the cited sets became the default. Its friction at redline was
+24-30% of IMEP across the fleet (mechanical efficiency 0.70-0.76); the cited sets give 12-17%
+(0.83-0.88) on the same engines, and 27% on the flathead. Mechanical efficiency does not decide
+between them: a warm engine at wide-open throttle loses efficiency toward its rated speed, and
+both ranges are plausible there. The case for the cited sets is that they are derived from a
+published correlation at the engine's own geometry, and that the excess the tuned set was
+absorbing has been removed at its source.
+
+It remains in use for exactly one class of engine: **the shipped diesels**, which state it
+explicitly. The cited sets are spark-ignition correlations, and no cited diesel set exists in
+the tree; diesel results are already labelled indicative. The `diesel_light` and
+`diesel_heavy` sets in section 9.2 are uncited too and are not used by any config.
 
 **Cited per-class sets**, derived from the Sandoval-Heywood component FMEP correlations
 (D. Sandoval, *An Improved Friction Model for Spark Ignition Engines*, MIT M.S. thesis,
@@ -607,13 +623,38 @@ anchor points; fit residuals under 0.3 kPa -- is committed as
 | `gasoline_pushrod_2v` | LS3-class OHV V8 | 53,925 | 0.00200 | 2,762 | 78.0 |
 | `gasoline_dohc_4v` | modern DOHC 16v+ | 57,267 | 0.00192 | 3,720 | 79.3 |
 | `gasoline_sohc_2v` | L28E-class SOHC | 59,957 | 0.00259 | 4,187 | 100.3 |
-| `side_valve` | flathead (geometry only; era effects stay in `fmep_coefficient`) | 52,480 | 0.00344 | 2,843 | 117.5 |
+| `gasoline_sohc_4v` | D16Y8 / J35A3-class SOHC rocker, four valves | 75,172 | 0.00209 | 3,320 | 91.5 |
+| `side_valve` | flathead (geometry only; era effects are not modelled) | 52,480 | 0.00344 | 2,843 | 117.5 |
 
 The B coefficient is derived from the correlation's ring gas-loading term mapped from
 intake to peak pressure (the mapping is an estimate and the script states it); bearing
 dimensions are not in engine configs and use stated proportional estimates, which enter
 linearly and move the totals by a few percent -- inside the correlation's own 15-20%
 literature-calibration band (section 8.3).
+
+**Class assignment rule** (every shipped config under `data/engines` and
+`data/examples`; `test_FrictionClassAssignment.cpp` holds them to it):
+
+- `gasoline_pushrod_2v` -- overhead-valve pushrod V8s: LS3 (and its EGR and example variants),
+  LS1 (and EGR variant), LT4, 5.7 Hemi, small-block 350.
+- `side_valve` -- the Ford flathead.
+- `gasoline_sohc_2v` -- the Nissan L28E.
+- `gasoline_sohc_4v` -- Honda D16Y8 and J35A3: single overhead cam, rocker arms, four valves
+  per cylinder. Neither of the original four classes fits them -- `sohc_2v` counts half their
+  valves, `dohc_4v` assumes direct-acting followers -- so this class was derived by the same
+  script with the same Table 4.2 rocker row at four valves.
+- `gasoline_dohc_4v` -- every other gasoline engine (all DOHC). Judgement call: the 4A-GE's
+  and VW 1.8T's five-valve heads take this class; the correlation counts valves, but the
+  class's coefficients were derived at four.
+- `legacy_tuned` -- the three diesels, as above.
+
+**Removed, and stated:** the per-engine `mechanical.fmep_coefficient` multipliers the
+shipped configs used to carry (0.85-1.15, applied on top of the class) were uncited and had been
+set against the legacy tuned set. None could be given a basis -- the flathead's 1.15 carried a
+stated rationale, an era adjustment for ring packs, oils and bearings the modern-engine
+correlation does not see, but no source -- so every one was removed and each engine runs its
+class unscaled. The key remains available for a user matching a measured
+motoring-friction figure.
 
 ### 9.2 Chen-Flynn Coefficients for Diesel Engines
 

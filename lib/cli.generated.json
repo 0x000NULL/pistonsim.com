@@ -64,6 +64,7 @@
     "--intake",
     "--gasket-mm",
     "--sc-drive-ratio",
+    "--sc-bypass-psi",
     "--allow-cylinder-change",
     "--dry-run"
   ],

@@ -295,9 +295,9 @@
     },
     "referenceHpRpm": 8000,
     "referenceTqRpm": 7000,
-    "referenceSource": "manufacturer_published_peak",
-    "referenceNotes": "JDM K20A rating from Honda Integra factbook 2001.07 engine chapter",
-    "validation": null
+    "referenceSource": "published_measured_curve",
+    "referenceNotes": "Honda Integra factbook 2001.07 engine performance diagram digitized (entry honda_k20a_type_r_measured_published); 162 kW / 206 N*m net converted to hp and lb-ft - the row previously held 220 PS in the hp column",
+    "validation": "data/validation/naturally_aspirated/honda_k20a_type_r_measured_published.json"
   },
   {
     "engine": "Honda F20C 2.0L VTEC",

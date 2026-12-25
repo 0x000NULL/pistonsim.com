@@ -1,13 +1,24 @@
-import { existsSync, readFileSync } from 'fs'
+import { readFileSync } from 'fs'
 import { join } from 'path'
-import { release } from '@/lib/release'
+import { downloadUrl, release } from '@/lib/release'
 
-// The release files are not served for now, so the stable links must not lead anywhere.
-describe('release files while the download is down', () => {
-  it('have no /downloads/latest/ alias and no file in public/downloads', () => {
-    const rules = readFileSync(join(__dirname, '..', 'public', '_redirects'), 'utf8')
-    expect(rules).not.toMatch(/^\/downloads\/latest\//m)
-    expect(existsSync(join(__dirname, '..', 'public', 'downloads'))).toBe(false)
+// public/_redirects points /downloads/latest/ at the current release. A release that updates
+// lib/release.ts without these lines, or the other way round, fails here.
+describe('/downloads/latest/ aliases in public/_redirects', () => {
+  const rules = readFileSync(join(__dirname, '..', 'public', '_redirects'), 'utf8')
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/))
+    .filter(([from]) => from.startsWith('/downloads/latest/'))
+
+  it('redirect with 302 to the current version of each file and its checksum', () => {
+    const expected = [release.installer, release.portable].flatMap((file) =>
+      ['', '.sha256'].map((ext) => [
+        `/downloads/latest/${file.name.replace(`-${release.version}`, '')}${ext}`,
+        `${downloadUrl(file)}${ext}`,
+        '302',
+      ])
+    )
+    expect(rules).toEqual(expected)
   })
 })
 
@@ -21,11 +32,12 @@ describe('/downloads folder paths in public/_redirects', () => {
 
   it('redirect with 301 to /download/, with no splat', () => {
     expect(rules).toEqual(
-      ['/downloads', '/downloads/', `/downloads/${release.version}/`].map((from) => [
-        from,
-        '/download/',
-        '301',
-      ])
+      [
+        '/downloads',
+        '/downloads/',
+        '/downloads/0.1.0-alpha/',
+        `/downloads/${release.version}/`,
+      ].map((from) => [from, '/download/', '301'])
     )
   })
 })

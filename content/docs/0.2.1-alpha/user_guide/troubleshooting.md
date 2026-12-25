@@ -82,7 +82,7 @@ Two ground rules before you start:
 
 **Symptom.** The highest `rpm` in the output is the engine's redline rather than the value you expected, or (`piston run` only) lower than the `--rpm-end` you passed.
 
-**Diagnosis.** With no `--rpm-end`, every sweep defaults to `operating_limits.redline_rpm` from the configuration — the default used to be a fixed 7000, so an old script relying on that will now sweep a different band. An explicit `--rpm-end` is honoured as given on `simulate`, `report` and `optimize`; `piston run`'s physical pull always stops at the redline, so its CSV can end below an `--rpm-end` passed above it. See [`getting_started.md` § Common issues](getting_started.md#common-issues) and [`interpreting_results.md` § `rpm`](interpreting_results.md#rpm).
+**Diagnosis.** With no `--rpm-end`, every sweep defaults to `operating_limits.redline_rpm` from the configuration — the default used to be a fixed 7000, so an old script relying on that will now sweep a different band. An explicit `--rpm-end` is honoured as given on `simulate`, `report` and `optimize`; `piston run`'s physical pull always stops at the redline, so its CSV can end below an `--rpm-end` passed above it. See [`getting_started.md` § Common issues](getting_started.md#common-issues) and [`interpreting_results.md` § `rpm`](interpreting_results.md#times-and-rpm).
 
 **Fix.** Pass `--rpm-end` explicitly for a different band, or raise `operating_limits.redline_rpm` in the JSON — and accept that the simulator will let you ask physically unreasonable questions if you push the redline past what the engine can actually survive (see [`engine_configuration.md`](engine_configuration.md) for the field).
 
@@ -149,7 +149,7 @@ A reminder on accuracy bands: measured peak-power error is published per engine 
 
 **Symptom.** The CSV looks different from what [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv) and [`interpreting_results.md`](interpreting_results.md) describe.
 
-**Diagnosis.** The CSV column contract is documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv). If your copy emits something different, you are likely on a different release than these docs describe (0.1.0-alpha).
+**Diagnosis.** The CSV column contract is documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv). If your copy emits something different, you are likely on a different release than these docs describe (0.2.1-alpha).
 
 **Fix.** Read the column list in [`quickstart.md`](quickstart.md#exporting-csv) and [`interpreting_results.md`](interpreting_results.md). For column-by-column meaning and units, [`interpreting_results.md`](interpreting_results.md) is the canonical reference.
 

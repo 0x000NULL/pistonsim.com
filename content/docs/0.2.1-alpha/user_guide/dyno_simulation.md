@@ -1,6 +1,6 @@
 # Dyno Simulation User Guide
 
-> **Using the release package?** This guide documents the dyno module through its C++ API, which the 0.1.0-alpha package does not ship: there are no PISTON headers or libraries in it. From the command line, the same inertia-dyno pull runs as `bin\piston.exe run` (drum size with `--drum-mass` and `--drum-radius`) or `bin\piston.exe simulate --mode time`, and `--correction` on `simulate` and `report` applies a correction standard. See the [command-line reference](/docs/cli/).
+> **Using the release package?** This guide documents the dyno module through its C++ API, which the 0.2.1-alpha package does not ship: there are no PISTON headers or libraries in it. From the command line, the same inertia-dyno pull runs as `bin\piston.exe run` (drum size with `--drum-mass` and `--drum-radius`) or `bin\piston.exe simulate --mode time`, and `--correction` on `simulate` and `report` applies a correction standard. See the [command-line reference](/docs/cli/).
 
 ## Table of Contents
 

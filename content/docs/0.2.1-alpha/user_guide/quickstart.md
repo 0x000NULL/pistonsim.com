@@ -1,10 +1,10 @@
 # PISTON Quickstart
 
-This quickstart walks a new user through the three-step loop you will use most often: load a configuration, run a simulation, and read the results. It targets the current Alpha build (0.1.0-alpha) of PISTON and covers both the GUI (`piston-gui`) and the headless CLI (`piston`).
+This quickstart walks a new user through the three-step loop you will use most often: load a configuration, run a simulation, and read the results. It targets the current Alpha build (0.2.1-alpha) of PISTON and covers both the GUI (`piston-gui`) and the headless CLI (`piston`).
 
 ## Prerequisites
 
-- PISTON 0.1.0-alpha for 64-bit Windows, from the installer or the portable ZIP. Run the commands below from PowerShell in the PISTON folder: the unzipped folder, or `C:\Program Files\PISTON` after the installer. Program Files is not writable without administrator rights, so the examples write their output under your home folder (`$HOME`).
+- PISTON 0.2.1-alpha for 64-bit Windows, from the installer or the portable ZIP. Run the commands below from PowerShell in the PISTON folder: the unzipped folder, or `C:\Program Files\PISTON` after the installer. Program Files is not writable without administrator rights, so the examples write their output under your home folder (`$HOME`).
 - The two front-end binaries are in `bin\`: `bin\piston-gui.exe` and `bin\piston.exe`.
 - At least one engine configuration file. The curated example library ships under `data\examples\` (LS3, Small Block 350, K20A, 2JZ-GTE, VW 1.8T) — prefer those for first-time use. All 32 bundled engines are in `data\engines\`.
 
@@ -70,6 +70,8 @@ To hand the results off to a spreadsheet, plotting tool, or another script:
 
 The exported file is a time series — one row per simulation timestep, not per RPM — with the columns `Time(s)`, `RPM`, `Omega(rad/s)`, `Alpha(rad/s²)`, `Torque(N·m)`, `Power(W)`, `CorrectedTorque(N·m)`, `CorrectedPower(W)`, followed by any simulation warnings as trailing `# Warnings:` comment lines. The same exporter backs the GUI and the CLI.
 
+A pull on the detailed cycle (`run` and the GUI) adds five engine-state columns after those: `AFR` (trapped air over metered fuel, by mass), `MAP(kPa)` (the absolute intake pressure the cycle ran at), `ExhaustTemp(K)` (the gas temperature after blowdown to exhaust pressure), `FuelFlow(g/s)` (the whole engine), and `BSFC(g/kWh)` (that fuel flow over the engine's brake power at the same speed, left empty where the engine makes no power). They are the cycle's own values for each row's operating point, not separate estimates. The JSON export carries the same five per point, plus `enginePower_W`, and the `report` command's HTML curve table shows AFR, MAP, exhaust temperature and BSFC beside torque and power.
+
 ## Comparing part combinations (`optimize`)
 
 To answer "which combination of changes makes the most power?", `optimize` sweeps one or
@@ -79,7 +81,7 @@ combination, and ranks them:
 ```
 bin\piston.exe optimize --config data\engines\ls3_stock.json `
   --vary geometry.compression_ratio=10.5,11.0,11.5 `
-  --vary combustion.ignition_timing_btdc=20,24,28 `
+  --vary combustion.tumble_ratio=0.9,1.3,1.7 `
   --objective peak-hp --rpm-start 2000 --rpm-end 6500 --top 10 --output $HOME\grid.csv
 ```
 

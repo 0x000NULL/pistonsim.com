@@ -66,9 +66,9 @@ OPTIONS:
   -c,     --config TEXT REQUIRED 
                               Engine configuration file (JSON) 
   -o,     --output TEXT       Output HTML file path (default report.html) 
-          --rpm-start INT:POSITIVE 
+          --rpm-start INT:INT in [500 - 15000] 
                               Sweep start RPM 
-          --rpm-end INT:POSITIVE 
+          --rpm-end INT:INT in [1000 - 15000] 
                               Sweep end RPM (default: the engine's redline_rpm) 
           --correction TEXT   Correction standard 
                               (SAE_J1349|DIN_70020|JIS|ECE|ISO_1585|NONE|STD) 
@@ -85,9 +85,9 @@ OPTIONS:
                               geometry.compression_ratio=10,11,12 
           --objective TEXT    Ranking objective (peak-hp|peak-tq|avg-hp|hp-at-rpm) 
           --target-rpm FLOAT  Target RPM for the hp-at-rpm objective 
-          --rpm-start INT:POSITIVE 
+          --rpm-start INT:INT in [500 - 15000] 
                               Sweep start RPM 
-          --rpm-end INT:POSITIVE 
+          --rpm-end INT:INT in [1000 - 15000] 
                               Sweep end RPM (default: the engine's redline_rpm) 
           --top INT           Print only the best N combinations (<=0 = all) 
   -o,     --output TEXT       Write the full ranked grid to a CSV file 

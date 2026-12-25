@@ -18,7 +18,7 @@ export const exampleReport = {
 [INFO] Sweeping to redline: 7500 RPM
 [INFO] Running detailed-cycle simulation...
 [OK] Report written to: coyote.html
-[OK] Peak: 463.2 HP @ 7250 RPM, 389.3 lb-ft @ 5250 RPM`,
+[OK] Peak: 444.1 HP @ 7000 RPM, 394.4 lb-ft @ 4750 RPM`,
 }
 
 const KW_PER_HP = 0.745699872 // mechanical horsepower

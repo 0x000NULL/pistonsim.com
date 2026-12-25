@@ -4,7 +4,7 @@ This is a longer companion to [Quickstart](quickstart.md). Where the quickstart 
 
 ## Who this tutorial is for
 
-You are comfortable on a command line, you have PISTON 0.1.0-alpha installed or unzipped on a 64-bit Windows PC, and you would rather spend ten minutes learning what each output column means than five minutes copying commands. If you only need the commands, the quickstart is a better fit. If you have never touched a four-stroke engine cycle before, read this page top-to-bottom — it links out to the deeper physics docs at the points where they become relevant.
+You are comfortable on a command line, you have PISTON 0.2.1-alpha installed or unzipped on a 64-bit Windows PC, and you would rather spend ten minutes learning what each output column means than five minutes copying commands. If you only need the commands, the quickstart is a better fit. If you have never touched a four-stroke engine cycle before, read this page top-to-bottom — it links out to the deeper physics docs at the points where they become relevant.
 
 A note on tooling: PISTON ships two front-end binaries today, `bin\piston.exe` and `bin\piston-gui.exe`. The CLI is feature-complete enough to drive every workflow in this tutorial, and this page sticks to it — the deeper diagnostics below are CLI-shaped. The GUI covers the core loop ([quickstart.md](quickstart.md) describes it as shipped: load an example or config, run a sweep, read the curves, export); it remains unvalidated against real hardware like everything else in the alpha.
 
@@ -14,7 +14,7 @@ By the time you reach the bottom of this page you will have:
 
 1. A working `bin\piston.exe` on your machine.
 2. A CSV of an LS3 dyno sweep from idle to redline on disk.
-3. An annotated reading of that CSV — peak power, peak torque, the VE curve, and what each column means.
+3. An annotated reading of that CSV — peak power, peak torque, the engine-state columns, and what each column means.
 4. A second sweep on a turbocharged engine (the Nissan RB26DETT) so you can see how curve shape differs between naturally aspirated and forced-induction setups.
 5. A pointer into the configuration JSON that explains how the numbers you see in the CSV trace back to the engine's geometry, head, cam, and combustion settings.
 
@@ -22,7 +22,7 @@ That is enough to start running your own experiments — comparing cams, sweepin
 
 ## Prerequisites
 
-- **A copy of PISTON.** The Windows installer or the portable ZIP from the [download page](/download/): binaries in `bin\`, engine configurations and data bundled. The download page covers the unsigned-binary SmartScreen warning and checksum verification.
+- **A copy of PISTON.** The Windows installer or the portable ZIP from the [download page](/download/): binaries in `bin\`, engine configurations and data bundled. The download page shows how to check the signature and the checksum.
 - **The engine configurations that ship with the release.** This tutorial uses three of the 32 in `data\engines\`:
   - `data\engines\ls3_stock.json` — GM LS3 6.2 L V8, naturally aspirated.
   - `data\engines\nissan_rb26dett.json` — Nissan RB26DETT 2.6 L inline-6, twin-turbo.
@@ -90,36 +90,42 @@ A modern desktop CPU runs the full LS3 sweep in a few seconds.
 
 ## Step 4: Read the results
 
-Open `ls3_sweep.csv` in a spreadsheet, a text editor, or your scripting tool of choice. `run` simulates an inertia-dyno pull, so the CSV is a time series — one row per 0.01 s timestep, not one per RPM — with the columns documented in [quickstart.md § Exporting CSV](quickstart.md#exporting-csv):
+Open `ls3_sweep.csv` in a spreadsheet, a text editor, or your scripting tool of choice. `run` writes the time series of an inertia-dyno pull — one row per simulation timestep (0.01 s), not one row per RPM — with the columns documented in [quickstart.md § Exporting CSV](quickstart.md#exporting-csv):
 
 | Column | Units | What it means |
 |---|---|---|
-| `Time(s)` | s | Time since the pull started. |
-| `RPM` | rev/min | Crank speed at this timestep. |
-| `Omega(rad/s)` | rad/s | The same crank speed in radians per second. |
-| `Alpha(rad/s²)` | rad/s² | How fast the crank is accelerating against the dyno drum. |
+| `Time(s)` | s | Time since the start of the pull. |
+| `RPM` | rev/min | Crank speed at this timestep. It rises monotonically through the pull. |
+| `Omega(rad/s)`, `Alpha(rad/s²)` | rad/s, rad/s² | Crank angular velocity and acceleration. |
 | `Torque(N·m)` | N·m | Brake torque at the crank. Multiply by `0.7376` to convert to lb-ft. |
 | `Power(W)` | W | Brake power at the crank. Divide by `745.7` to convert to HP. |
-| `CorrectedTorque(N·m)`, `CorrectedPower(W)` | N·m, W | The same two after atmospheric correction. `run` applies none, so they equal the columns before them. |
+| `CorrectedTorque(N·m)`, `CorrectedPower(W)` | N·m, W | The same after the atmospheric correction the config names in `environment.correction_standard`. That defaults to `NONE`, so by default these equal the uncorrected columns. |
+| `AFR` | — | Air-fuel ratio of the cycle at this operating point (trapped air over metered fuel, by mass). |
+| `MAP(kPa)` | kPa | Absolute intake manifold pressure the cycle ran at — above atmospheric when boosted. |
+| `ExhaustTemp(K)` | K | Exhaust gas temperature after blowdown. |
+| `FuelFlow(g/s)` | g/s | Fuel flow for the whole engine. |
+| `BSFC(g/kWh)` | g/kWh | Brake-specific fuel consumption: that fuel flow over brake power. Lower is better; the shipped LS3 bottoms out near 270 g/kWh at full throttle. |
 
-After the data rows, any simulation warnings follow as `#` comment lines under `# Warnings:`. The CSV does not record the test conditions; `--format json` writes them, with the peak power and torque, beside the same data points. For one row per RPM step with lb-ft and HP, `simulate` writes a shorter CSV with the columns `RPM`, `Torque_Nm`, `Torque_lbft` and `Power_HP`:
+The last five columns are written by the detailed cycle that `run` uses; a row with no engine data leaves them empty rather than writing zero. Any simulation warnings follow the data as `# Warnings:` comment lines. No command writes BMEP or volumetric efficiency; BMEP is `4π × torque / displacement` if you want it, and [interpreting_results.md](interpreting_results.md) says how to read breathing from `MAP(kPa)` and torque instead.
+
+The CSV does not record the test conditions; `--format json` writes them, with the peak power and torque, beside the same data points. For one row per RPM step with lb-ft and HP, `simulate` writes a shorter CSV with the columns `RPM`, `Torque_Nm`, `Torque_lbft` and `Power_HP`:
 
 ```
 bin\piston.exe simulate --config data\engines\ls3_stock.json -o $HOME\ls3_simulate.csv
 ```
 
-PISTON 0.1.0-alpha writes no volumetric-efficiency, BMEP or fuel-consumption column.
-
 ### What to expect for an LS3
 
-A stock-tune LS3 produces somewhere around **400–450 HP** at peak power and **400–450 lb-ft** at peak torque, with peak torque arriving roughly 1500–2500 RPM below peak power. The exact number depends on the configuration's current state — the `combustion.efficiency`, `ignition_timing_btdc`, and intake-runner geometry in `ls3_stock.json` all push the answer up or down by tens of horsepower. **Treat the numbers as a sanity-check range, not a target.** If your sweep shows 50 HP or 1000 HP, something is wrong; if it shows 380 or 470, you are within the expected band.
+A stock-tune LS3 produces somewhere around **400–450 HP** at peak power and **400–450 lb-ft** at peak torque, with peak torque arriving roughly 1500–2500 RPM below peak power. The exact number depends on the configuration's current state — the `combustion.efficiency`, the burn settings, and intake-runner geometry in `ls3_stock.json` all push the answer up or down by tens of horsepower. **Treat the numbers as a sanity-check range, not a target.** If your sweep shows 50 HP or 1000 HP, something is wrong; if it shows 380 or 470, you are within the expected band.
 
 The shape of the curve is the more reliable signal. For an NA V8 you should see:
 
 - **Torque** rising smoothly from low RPM, peaking somewhere between 4000 and 5000 RPM, and falling off as the engine starts to choke on its own breathing at high RPM.
 - **Power** continuing to climb past peak torque (because power = torque × RPM), peaking 1000–2000 RPM higher, and then falling once the torque drop-off outpaces the RPM gain.
+- **MAP** at atmospheric pressure (about 101 kPa at sea level) across the pull. An NA engine cannot exceed it.
+- **BSFC** lowest near peak torque (best efficiency) and rising at both ends of the rev range. The shipped LS3 reads about 270 g/kWh at its best point and about 350 at 1000 RPM.
 
-If the peaks are far outside those ranges, double-check that you ran against the right config.
+If the peaks are far outside those ranges, or your BSFC bottoms out at 150 g/kWh, double-check that you ran against the right config.
 
 For a deeper read of how each of these numbers is computed, see [physics_models.md](physics_models.md) (combustion and Otto cycle) and [simulation_workflow.md](simulation_workflow.md) (the per-stroke flow). The cross-cutting list of assumptions baked into the baseline cycle lives in [`docs/physics/limitations.md`](../physics/limitations.md).
 
@@ -133,10 +139,12 @@ Now do the same sweep on the RB26DETT so you have two CSVs side-by-side:
 bin\piston.exe run --config data\engines\nissan_rb26dett.json --output $HOME\rb26_sweep.csv --format csv
 ```
 
-Plot `Power(W)` and `Torque(N·m)` against `RPM` for each engine in your spreadsheet. Two differences should jump out:
+Plot `Power(W)`, `Torque(N·m)` and `MAP(kPa)` against `RPM` for each engine in your spreadsheet. Four differences should jump out:
 
-1. **Torque shape.** The LS3 has a clear hump — torque rises, peaks, falls. The RB26DETT shows a much flatter **plateau**: once the turbos light, torque holds roughly constant across a wide RPM band before tailing off. That plateau is the signature of forced induction — boost compensates for the breathing falloff that limits an NA engine.
-2. **Torque per litre.** Divide peak torque by displacement (6.2 L for the LS3, 2.6 L for the RB26DETT): boost lets the smaller engine do far more work per litre, even with a lower compression ratio (8.5:1 vs. 10.7:1).
+1. **Torque shape.** The LS3 has a clear hump that peaks before 4000 RPM. The RB26DETT keeps climbing as its turbos build boost, peaks near 5600 RPM, and falls off slowly after that.
+2. **MAP above atmospheric.** The LS3 stays at about 101 kPa for the whole pull. The RB26DETT climbs from about 102 kPa at 1000 RPM to about 148 kPa at redline. That extra manifold pressure is what puts more charge in each cylinder than an NA engine can breathe.
+3. **Torque per litre.** Divide peak torque by displacement (6.2 L for the LS3, 2.6 L for the RB26DETT): boost lets the smaller engine do more work per litre, even with a lower compression ratio (8.5:1 vs. 10.7:1).
+4. **BSFC penalty.** The RB26DETT burns more fuel per unit of work: about 298 g/kWh at its best point against about 270 for the LS3. The lower compression ratio is the main driver.
 
 Save both CSVs. They are useful baselines for the experiments in [simulation_workflow.md](simulation_workflow.md).
 

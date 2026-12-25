@@ -6,7 +6,7 @@ It is a CLI-first walkthrough. The GUI's engine-configuration panel (see [`quick
 
 ## Who this is for
 
-You are comfortable editing JSON by hand, you have PISTON 0.1.0-alpha installed or unzipped, and you already know which CLI flags drive a sweep (per [`getting_started.md`](getting_started.md)). You want to know what every top-level key in the bundled engine configurations *means*, what a sensible value looks like, and which knob to turn when you want a specific change in the curve.
+You are comfortable editing JSON by hand, you have PISTON 0.2.1-alpha installed or unzipped, and you already know which CLI flags drive a sweep (per [`getting_started.md`](getting_started.md)). You want to know what every top-level key in the bundled engine configurations *means*, what a sensible value looks like, and which knob to turn when you want a specific change in the curve.
 
 If you just need a working sweep, start with [`quickstart.md`](quickstart.md). If you have never read a PISTON CSV, start with [`getting_started.md`](getting_started.md). If you have done both and you want to start authoring your own engines, you are in the right place.
 
@@ -37,7 +37,7 @@ After each edit, re-run with a different output filename and compare the CSVs:
 bin\piston.exe run --config $HOME\my_engine.json --output $HOME\after_edit.csv --format csv
 ```
 
-The columns the sweep writes (`Time(s)`, `RPM`, `Omega(rad/s)`, `Alpha(rad/s²)`, `Torque(N·m)`, `Power(W)` and their corrected pair) are documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv). Watching those columns move while you change one JSON field at a time is the fastest way to internalize what each setting actually does.
+The columns `run` writes (`Time(s)`, `RPM`, `Torque(N·m)`, `Power(W)`, the corrected pair, and the engine-state columns `AFR`, `MAP(kPa)`, `ExhaustTemp(K)`, `FuelFlow(g/s)` and `BSFC(g/kWh)`) are documented in [`quickstart.md` § Exporting CSV](quickstart.md#exporting-csv) and read column by column in [`interpreting_results.md`](interpreting_results.md). No command writes volumetric efficiency or BMEP, so where this page says to watch VE, watch the torque curve it drives. Watching those columns move while you change one JSON field at a time is the fastest way to internalize what each setting actually does.
 
 A general rule: if a column moves the way the physics says it should, your edit makes sense. If a column moves the wrong way or by an implausible amount, the edit is either wrong or pushing past one of the assumptions in [`docs/physics/limitations.md`](../physics/limitations.md).
 
@@ -147,7 +147,7 @@ ignored with a warning — it never fails the load.
 
 **What changing it does.**
 
-- **Larger valve diameters** raise peak VE and push the VE peak slightly higher in the rev range. The CSV column to watch is `Torque(N·m)` at high RPM.
+- **Larger valve diameters** raise peak VE and push the VE peak slightly higher in the rev range. VE is not exported; the CSV column to watch is `Torque(N·m)` at high RPM.
 - **Longer cam duration** trades low-RPM torque for high-RPM power. The torque hump in `Torque(N·m)` will flatten and shift right. Past a certain point, low-RPM idle quality and BSFC suffer (this simulator does not model idle quality, so the trade looks free if you are not careful).
 - **Tighter LSA** (smaller number) increases overlap, which scavenges harder at high RPM but hurts low-load running. Wider LSA is the more conservative choice.
 - **Intake centerline** moves the breathing peak earlier or later in the cycle. Subtle; tune it after duration and LSA.
@@ -180,7 +180,7 @@ ignored with a warning — it never fails the load.
 
 **What changing it does.**
 
-- **`lower_heating_value_J_per_kg`** scales the energy released per cycle, which lifts `Power(W)`. (Fuel consumption is not in the output.)
+- **`lower_heating_value_J_per_kg`** scales the energy released per cycle, which moves both `Power(W)` and `BSFC(g/kWh)` (BSFC moves because fuel mass per unit work changes).
 - **`stoichiometric_ratio`** changes the mass of air needed per mass of fuel. Combined with VE, this sets fuel mass flow at WOT.
 - **`density_kg_per_L`** rarely matters at the steady-state level the simulator runs at; it shows up downstream when fuel-mass-flow is converted into volumetric flow for an injector model.
 - **`type`** does not currently swap any model — it is a tag.
@@ -208,7 +208,7 @@ ignored with a warning — it never fails the load.
 | `tumble_ratio` | dimensionless | Bulk in-cylinder tumble; higher → faster burn. |
 | `swirl_ratio` | dimensionless | Bulk in-cylinder swirl; complements tumble. |
 | `spark_energy_mJ` | mJ | Ignition energy. |
-| `ignition_timing_btdc` | crank degrees | Spark advance before TDC. |
+| `ignition_timing_btdc` | crank degrees | Starting value for the MBT search. The cycle runs at the searched maximum-brake-torque timing, retarded if the fuel knocks there; this key only seeds where the search begins, so it does not change the answer. An engine with an `ecu.ignition` map runs the map's timing instead, capped at MBT. |
 
 **Typical ranges.** Across the shipped configs: `efficiency` 0.9–0.96, `wiebe_efficiency` 4.8–5.0, `wiebe_form_factor` 2.0–2.3, `burn_duration_deg` 45–55°, `tumble_ratio` 0.9–1.8, `swirl_ratio` 0.2–0.5, `spark_energy_mJ` 40–45, `ignition_timing_btdc` 20–24°.
 
@@ -217,7 +217,7 @@ ignored with a warning — it never fails the load.
 **What changing it does.**
 
 - **`burn_duration_deg`** is the most physically intuitive knob. Shorter burn → closer to ideal Otto behavior → higher peak pressure, higher efficiency, higher knock risk. Longer burn → smoother but lossier.
-- **`ignition_timing_btdc`** advances or retards the burn. There is an optimum (MBT — minimum advance for best torque); past it, advancing further hurts. The dyno-tuning intuition that "more advance = more power" only holds up to MBT.
+- **Spark timing is not a knob here.** At wide-open throttle a real calibration runs MBT (the timing of maximum brake torque) or the knock limit, whichever is more retarded, and so does the simulator: it searches for MBT at every operating point and retards from it only when the fuel knocks. Past MBT, more advance loses torque, so the dyno intuition that "more advance = more power" only holds up to it. `ignition_timing_btdc` only seeds that search. An `ecu.ignition` map sets the timing directly, capped at MBT, because WOT calibration never advances past it.
 - **`tumble_ratio` / `swirl_ratio`** speed up the burn for a given duration; effectively they shorten the *effective* burn duration without changing the parameter explicitly. Helpful when modeling EGR — diluted charges burn slower, and tumble compensates.
 - **`efficiency`** is a lumped fudge factor for combustion completeness. Treat it as a calibration knob, not a physics parameter — start at the value in the example file and only move it when matching a real dyno trace.
 - **`chamber.*`** fields are mostly archetype selectors; their effect at the cycle level is bundled into the burn-shape and squish behavior.
@@ -263,12 +263,13 @@ ignored with a warning — it never fails the load.
 | `plenum_volume_L` | L | Plenum volume that feeds the runners. |
 | `num_runners` | integer | Usually equal to cylinder count. |
 | `manifold_type` | string | Currently `"plenum"`; reserved for future archetypes (single-plane, dual-plane, IR). |
+| `throttle_bore_mm` | mm | Single throttle-body bore. Read only by the gas-exchange diagnostics' plenum network; the production cycle does not read it yet. |
 
 **Typical ranges.** Across the shipped configs: runner length 280–300 mm, runner diameter 44–55 mm, plenum 4.0–5.5 L.
 
 **What changing it does.**
 
-- **`runner_length_mm`** sets the resonance RPM. Longer runners tune for lower RPM (low-end torque); shorter runners tune for higher RPM (top-end). In 0.1.0-alpha the effect on the result is small: only the shape of the 1-D intake model's result is weighted into the VE correlation (see the worked example below).
+- **`runner_length_mm`** sets the resonance RPM. Longer runners tune for lower RPM (low-end torque); shorter runners tune for higher RPM (top-end). In 0.2.1-alpha the effect on the result is small: only the shape of the 1-D intake model's result is weighted into the VE correlation (see the worked example below).
 - **`runner_diameter_mm`** trades flow for velocity. Smaller runners increase velocity and tuning effect at low RPM but choke at high RPM; bigger runners do the opposite.
 - **`plenum_volume_L`** affects how steady the pressure feeding each runner is. Too small and you get cylinder-to-cylinder cross-talk; too large and the resonance effect weakens.
 
@@ -311,14 +312,18 @@ ignored with a warning — it never fails the load.
 |---|---|---|
 | `type` | string | `"turbo"`, `"twin_turbo"`, `"supercharger"`, etc. |
 | `turbo.num_turbos` | integer | Number of turbos in parallel/sequential. |
-| `turbo.compressor_map` | string path | Path to a CSV compressor map, **relative to the working directory**. The file must exist at run time. |
+| `turbo.compressor_map` | string path | Path to a CSV compressor map, **relative to the working directory**. The file must exist at run time. Each row is exactly four numbers, `speed_rpm, corrected_flow, pressure_ratio, efficiency` (speed and flow positive, pressure ratio at least 1, efficiency a fraction); only the first line may be a header, and a bad row is a load error naming its line. |
+| `turbo.compressor_map_source` | string | Where the CSV map's numbers come from (maker data sheet, URL, access date). With it the steady match reads the map too; without it the map shapes only the time-based pull. An inline map states its source in its own `source` field. |
+| `turbo.compressor_map_data` | object | The compressor map itself, inline, in place of `compressor_map` (give one or the other). `flow_unit` (`"lb_per_min"` or `"kg_per_s"`), optional `reference_temperature_K` and `reference_pressure_Pa` (the conditions the map's corrected flow and speed are stated at; without them the map is taken at 288.15 K and 101.325 kPa), and `speed_lines`: `[{"speed_rpm": 90000, "points": [[corrected_flow, pressure_ratio, efficiency], ...]}, ...]`. `source` cites the map (and lets the steady match read it); `notes` is documentation. A malformed map is a load error naming the line and point. `parts apply` writes a catalogued turbo's map here. |
 | `turbo.a_r_ratio` | dimensionless | Turbine-housing A/R. |
 | `turbo.turbine_wheel_diameter_mm` | mm | Turbine wheel diameter. |
 | `turbo.turbine_trim` | dimensionless | Trim ratio. |
 | `turbo.turbine_peak_efficiency` | 0–1 | Peak isentropic efficiency. |
 | `turbo.turbine_optimal_velocity_ratio` | dimensionless | U/Cs at peak efficiency. |
 | `turbo.turbine_discharge_coefficient` | dimensionless | Effective flow coefficient. |
-| `turbo.rotor_inertia_kgm2` | kg·m² | Rotating inertia of the wheel/shaft. |
+| `turbo.rotor_inertia_kgm2` | kg·m² | Rotating inertia of the wheel/shaft. Sets how fast boost builds on a time-based pull; the steady sweep does not use it. |
+| `turbo.rotor_inertia_source` | string | Citation for the rotor inertia. Without one, a time-based result carries a caveat that its spool timing rests on an uncited inertia (no shipped config cites one). |
+| `turbo.turbine_type` / `turbo.vgt` | `"vgt"` / bool | Variable-geometry turbine: no wastegate; the vanes hold the boost target by setting the turbine's effective A/R between `turbo.vgt_min_ar` and `turbo.vgt_max_ar` (defaults 0.40 / 0.90, uncited). |
 | `turbo.max_speed_rpm` | rpm | Mechanical speed limit. |
 | `turbo.max_pressure_ratio` | dimensionless | Compressor pressure-ratio cap. |
 | `turbo.nominal_speed_rpm` | rpm | Initial / nominal speed used at idle. |
@@ -326,17 +331,27 @@ ignored with a warning — it never fails the load.
 | `turbo.wastegate_area_mm2` | mm² | Effective wastegate flow area. |
 | `turbo.bearing_friction_viscous` | (model units) | Viscous bearing-friction coefficient. |
 | `turbo.bearing_friction_windage` | (model units) | Windage friction coefficient. |
+| `supercharger.type` | string | `"roots"` or `"twin_screw"`. `"centrifugal"` and any other value are load errors: no compressor map can be given for a centrifugal unit. |
+| `supercharger.displacement_cc` / `supercharger.drive_ratio` | cc per rotor rev / dimensionless | Positive-displacement swept volume, and rotor speed over crank speed. |
+| `supercharger.volumetric_efficiency` | 0–1 | A positive-displacement blower's delivered fraction of its swept volume. Flat at every operating point unless a `rating` is given, and a result without one says so. |
+| `supercharger.rating.*` | kg/h, rpm, PR, Pa, K | The maker's published flow rating: `zero_rise_flow_kg_h` at `zero_rise_rotor_rpm` (pressure ratio 1.0), and `flow_kg_h` at `rotor_rpm` and `pressure_ratio`, corrected to `inlet_pressure_Pa` / `inlet_temperature_K` (defaults 100 kPa, 298.15 K). From it the model derives the fill efficiency and the clearance leakage area, so volumetric efficiency falls with pressure ratio and rises with speed; it replaces `volumetric_efficiency`. `rating.source` records where the figures come from and is not simulated. |
+| `supercharger.adiabatic_efficiency` / `supercharger.efficiency_map` | 0–1 | Adiabatic efficiency, flat or against pressure ratio. Sets the blower outlet temperature and drive power. |
+| `supercharger.efficiency_source` | string | Citation for the adiabatic efficiency. Without one, a supercharged result carries a caveat that it is not sourced. |
+| `supercharger.bypass_target_psi` | psi | Optional wide-open-throttle boost limit; none by default. |
 | `intercooler.type` | string | `"air_to_air"`, `"air_to_water"`. |
-| `intercooler.effectiveness` | 0–1 | Heat-exchanger effectiveness. |
+| `intercooler.effectiveness` | 0–1 | Heat-exchanger effectiveness. A turbocharged or supercharged engine is simulated with a charge cooler only when this is set; without it the charge enters the cylinders at the compressor outlet temperature. |
+| `intercooler.effectiveness_source` | string | Citation for the effectiveness. Without one, a turbocharged or supercharged result carries a caveat that it is not sourced. |
 | `intercooler.pressure_drop_coeff` | (model units) | Pressure drop across the intercooler. |
 
 **Typical ranges (from the 2JZ example).** A/R 0.63, max speed 180 000 rpm, max pressure ratio 2.5, wastegate spring 7 psi, intercooler effectiveness 0.72.
 
 **What changing it does.**
 
-- **`turbo.compressor_map`** is the most important file in this section. It defines the compressor's flow/PR/efficiency surface. A wrong or missing map is the most common reason a turbo config produces nonsense output.
+- **`turbo.compressor_map`** (or the inline `compressor_map_data`) defines the compressor's flow / pressure-ratio / efficiency surface. **It shapes the time-based pull** -- `piston run`, the GUI pull -- where the shaft is stepped and the compressor's operating point is read off the map: on such a pull, where boost is still below its target, the map decides how fast it builds. **The steady (static) sweep reads it only when the map states a source** (`compressor_map_source`, or the inline map's `source`): `simulate -m static`, `report` and the accuracy harness then take the compressor's efficiency, and its shaft speed, from the map at the operating point the engine runs at, and a result whose compressor sat in surge, in choke or past the map's speed lines says at which speeds. A map with no source leaves the steady match on a fixed 0.72 efficiency, and the result says that too. No shipped engine config names a compressor map: no maker publishes one for any fleet engine's stock compressor, and the generic and unattributed CSV tables the configs used to name were removed, so their time-based pulls run on the model's default compressor and the steady match on the stated 0.72. A wrong map is the most common reason a turbo's time-based pull produces nonsense.
 - **`turbo.max_pressure_ratio` and `turbo.wastegate_spring_psi`** set the boost ceiling. Raising the wastegate spring lifts the steady-state boost, which lifts cylinder pressure and (within knock margin) lifts peak power. **If the config has an `ecu.boost` block, its `target_map` is the boost target instead and the spring has no effect**, as on a real engine whose boost controller holds the target. Edit the map to change boost on such an engine (the 2JZ-GTE, N54 and K20C1 ship one). Below the target, boost is limited by how much exhaust energy the turbine gets, so at low speed it can sit well under either value.
 - **Intercooler `effectiveness`** trades pressure drop for charge cooling. Higher effectiveness → cooler charge → more density → more power, up to the knock limit.
+
+Forced induction shows up in the CSV as `MAP(kPa)` climbing above atmospheric across the boost band; see [`getting_started.md` § Step 5](getting_started.md).
 
 **Where to read more.** [`physics_models.md`](physics_models.md) for the compressor-map interpolation and the wastegate model; [`docs/physics/limitations.md`](../physics/limitations.md) for the steady-state assumptions (no transient turbo lag, no surge modeling, etc.).
 
@@ -354,7 +369,7 @@ ignored with a warning — it never fails the load.
 | `min_cr` | dimensionless | Lowest CR the actuator can reach. |
 | `max_cr` | dimensionless | Highest CR the actuator can reach. |
 | `strategy` | string | `"load_map"`, etc. Selects how target CR is chosen at each operating point. |
-| `actuator_speed_cr_per_sec` | CR/s | How fast CR can change. |
+| `actuator_speed_cr_per_sec` | CR/s | How fast the actuator can change CR. **Not used by dyno results:** every operating point a sweep or pull evaluates runs at the strategy's steady-state CR, and actuator lag is not modelled. |
 | `mechanism` | string | Mechanical archetype, e.g. `"multi_link"`. |
 | `min_stroke_mm` | mm | Stroke at min CR (mechanism-dependent). |
 | `max_stroke_mm` | mm | Stroke at max CR. |
@@ -370,7 +385,7 @@ ignored with a warning — it never fails the load.
 - **`load_map.low_load_cr`** is the cruising setting (higher CR for efficiency at part-throttle). Lowering it gives back some efficiency.
 - **`transition_load`** decides where the actuator switches. Move it down to bias toward the low-CR setting earlier.
 
-VCR overrides `geometry.compression_ratio` for any operating point where the strategy says it should. If you want a fixed CR, set `vcr.enabled: false` and let `geometry.compression_ratio` take over.
+VCR overrides `geometry.compression_ratio` for any operating point where the strategy says it should, at the CR the strategy holds there (a full-load KR20DDET point runs 8:1). If you want a fixed CR, set `vcr.enabled: false` and let `geometry.compression_ratio` take over.
 
 **Where to read more.** [`physics_models.md` § Combustion Modeling](physics_models.md) and [`docs/physics/otto_cycle_assumptions.md`](../physics/otto_cycle_assumptions.md) for the cycle-side effect of CR.
 
@@ -407,14 +422,14 @@ VCR overrides `geometry.compression_ratio` for any operating point where the str
 | `piston_mass_kg` | kg | Piston-assembly mass. |
 | `connecting_rod_mass_kg` | kg | Rod mass. |
 | `reciprocating_mass_fraction` | 0–1 | Fraction of rod treated as reciprocating (rest is rotating). Usually ≈0.667. |
-| `fmep_coefficient` | dimensionless | Calibration multiplier on the Chen–Flynn FMEP estimate. |
-| `mechanical.friction_class` | - | Optional. Selects a cited per-class Chen-Flynn friction set derived from the Sandoval-Heywood correlation (`gasoline_pushrod_2v`, `gasoline_dohc_4v`, `gasoline_sohc_2v`, `side_valve`). Absent: the legacy tuned default. See `docs/physics/chen_flynn_friction_model.md` section 9.1 -- including why no shipped config sets this yet. |
+| `fmep_coefficient` | dimensionless | Optional calibration multiplier on the Chen–Flynn FMEP estimate. Absent means 1.0. No shipped config sets it. |
+| `mechanical.friction_class` | - | The engine's friction class: a cited per-class Chen-Flynn set derived from the Sandoval-Heywood correlation (`gasoline_pushrod_2v`, `gasoline_dohc_4v`, `gasoline_sohc_2v`, `gasoline_sohc_4v`, `side_valve`), or `legacy_tuned` (uncited; the shipped diesels use it). Every shipped config states it. Absent on a gasoline config: `gasoline_pushrod_2v` with one intake valve per cylinder, `gasoline_dohc_4v` otherwise -- so an SOHC or side-valve engine should state its class. See `docs/physics/chen_flynn_friction_model.md` section 9.1. |
 
-**Typical ranges.** Piston 0.30–0.52 kg, rod 0.55–0.73 kg. Across the shipped configs `fmep_coefficient` runs 0.85–1.15, and 28 of 32 set it; those that do not take a default of 0.97.
+**Typical ranges.** Piston 0.30–0.52 kg, rod 0.55–0.73 kg. No shipped config sets `fmep_coefficient`: the per-engine values they used to carry (0.85–1.15) were uncited and had been chosen against a friction set that is no longer the default, so they were removed, and every shipped engine runs its cited friction class unscaled.
 
 **What changing it does.**
 
-- **`fmep_coefficient`** is the main practical knob. It scales the friction model directly; a lower coefficient gives back power on paper, a higher coefficient takes it. Use it to match a real dyno's friction characteristic.
+- **`fmep_coefficient`** scales the whole friction model directly; a lower coefficient gives back power on paper, a higher coefficient takes it. It is a calibration knob for matching a specific engine's measured motoring friction -- set it from such a measurement, not from a power figure, or it will absorb errors that are not friction.
 - **`piston_mass_kg` / `connecting_rod_mass_kg`** feed inertia and side-load calculations rather than steady-state friction; their effect on a steady-state sweep is small.
 
 **Where to read more.** [`docs/physics/chen_flynn_friction_model.md`](../physics/chen_flynn_friction_model.md) for the friction correlation; [`docs/physics/force_analysis.md`](../physics/force_analysis.md) for how the masses feed into side loads.
@@ -480,7 +495,7 @@ bin\piston.exe run --config $HOME\my_engine.json --output $HOME\before.csv --for
 bin\piston.exe run --config $HOME\my_engine.json --output $HOME\after.csv --format csv
 ```
 
-Expected change in 0.1.0-alpha: small. Volumetric efficiency comes from a calibrated correlation, and the 1-D intake model that sees the runners contributes only a weighted correction to its shape (see [`limitations.md`](../physics/limitations.md)). On the shipped LS3, 380 mm runners lower torque by about 1 % through the middle of the band and raise it slightly near the redline; the RPM of peak torque does not move. On a real engine, long runners tune for lower-RPM resonance and shift the torque hump left; the simulator does not reproduce that.
+Expected change in 0.2.1-alpha: small. Volumetric efficiency comes from a calibrated correlation, and the 1-D intake model that sees the runners contributes only a weighted correction to its shape (see [`limitations.md`](../physics/limitations.md)). On the shipped LS3, going from 300 to 380 mm moved torque by 1 to 2 lb-ft through the mid-range and by 3 to 7 lb-ft at 6000 RPM and above. A real engine would show a larger shift of the torque peak toward lower RPM, so do not use this release to choose a runner length.
 
 ### Knob 2: raise compression ratio (and check the knock margin)
 
@@ -530,6 +545,7 @@ Every key in an engine config is one of three kinds, and anything else fails the
   | `operating_limits.max_coolant_temp_C` | There is no cooling-system model |
   | `operating_limits.max_intake_pressure_kPa` | Boost limits come from `forced_induction` and `ecu.boost` |
   | `forced_induction.intercooler.type` | Only `effectiveness` and `pressure_drop_coeff` are simulated |
+  | `forced_induction.supercharger.rating.source` | Provenance of the blower rating; the rating's figures are what is simulated |
   | `vvt.intake.type`, `vvt.exhaust.type` | Only the phasing range and crossover are simulated |
   | `egr.cooled`, `egr.cooler_efficiency` | Recirculated exhaust carries no temperature in the cycle, so there is nothing for a cooler to cool. `egr.fixed_rate` is simulated (see [`limitations.md`](../physics/limitations.md)) |
 
@@ -545,6 +561,8 @@ A short list of mistakes that have shown up most often when authoring a configur
 - **An explicit `--rpm-end` past `redline_rpm`.** Sweeps default to the redline, so this only arises when you pass the flag. On `piston run` the pull still ends at the redline and you get a shorter CSV than expected. On `simulate`, `report` and `optimize` the flag is honoured verbatim — you get rows above the rev limit that look plausible and are not. Lower `--rpm-end`, or raise `operating_limits.redline_rpm` if the engine really does rev that high.
 - **Pushing past simulator assumptions.** Extreme compression ratios, very high boost, very high RPM, very low coolant temperature — all push past the assumptions the underlying models were validated against. The simulator will produce *a* number, but it may not be a number you should publish. Read [`docs/physics/limitations.md`](../physics/limitations.md) before drawing strong conclusions.
 - **Treating `performance_targets` as a target.** It is metadata, not a constraint — the simulator does not steer toward it.
+- **A value of the wrong type.** `"ambient_temperature_K": "330"` (a string) is a load error naming the key, not a silent fall-back to the default.
+- **Ambient conditions in the wrong units.** `environment` pressure is Pa (30-120 kPa accepted), temperature K (200-350), relative humidity a 0-1 fraction, altitude -500 to 9000 m. Anything outside those ranges, such as a pressure written in kPa or a humidity in percent, is a load error. The `--ambient-pressure`, `--ambient-temp`, `--humidity` and `--altitude` flags are held to the same ranges.
 - **A key the simulator does not know.** A misspelt key, or a real key under the wrong section, is a load error naming the key and, where one is close, the key you probably meant. It used to be ignored silently, so the engine simulated as if the key were absent. See [Keys the loader accepts](#keys-the-loader-accepts).
 
 ---
